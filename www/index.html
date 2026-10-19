@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head><script src="ses-kurtarici.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Kırmızı Yalı</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/pixelify-sans-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/pixelify-sans-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/pixelify-sans-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/pixelify-sans-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/vt323-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/vt323-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Tek sütun: üstte pixel sahne, altında metin kutusu ve cep; perdeler sütunun üstüne iner */
+:root{
+  --ink:#08070f; --panel:#141225; --panel2:#0d0b1a; --line:#2e2a4f;
+  --brass:#d9a84a; --asi:#b03a22; --text:#efe6d2; --dim:#8f8aa8; --kagit:#e9dcbc; --murekkep:#2b1d10;
+  --display:"Pixelify Sans","Courier New",monospace;
+  --body:"VT323","Courier New",monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:20px;line-height:1.15;
+  padding-left:max(10px, env(safe-area-inset-left, 0px));padding-right:max(10px, env(safe-area-inset-right, 0px));
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+.app{position:relative;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:9px;padding-block:8px;min-height:100%}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bar .gece{font-family:var(--display);font-weight:700;letter-spacing:.06em;color:var(--asi);font-size:17px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bar .sag{display:flex;gap:8px;align-items:center;flex:none}
+.puan{color:var(--brass);font-variant-numeric:tabular-nums;font-size:19px}
+button{font-family:var(--body);font-size:20px;color:var(--text);background:var(--panel);border:2px solid var(--line);padding:3px 11px;cursor:pointer;border-radius:0}
+button:hover{border-color:var(--brass)}
+button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.sahne{position:relative;border:3px solid #241205;box-shadow:0 0 0 2px var(--brass) inset;background:#000;line-height:0}
+#sahne{width:100%;height:auto;aspect-ratio:320/200;image-rendering:pixelated;image-rendering:crisp-edges;display:block;cursor:pointer;touch-action:manipulation}
+.etiket{position:absolute;left:6px;top:6px;line-height:1;background:rgba(0,0,0,.65);color:var(--brass);padding:3px 7px;font-size:18px;pointer-events:none}
+.sayac{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.5);pointer-events:none}
+.sayac i{display:block;height:100%;background:#e04030;width:100%}
+.msg{min-height:4.9em;background:var(--panel);border:2px solid var(--line);padding:7px 11px;font-size:21px;cursor:pointer}
+.msg b{color:var(--brass);font-weight:normal}
+.msg em{color:#e88a6a;font-style:normal}
+.alt{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cep{display:flex;gap:5px;flex-wrap:wrap;flex:1;min-width:0}
+.slot{width:48px;height:48px;padding:0;display:grid;place-items:center;background:var(--panel2);border:2px solid var(--line)}
+.slot canvas{width:40px;height:40px;image-rendering:pixelated}
+.slot.sec{border-color:var(--brass);box-shadow:0 0 0 2px var(--asi)}
+.slot.bos{opacity:.3;cursor:default}
+.ipucu{color:var(--dim);font-size:17px}
+.perde{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,4,12,.86);z-index:5;padding:12px}
+.kutu{background:#0b0a1f;border:3px solid var(--brass);box-shadow:0 0 0 3px #000,0 0 0 5px var(--asi);padding:16px 18px;max-width:560px;width:100%;display:flex;flex-direction:column;gap:11px;text-align:center;max-height:100%;overflow:auto}
+.kutu h1{font-family:var(--display);font-weight:700;margin:0;font-size:clamp(34px,9vw,58px);letter-spacing:.04em;color:var(--asi);text-shadow:3px 3px 0 #000,0 0 20px rgba(176,58,34,.5);text-wrap:balance;line-height:1}
+.kutu h2{font-family:var(--display);margin:0;font-size:26px;color:var(--brass);text-wrap:balance}
+.kutu p{margin:0;font-size:21px;text-wrap:pretty}
+.kutu .imza{color:var(--brass);font-size:20px;letter-spacing:.03em}
+.kutu .kucuk{color:var(--dim);font-size:17px}
+.secim{display:flex;flex-direction:column;gap:7px}
+.secim button{text-align:left}
+.gecebtn{display:flex;justify-content:space-between;gap:10px}
+.gecebtn span{color:var(--brass)}
+.kilit{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.kilit button{width:64px;height:64px;padding:0;display:grid;place-items:center}
+.kilit canvas{width:48px;height:48px;image-rendering:pixelated}
+.yuvalar{display:flex;justify-content:center;gap:8px}
+.yuvalar span{width:52px;height:52px;border:2px dashed var(--line);display:grid;place-items:center}
+.yuvalar canvas{width:40px;height:40px;image-rendering:pixelated}
+.kagit{background:var(--kagit);color:var(--murekkep);border:3px solid #7a5a2a;box-shadow:0 0 0 3px #000;padding:18px 20px;max-width:540px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px;text-align:left}
+.kagit h2{margin:0;font-family:var(--display);font-size:24px;color:#6a1a10}
+.kagit p{margin:0;font-size:21px;line-height:1.2}
+.kagit button{align-self:flex-end;background:#2b1d10;color:var(--kagit);border-color:#7a5a2a}
+.defter-liste{display:flex;flex-direction:column;gap:6px}
+.defter-liste button{text-align:left}
+.olum h2{color:#ff5a4a;font-size:34px}
+@media (max-width:600px) and (min-height:760px){body{font-size:22px}.msg{font-size:23px;min-height:6.2em;padding:10px 13px}.slot{width:54px;height:54px}.slot canvas{width:44px;height:44px}.ipucu{font-size:18px}.app{gap:12px}}
+@media (min-width:900px){body{font-size:24px}button{font-size:24px;padding:5px 14px}.msg{font-size:27px;min-height:5.2em;padding:12px 16px}.slot{width:66px;height:66px}.slot canvas{width:54px;height:54px}.bar .gece{font-size:22px}.puan{font-size:24px}.ipucu{font-size:21px}.etiket{font-size:22px}.kutu p{font-size:25px}.kutu h2{font-size:32px}.kagit p{font-size:25px}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="bar">
+    <div class="gece" id="geceAd">Kırmızı Yalı</div>
+    <div class="sag">
+      <span class="puan" id="puan"></span>
+      <button id="defterBtn" type="button">Defter</button>
+      <button id="menuBtn" type="button">Menü</button>
+    </div>
+  </div>
+  <div class="sahne">
+    <canvas id="sahne" width="320" height="200" aria-label="Oyun sahnesi"></canvas>
+    <div class="etiket" id="etiket" hidden></div>
+    <div class="sayac" id="sayac" hidden><i id="sayacI"></i></div>
+  </div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <div class="alt"><div class="cep" id="cep"></div></div>
+  <div class="ipucu">Dokun: yürü, bak, al. Cepten bir eşya seç, sonra bir şeye dokun: kullan. İki eşya birleşebilir.</div>
+
+  <div class="perde" id="baslik">
+    <div class="kutu">
+      <h1>Kırmızı Yalı</h1>
+      <p>Nermin dün gece rıhtımdaki eski yalıya girdi ve bir daha çıkmadı.</p>
+      <div class="secim" id="baslikSecim"></div>
+      <div class="imza">Bir Mr. Anduv! yapımıdır.</div>
+      <div class="kucuk">Üç gece · sesli oynamanı öneririm</div>
+    </div>
+  </div>
+  <div class="perde" id="kart" hidden><div class="kutu"><h2 id="kartBaslik"></h2><p id="kartMetin"></p><div class="secim" id="kartSecim"></div></div></div>
+  <div class="perde" id="dlg" hidden><div class="kutu"><h2 id="dlgBaslik"></h2><p id="dlgMetin"></p><div id="dlgEk"></div><div class="secim" id="dlgSecim"></div></div></div>
+  <div class="perde" id="kagitP" hidden><div class="kagit"><h2 id="kagitBaslik"></h2><div id="kagitMetin"></div><button id="kagitKapat" type="button">Kapat</button></div></div>
+  <div class="perde olum" id="olum" hidden><div class="kutu"><h2>Öldün!</h2><p id="olumMetin"></p><button id="tekrar" type="button">Tekrar dene</button></div></div>
+</div>
+<script src="js/ses.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/gece1.js"></script>
+<script src="js/gece2.js"></script>
+<script src="js/gece3.js"></script>
+<script src="js/basla.js"></script>
+</body>
+</html>

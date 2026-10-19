@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Pixelify Sans';font-weight:700;src:url(../www/fonts/pixelify-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Pixelify Sans';font-weight:700;src:url(../www/fonts/pixelify-sans-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0131,U+0130,U+011E-011F,U+015E-015F}
+@font-face{font-family:'VT323';src:url(../www/fonts/vt323-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'VT323';src:url(../www/fonts/vt323-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0131,U+0130,U+011E-011F,U+015E-015F}
+html,body{margin:0;background:transparent}canvas{display:block}
+</style></head><body><canvas id="c"></canvas>
+<script>
+// Kırmızı Yalı ikonu: 64x64 pixel art, en yakın komşu ile büyütülür
+const tur = new URLSearchParams(location.search).get('tur') || 'icon';
+const BAY = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => (v + .5) / 16);
+const hx = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+function sahne(g, bg) {
+  const r = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  if (bg) {
+    const st = ['#05061e', '#0a0c30', '#151640', '#24194e'].map(hx);
+    for (let y = 0; y < 42; y++) for (let x = 0; x < 64; x++) { const f = y / 41 * 3, i = Math.min(2, Math.floor(f)), c = (f - i) > BAY[(y & 3) * 4 + (x & 3)] ? st[i + 1] : st[i]; g.fillStyle = `rgb(${c})`; g.fillRect(x, y, 1, 1); }
+    [[4, 4], [22, 3], [34, 8], [46, 5], [58, 10], [8, 20], [40, 2], [54, 18], [28, 14], [3, 30]].forEach(([x, y]) => r(x, y, 1, 1, '#a8a8e8'));
+    // ay
+    g.fillStyle = 'rgba(160,160,230,.25)'; g.beginPath(); g.arc(13.5, 12.5, 8, 0, 7); g.fill();
+    g.fillStyle = '#fff2c0'; g.beginPath(); g.arc(13.5, 12.5, 5, 0, 7); g.fill(); r(11, 11, 2, 1, '#e4d898'); r(14, 14, 2, 1, '#e4d898');
+    // karşı kıyı
+    r(0, 38, 64, 4, '#120f30'); r(6, 34, 1, 5, '#120f30'); r(4, 36, 5, 3, '#120f30'); g.fillStyle = '#120f30'; g.beginPath(); g.arc(6.5, 36, 2.5, Math.PI, 0); g.fill();
+    // su
+    const su = ['#121a52', '#0a1244', '#050b30'].map(hx);
+    for (let y = 42; y < 64; y++) for (let x = 0; x < 64; x++) { const f = (y - 42) / 21 * 2, i = Math.min(1, Math.floor(f)), c = (f - i) > BAY[(y & 3) * 4 + (x & 3)] ? su[i + 1] : su[i]; g.fillStyle = `rgb(${c})`; g.fillRect(x, y, 1, 1); }
+    for (let y = 44; y < 62; y += 2) r(12 + (y % 4 ? 1 : 0), y, 3 + (y % 3), 1, '#e4dc70');
+    for (let y = 47; y < 62; y += 3) for (let x = 22; x < 62; x += 7) r(x + (y % 6 ? 2 : 0), y, 3, 1, (x + y) % 3 ? '#6a1a12' : '#8a2a1a');
+    r(44, 50, 2, 1, '#c8a040'); r(43, 53, 3, 1, '#a07a30');
+  }
+  // yalı
+  r(22, 15, 40, 3, '#2a1408'); r(20, 17, 44, 2, '#3a1c0c');
+  r(24, 19, 36, 28, '#8e2a18'); for (let x = 25; x < 60; x += 2) r(x, 19, 1, 28, '#7a2214'); r(24, 19, 1, 28, '#a83a22');
+  r(28, 21, 26, 14, '#9e3420'); r(28, 21, 26, 1, '#b84a2a'); r(53, 21, 1, 14, '#6a1a0e');
+  for (let i = 0; i < 4; i++) { r(30 + i * 6, 23, 4, 9, '#3a1206'); r(31 + i * 6, 24, 2, 7, i === 2 ? '#ffd860' : '#0a0a1c'); }
+  r(29, 35, 24, 2, '#5a1608');
+  r(26, 38, 4, 6, '#0a0a1c'); r(25, 38, 1, 6, '#2c4a2c'); r(30, 38, 1, 6, '#2c4a2c');
+  r(53, 38, 4, 6, '#0a0a1c'); r(52, 38, 1, 6, '#2c4a2c'); r(57, 38, 1, 6, '#2c4a2c');
+  r(39, 37, 7, 10, '#3a1206'); r(40, 38, 5, 9, '#2a1206'); r(44, 42, 1, 1, '#d4a84a');
+  r(22, 47, 42, 2, '#8a8a96'); r(22, 49, 42, 1, '#5a5a66');
+}
+const c = document.getElementById('c'), g0 = c.getContext('2d');
+const k = document.createElement('canvas'); k.width = 64; k.height = 64; const kg = k.getContext('2d');
+if (tur === 'icon') { c.width = c.height = 1024; sahne(kg, true); g0.imageSmoothingEnabled = false; g0.drawImage(k, 0, 0, 1024, 1024); }
+if (tur === 'fg') { c.width = c.height = 1024; sahne(kg, false); g0.imageSmoothingEnabled = false; g0.drawImage(k, 18, 13, 48, 40, 212, 262, 600, 500); }
+if (tur === 'splash') {
+  c.width = c.height = 2732; g0.fillStyle = '#08070f'; g0.fillRect(0, 0, 2732, 2732); sahne(kg, true); g0.imageSmoothingEnabled = false;
+  g0.drawImage(k, 2732 / 2 - 320, 2732 / 2 - 440, 640, 640);
+  g0.fillStyle = '#b03a22'; g0.font = '700 150px "Pixelify Sans"'; g0.textAlign = 'center'; g0.fillText('Kırmızı Yalı', 2732 / 2, 2732 / 2 + 380);
+  g0.fillStyle = '#d9a84a'; g0.font = '80px VT323'; g0.fillText('Bir Mr. Anduv! yapımıdır.', 2732 / 2, 2732 / 2 + 500);
+}
+</script></body></html>

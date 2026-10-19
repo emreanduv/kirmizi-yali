@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kırmızı Yalı</string>
+    <string name="title_activity_main">Kırmızı Yalı</string>
+    <string name="package_name">com.anduv.kirmiziyali</string>
+    <string name="custom_url_scheme">com.anduv.kirmiziyali</string>
+</resources>

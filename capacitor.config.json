@@ -1,0 +1,8 @@
+{
+  "appId": "com.anduv.kirmiziyali",
+  "appName": "Kırmızı Yalı",
+  "webDir": "www",
+  "backgroundColor": "#08070f",
+  "android": { "backgroundColor": "#08070f" },
+  "ios": { "backgroundColor": "#08070f", "contentInset": "never" }
+}
