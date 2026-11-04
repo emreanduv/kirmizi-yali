@@ -18,7 +18,7 @@
 ## Türkçe
 
 **Kısa açıklama (Google Play, en fazla 80 karakter)**
-Boğaz'da bir yalı, üç gece, bir sır. Dokun, keşfet, bulmacaları çöz.
+Boğaz'da bir yalıda pixel macera ve bulmaca: üç gece, bir sır. Dokun, çöz!
 
 **Alt başlık (App Store, en fazla 30 karakter)**
 Üç gecelik pixel macera
@@ -27,6 +27,8 @@ Boğaz'da bir yalı, üç gece, bir sır. Dokun, keşfet, bulmacaları çöz.
 Nermin rıhtımdaki kırmızı yalıya girdi ve bir daha çıkmadı. Üç gece boyunca yalının sırrını çöz: Karakoncolos, Gulyabani ve Paşa seni bekliyor.
 
 **Uzun açıklama**
+Kırmızı Yalı, İstanbul Boğazı'nda eski bir yalıda geçen, eski usul dokun-ilerle (point and click) bir pixel macera ve bulmaca oyunu. Karakoncolos ve Gulyabani gibi masal yaratıklarıyla dolu üç gecede yalının sırrını çöz.
+
 Nermin dün gece rıhtımdaki eski kırmızı yalıya girdi ve bir daha çıkmadı. Mahallede "O yalıya gece girilmez" derler. Cemil son vapurdan indi, ceketinin yakasını kaldırdı ve rıhtıma yürüdü.
 
 Kırmızı Yalı, eski usul bir dokun-ilerle macera oyunu. Yürü, bak, eşyaları topla, doğru eşyayı doğru yerde kullan. Yalının her odası bir bulmaca, her bulmaca eski bir hikâyenin bir parçası.
@@ -50,14 +52,27 @@ Bir Mr. Anduv! yapımıdır.
 macera,pixel,bulmaca,hikaye,retro,yalı,boğaz,istanbul,korku,karakoncolos,point and click
 
 **Bu sürümde yenilikler**
-İlk sürüm. Üç gece, on beş oda.
+1.0.0: İlk sürüm. Üç gece, on beş oda.
+
+1.1.0 (emoji kullanma):
+Yeni oyuncu rehberi: yeni bir şeyle ilk karşılaştığında kısa ipucu; ana menüde, Menü'de ve Ayarlar'da Nasıl Oynanır.
+Ayarlar: puan ver, arkadaşına öner, Görüş ve öneri (bize yaz), Verilerimi sil.
+Gecenin sonunda başarını paylaş.
+Zamanla yarışta ipucu kartı açıkken süre durur.
+Test ekibimize teşekkürler!
+
+**What's new (1.1.0)**
+New player guide: short tips the first time you meet something new, plus How to Play from the main menu, the in-game menu and Settings.
+Settings: rate the game, tell a friend, send feedback, delete my data.
+Share your score at the end of each night.
+Thanks to our testers!
 
 ---
 
 ## English
 
 **Short description (Google Play, max 80)**
-A mansion on the Bosphorus, three nights, one secret. A pixel point-and-click.
+Point-and-click pixel adventure in a Bosphorus mansion: puzzles, three nights.
 
 **Subtitle (App Store, max 30)**
 A three-night pixel adventure
@@ -66,6 +81,8 @@ A three-night pixel adventure
 Nermin walked into the old red mansion by the shore and never came out. Uncover its secret over three nights. No ads, works offline.
 
 **Full description**
+Kırmızı Yalı is a classic point-and-click pixel adventure and puzzle game set in an old mansion on Istanbul's Bosphorus. Solve the mansion's secret over three nights full of creatures from Turkish folklore.
+
 Nermin walked into the old red mansion by the shore last night and never came out. Cemil steps off the last ferry and walks to the waterfront.
 
 Kırmızı Yalı ("The Red Mansion") is a classic point-and-click adventure. Walk, look, collect items and use the right one in the right place. Every room is a puzzle, and every puzzle is a piece of an old family secret.

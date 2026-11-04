@@ -3,6 +3,7 @@
 Boğaz'da bir yalıda geçen, üç gecelik dokun-ilerle pixel macera oyunu (iOS + Android, Capacitor). Bir Mr. Anduv! yapımıdır.
 
 - `www/` → oyunun kendisi. `js/motor.js` motor, `js/ses.js` ses, `js/gece1-3.js` geceler, `fonts/` yerel yazı tipleri (OFL)
+- `www/js/rehber.js` → oyuncu rehberi (ilk karşılaşmada ipucu), Nasıl Oynanır, Ayarlar: puan ver (`@capacitor-community/in-app-review`), arkadaşına öner (`@capacitor/share`), bize yaz, verilerimi sil. App Store kimliği bilinince içindeki `APP_STORE_ID` doldurulur.
 - `HIKAYE.md` → hikâye ve bulmaca kitabı
 - `assets/` → ikon, açılış ekranı, Google Play öne çıkan görsel (`python3 araclar/gorseller.py` ile üretilir, sonra `npm run ikonlar`)
 - `store/` → mağaza metinleri, form cevapları, ekran görüntüleri

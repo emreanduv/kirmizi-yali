@@ -1,0 +1,207 @@
+/* Kırmızı Yalı — oyuncu rehberi ve test ekibinin önerileri (Malazgirt Akıncıları 1.6 / CBM 4.4 ile aynı paket):
+   - yeni bir şeyle ilk karşılaşınca kısa ipucu kartı ("Anladım" / "Rehberi kapat"),
+   - Nasıl Oynanır (ana menü, Menü ve Ayarlar'dan): bütün ipuçları, görülmeyenler pirinç çerçeveli, "Rehberi baştan göster",
+   - Ayarlar: ses, puan ver (yalnız telefonda), arkadaşına öner, bize yaz, verilerimi sil.
+   Hiçbir veri toplanmaz: puan ve paylaşım telefonun / mağazanın kendi ekranlarıyla yapılır.
+   motor.js'in genel değişkenlerini (G, mesgul, sayac, perdeler, meta, SES) okur; basla.js'ten önce yüklenir. */
+'use strict';
+const REHBER = (() => {
+  const SURUM = '1.1.0';
+  const ANAHTAR = 'kirmizi-yali-rehber', PUANK = 'kirmizi-yali-puan';
+  const PLAY = 'https://play.google.com/store/apps/details?id=com.anduv.kirmiziyali';
+  const APP_STORE_ID = ''; // App Store Connect → Uygulama Bilgileri → Apple ID (bilinince yazılır)
+  const APPSTORE = APP_STORE_ID ? `https://apps.apple.com/app/id${APP_STORE_ID}` : 'https://apps.apple.com/tr/search?term=K%C4%B1rm%C4%B1z%C4%B1%20Yal%C4%B1';
+  const oku = (k, v) => { try { const x = JSON.parse(localStorage.getItem(k)); return x == null ? v : x; } catch (e) { return v; } };
+  const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const platform = () => { try { const p = window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform(); if (p) return p; } catch (e) {} return 'web'; };
+  const mobil = () => ['ios', 'android'].includes(platform());
+  const magaza = () => platform() === 'ios' ? APPSTORE : PLAY;
+  // Eklentiyi çağır (paketleyici yok: Capacitor köprüsünden doğrudan)
+  const yerel = (eklenti, yontem, ayar) => {
+    const C = window.Capacitor;
+    if (C && C.Plugins && C.Plugins[eklenti] && C.Plugins[eklenti][yontem]) return C.Plugins[eklenti][yontem](ayar || {});
+    if (C && C.nativePromise) return C.nativePromise(eklenti, yontem, ayar || {});
+    return Promise.reject(new Error('yok'));
+  };
+
+  /* ---- ipuçları ---- */
+  const IPUCU = {
+    oyun: ['Gezinmek', 'Sahnede bir yere dokun, Cemil oraya yürür. Bir şeyin üstüne dokununca ona bakar, alır ya da konuşur. Parmağını gezdirirsen sol üstte adı görünür. Metin kutusuna dokunmak yazıyı hemen bitirir.'],
+    cep: ['Cep', 'Aldığın eşyalar alttaki cebe girer. Bir eşyaya dokun, sonra sahnede bir şeye dokun: onu orada kullanırsın. Seçili eşyaya bir daha dokunursan ne olduğunu okursun. Bir eşyayı seçip başka bir eşyaya dokunursan ikisini birleştirmeyi denersin.'],
+    puan: ['Puan', 'Her gecenin 50 puanı var; bulmacaları çözdükçe, gizli şeyleri buldukça artar. Açılan geceleri ana menüden yeniden oynayıp puanını yükseltebilirsin.'],
+    defter: ['Defter', 'Bulduğun mektuplar Defter\'de birikir. Üstteki Defter düğmesinden istediğin an yeniden okuyabilirsin; yalının sırrı parça parça onlarda.'],
+    sayac: ['Zamanla yarış', 'Sahnenin altındaki kırmızı çizgi kalan zamanı gösterir. Bitmeden doğru şeyi yapmalısın. Bu kart açıkken zaman durur.'],
+    olum: ['Öldün mü?', 'Yalıda yanlış adım çoğu zaman komik bir ölümle biter, dert etme: Tekrar dene seni bu odaya girdiğin ana, cebindekilerle birlikte geri götürür.'],
+  };
+  const SIRA = ['oyun', 'cep', 'puan', 'defter', 'sayac', 'olum'];
+
+  function durum() {
+    let d = oku(ANAHTAR, null);
+    if (!d) {
+      d = { gor: {}, kapali: false };
+      // Eski oyuncu: rehberden önce oynamaya başlamışsa temel ipuçlarını zorla gösterme
+      const m = meta();
+      if (m.kayit || m.sonraki || (m.acik || 1) > 1 || m.puan || m.bitti) { d.gor.oyun = 1; d.gor.cep = 1; d.gor.puan = 1; }
+      if ((m.defter || []).length) d.gor.defter = 1;
+      yaz(ANAHTAR, d);
+    }
+    return d;
+  }
+  const kaydet = d => yaz(ANAHTAR, d);
+  const bastan = () => kaydet({ gor: {}, kapali: false });
+
+  /* ---- katman ---- */
+  const st = document.createElement('style');
+  st.textContent = `#rehberP{z-index:6}#rehberP.ust{align-items:flex-start;background:rgba(5,4,12,.45)}
+  #rehberP .kutu{text-align:left}#rehberP .kutu h2{text-align:center}
+  .rh-sat{border:2px solid var(--line);padding:6px 10px;margin:0 0 6px}.rh-sat.yeni{border-color:var(--brass);box-shadow:0 0 0 2px var(--asi)}
+  .rh-sat b{color:var(--brass);font-weight:normal;display:block}.rh-sat span{font-size:19px}
+  .rh-etk{color:var(--dim);font-size:16px;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+  .rh-yan{display:flex;gap:7px;flex-wrap:wrap}.rh-yan button{flex:1}
+  .rh-tehlike{border-color:var(--asi)!important;color:#f0b8a8}
+  .ky-sira{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.ky-sira button{flex:1 1 auto}
+  #rhTost{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;background:#0b0a1f;border:2px solid var(--brass);padding:6px 12px;font-size:19px;max-width:90vw;text-align:center}`;
+  document.head.appendChild(st);
+  const P = document.createElement('div'); P.className = 'perde'; P.id = 'rehberP'; P.hidden = true;
+  P.innerHTML = '<div class="kutu" role="dialog" aria-modal="true"></div>';
+  document.getElementById('app').appendChild(P);
+  perdeler.push('rehberP'); // oyun girdisi bu perde açıkken durur
+  const K = P.firstChild;
+  let kapanis = null, acilis = 0;
+  function ac(html, ust) {
+    K.innerHTML = html; P.classList.toggle('ust', !!ust); P.hidden = false; acilis = simdi();
+  }
+  function kapat() {
+    P.hidden = true; K.innerHTML = '';
+    if (sayac) sayac.bas += simdi() - acilis; // kart açıkken geçen süre sayılmaz
+    const f = kapanis; kapanis = null; f && f();
+  }
+  const btn = (a, t, sinif) => `<button type="button" data-a="${a}"${sinif ? ` class="${sinif}"` : ''}>${t}</button>`;
+  const bagla = (h) => K.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => h[b.dataset.a] && h[b.dataset.a](b); });
+  let tz;
+  function tost(m) {
+    let t = document.getElementById('rhTost');
+    if (!t) { t = document.createElement('div'); t.id = 'rhTost'; document.body.appendChild(t); }
+    t.textContent = m; t.hidden = false; clearTimeout(tz); tz = setTimeout(() => { t.hidden = true; }, 2600);
+  }
+
+  /* ---- ipucu kartı: sırada bekler, sahne ya da perde boşalınca gösterilir ---- */
+  const kuyruk = [];
+  function ipucu(k) {
+    const d = durum();
+    if (!IPUCU[k] || d.kapali || d.gor[k] || kuyruk.includes(k)) return;
+    kuyruk.push(k);
+  }
+  setInterval(() => {
+    if (!kuyruk.length || !oyunda || mesgul || perdeAcik()) return;
+    const k = kuyruk.shift(), d = durum();
+    if (d.kapali || d.gor[k]) return;
+    ac(`<h2>${esc(IPUCU[k][0])}</h2><p>${esc(IPUCU[k][1])}</p><div class="rh-yan">${btn('tamam', 'Anladım')}${btn('kapat', 'Rehberi kapat')}</div>`, true);
+    bagla({
+      tamam: () => { const x = durum(); x.gor[k] = 1; kaydet(x); kapat(); },
+      kapat: () => { const x = durum(); x.gor[k] = 1; x.kapali = true; kaydet(x); kuyruk.length = 0; kapat(); },
+    });
+  }, 400);
+
+  /* ---- Nasıl Oynanır ---- */
+  function nasil(geri) {
+    const d = durum();
+    const liste = SIRA.map(k => `<div class="rh-sat${d.gor[k] ? '' : ' yeni'}"><b>${esc(IPUCU[k][0])}</b><span>${esc(IPUCU[k][1])}</span></div>`).join('');
+    ac(`<h2>Nasıl Oynanır</h2>
+      <p>Nermin rıhtımdaki eski kırmızı yalıya girdi ve çıkmadı. Cemil olarak üç gece boyunca yalıyı dolaş, eşyaları topla, doğru eşyayı doğru yerde kullan ve sırrı çöz.</p>
+      <p class="kucuk">Çerçevesi parlayanlar henüz karşılaşmadığın ipuçları.</p>${liste}
+      <div class="secim">${btn('bastan', 'Rehberi baştan göster')}${btn('geri', 'Kapat')}</div>
+      <div class="imza" style="text-align:center">Bir Mr. Anduv! yapımıdır.</div>`);
+    kapanis = geri || null;
+    bagla({ bastan: () => { bastan(); kapanis = null; tost('Rehber açıldı: ipuçları yeniden gösterilecek.'); nasil(geri); }, geri: kapat });
+  }
+
+  /* ---- Ayarlar ---- */
+  function ayarlar(geri) {
+    ac(`<h2>Ayarlar</h2><div class="secim">
+      ${btn('ses', SES.acikMi() ? 'Ses: açık' : 'Ses: kapalı')}
+      ${btn('nasil', 'Nasıl Oynanır')}
+      ${mobil() ? btn('puan', '★ Puan ver') : ''}
+      ${btn('oner', 'Arkadaşına öner')}
+      <div class="rh-etk">Görüş ve öneri</div>
+      ${btn('yaz', 'Bize yaz')}
+      <div class="rh-etk">Veriler</div>
+      ${btn('sil', 'Verilerimi sil', 'rh-tehlike')}
+      ${btn('geri', 'Kapat')}</div>
+      <p class="kucuk" style="text-align:center">Kırmızı Yalı ${esc(SURUM)} · ${esc(platform())} · reklam yok, veri toplanmaz</p>
+      <div class="imza" style="text-align:center">Bir Mr. Anduv! yapımıdır.</div>`);
+    kapanis = geri || null;
+    bagla({
+      ses: b => { SES.ac(!SES.acikMi()); b.textContent = SES.acikMi() ? 'Ses: açık' : 'Ses: kapalı'; },
+      nasil: () => { kapanis = null; nasil(() => ayarlar(geri)); },
+      puan: () => puanVer(),
+      oner: () => paylas(),
+      yaz: () => bizeYaz(),
+      sil: () => { kapanis = null; silOnay(() => ayarlar(geri)); },
+      geri: kapat,
+    });
+  }
+  function silOnay(geri) {
+    ac(`<h2>Verilerimi sil</h2><p>Bu cihazdaki bütün Kırmızı Yalı verileri silinir: kaldığın yer, açılan geceler, puanlar, defterdeki mektuplar, ses ayarı ve rehber. Bu işlem geri alınamaz.</p>
+      <p class="kucuk">Bu veriler zaten yalnızca bu cihazda duruyor; hiçbir yere gönderilmedi.</p>
+      <div class="rh-yan">${btn('evet', 'Evet, sil', 'rh-tehlike')}${btn('hayir', 'Vazgeç')}</div>`);
+    kapanis = null;
+    bagla({ evet: () => { verileriSil(); kapat(); tost('Verilerin silindi.'); setTimeout(() => location.reload(), 900); }, hayir: () => { kapanis = geri; kapat(); } });
+  }
+
+  /* ---- paylaş: telefonun paylaşım menüsü, yoksa tarayıcınınki, yoksa panoya kopyala ---- */
+  async function paylas(metin) {
+    metin = metin || 'Kırmızı Yalı: Boğaz\'da eski bir yalı, üç gece ve bir sır. Dokun, keşfet, bulmacaları çöz!';
+    const url = magaza();
+    try {
+      if (mobil()) { await yerel('Share', 'share', { title: 'Kırmızı Yalı', text: metin, url, dialogTitle: 'Arkadaşına öner' }); return; }
+      if (navigator.share) { await navigator.share({ title: 'Kırmızı Yalı', text: metin, url }); return; }
+    } catch (e) { if (/cancel|abort/i.test((e && (e.message || e.name)) || '')) return; }
+    try { await navigator.clipboard.writeText(metin + ' ' + url); tost('Bağlantı kopyalandı, istediğin yere yapıştır.'); } catch (e) { tost(url); }
+  }
+
+  /* ---- bize yaz ---- */
+  function ilerleme() {
+    const m = meta(), p = m.puan || {};
+    return `açık gece ${m.acik || 1}/3${m.bitti ? ' (bitti)' : ''}, puan ${[1, 2, 3].map(n => p[n] || 0).join('/')}, mektup ${(m.defter || []).length}`;
+  }
+  function bizeYaz() {
+    const konu = `Kırmızı Yalı – Görüş ve öneri (${SURUM}, ${platform()})`;
+    const govde = `Merhaba, oyunla ilgili görüşüm:\n\n\n— Kırmızı Yalı ${SURUM} · ${platform()} · ${ilerleme()}`;
+    location.href = 'mailto:emreanduvart@gmail.com?subject=' + encodeURIComponent(konu) + '&body=' + encodeURIComponent(govde);
+  }
+
+  /* ---- puan: yalnız telefonda; 1. ve 3. gecenin sonunda, en çok iki kez; ölümde asla ---- */
+  const puanD = () => oku(PUANK, { n: 0, tamam: false, son: '' });
+  function puanSor(an, sonra) {
+    const pd = puanD();
+    if (!mobil() || pd.tamam || pd.n >= 2 || pd.son === an) { sonra && sonra(); return false; }
+    pd.son = an; pd.n++; yaz(PUANK, pd);
+    ac(`<h2>Yalı hoşuna gitti mi?</h2><p style="text-align:center">Kırmızı Yalı'yı beğendiysen mağazada birkaç yıldız, başka meraklılara yol gösterir.</p>
+      <div class="secim">${btn('puan', '★ Puan ver')}${btn('oner', 'Önerim var')}${btn('sonra', 'Sonra')}</div>`);
+    kapanis = sonra || null;
+    bagla({ puan: () => { kapat(); puanVer(); }, oner: () => { kapat(); bizeYaz(); }, sonra: kapat });
+    return true;
+  }
+  async function puanVer() {
+    const pd = puanD(); pd.tamam = true; yaz(PUANK, pd);
+    try { if (mobil()) { await yerel('InAppReview', 'requestReview'); return; } } catch (e) {}
+    try { window.open(magaza(), '_blank'); } catch (e) { location.href = magaza(); }
+  }
+
+  /* ---- verilerimi sil: oyunda satın alma yok; yalnız bu oyunun anahtarları ---- */
+  function verileriSil() {
+    try { Object.keys(localStorage).forEach(k => { if (k.startsWith('kirmizi-yali') || k === 'ky-ses') localStorage.removeItem(k); }); } catch (e) {}
+    try { sessionStorage.clear(); } catch (e) {}
+  }
+
+  // Ana menüdeki düğmeler
+  const bas = id => document.getElementById(id);
+  bas('nasilBtn').onclick = () => nasil();
+  bas('ayarBtn').onclick = () => ayarlar();
+  bas('onerBtn').onclick = () => paylas();
+
+  return { SURUM, ipucu, nasil, ayarlar, paylas, bizeYaz, puanSor, puanVer, verileriSil, durum, bastan, ilerleme, platform, IPUCU };
+})();
+window.REHBER = REHBER;

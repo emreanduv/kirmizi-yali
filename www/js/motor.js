@@ -284,9 +284,9 @@ function yaziAdim() {
 }
 $('msg').addEventListener('click', () => { yaziGoster = yaziHedef.length; $('msg').innerHTML = yaziHedef; });
 const var_ = k => G.cep.includes(k);
-function al(k, ses = true) { if (!var_(k)) G.cep.push(k); if (ses) SES.efekt.al(); cepCiz(); }
+function al(k, ses = true) { if (!var_(k)) G.cep.push(k); if (ses) SES.efekt.al(); cepCiz(); window.REHBER?.ipucu('cep'); }
 function birak(k) { G.cep = G.cep.filter(x => x !== k); if (sec === k) sec = null; cepCiz(); }
-function puan(n) { G.puan += n; puanCiz(); }
+function puan(n) { G.puan += n; puanCiz(); window.REHBER?.ipucu('puan'); }
 function puanCiz() { $('puan').textContent = G ? `Puan ${G.puan}/${GECE[G.gece].maks}` : ''; }
 const OLMAZ = ['Bunun burada işe yarayacağını sanmıyorum.', 'Olmaz, Cemil. Başka bir şey dene.', 'Hiçbir şey olmadı.', 'Bu ikisinin birbiriyle işi yok.'];
 const olmaz = () => soyle(OLMAZ[Math.random() * OLMAZ.length | 0]);
@@ -340,6 +340,7 @@ let kagitSonra = null;
 function deftereEkle(id, ac = true, sonra) {
   const m = meta(); m.defter = m.defter || []; if (!m.defter.includes(id)) m.defter.push(id); metaYaz(m);
   if (ac) { kagitSonra = sonra || null; kagit(id); }
+  window.REHBER?.ipucu('defter');
 }
 $('defterBtn').onclick = () => {
   if (mesgul && oyunda) return;
@@ -352,6 +353,8 @@ $('defterBtn').onclick = () => {
 $('menuBtn').onclick = () => {
   soru('Menü', '', [
     [SES.acikMi() ? 'Sesi kapat' : 'Sesi aç', () => { SES.ac(!SES.acikMi()); }],
+    ['Nasıl Oynanır', () => { window.REHBER?.nasil(); }],
+    ['Ayarlar', () => { window.REHBER?.ayarlar(); }],
     ['Ana menüye dön', () => { anaMenu(); }],
     ['Devam et']
   ]);
@@ -363,8 +366,9 @@ function olum(metin) {
 $('tekrar').onclick = () => {
   $('olum').hidden = true; G = JSON.parse(ani); sec = null; puanCiz(); cepCiz();
   soyle('Bir daha dene, Cemil. Nermin bekliyor.');
+  window.REHBER?.ipucu('olum');
 };
-function sayacBasla(sn, bitince) { sayac = { bas: simdi(), sn, bitince }; $('sayac').hidden = false; }
+function sayacBasla(sn, bitince) { sayac = { bas: simdi(), sn, bitince }; $('sayac').hidden = false; window.REHBER?.ipucu('sayac'); }
 function sayacDur() { sayac = null; $('sayac').hidden = true; }
 function sahne(adimlar, son) { // [[ms, fn], ...] mutlak zamanlar
   mesgul = true; let enSon = 0;
@@ -398,7 +402,7 @@ function geceBasla(n, devam) {
   if (devam) { soyle(`${GECE[G.gece].ad}. Kaldığın yerden devam ediyorsun.`); }
   else {
     oyunda = false;
-    kart(GECE[n].ad, GECE[n].giris, [['Başla', () => { oyunda = true; SES.baslat(); ODA[G.oda].gir && ODA[G.oda].gir(); }]]);
+    kart(GECE[n].ad, GECE[n].giris, [['Başla', () => { oyunda = true; SES.baslat(); ODA[G.oda].gir && ODA[G.oda].gir(); window.REHBER?.ipucu('oyun'); }]]);
   }
 }
 function geceBitti() {
@@ -406,12 +410,18 @@ function geceBitti() {
   m.puan = m.puan || {}; m.puan[n] = Math.max(m.puan[n] || 0, G.puan);
   if (n < 3) { m.acik = Math.max(m.acik || 1, n + 1); m.kayit = null; m.sonraki = n + 1; } else { m.kayit = null; m.sonraki = null; m.bitti = true; }
   metaYaz(m); oyunda = false;
-  const gc = GECE[n];
-  if (n < 3) kart('Sabah oldu', `${gc.son}<br><br>Bu gecenin puanı: <b>${G.puan}/${gc.maks}</b>`, [[`${GECE[n + 1].ad}`, () => geceBasla(n + 1)], ['Ana menü', anaMenu]]);
-  else {
-    const top = [1, 2, 3].reduce((s, k) => s + (m.puan[k] || 0), 0);
-    kart('Son', `${gc.son}<br><br>Üç gecenin puanı: <b>${top}/150</b><br><br><span class="imza">Bir Mr. Anduv! yapımıdır.</span>`, [['Ana menü', anaMenu]]);
-  }
+  const gc = GECE[n], gp = G.puan;
+  // Başarı anı: paylaş; 1. ve 3. gecenin sonunda nazik puan sorusu (yalnız telefonda, en çok iki kez)
+  const goster = () => {
+    if (n < 3) kart('Sabah oldu', `${gc.son}<br><br>Bu gecenin puanı: <b>${gp}/${gc.maks}</b>`, [[`${GECE[n + 1].ad}`, () => geceBasla(n + 1)], ['Ana menü', anaMenu],
+      ['Paylaş', () => { window.REHBER?.paylas(`Kırmızı Yalı'da ${gc.ad} bitti: ${gp}/${gc.maks} puan! Boğaz'daki yalının sırrını sen de çöz:`); goster(); }]]);
+    else {
+      const top = [1, 2, 3].reduce((s, k) => s + (m.puan[k] || 0), 0);
+      kart('Son', `${gc.son}<br><br>Üç gecenin puanı: <b>${top}/150</b><br><br><span class="imza">Bir Mr. Anduv! yapımıdır.</span>`, [['Ana menü', anaMenu],
+        ['Paylaş', () => { window.REHBER?.paylas(`Kırmızı Yalı'nın sırrını çözdüm: üç gecede ${top}/150 puan! Sen de dene:`); goster(); }]]);
+    }
+  };
+  if ((n === 1 || n === 3) && window.REHBER) REHBER.puanSor('gece' + n, goster); else goster();
 }
 function anaMenu() {
   zamanlariTemizle(); sayacDur(); oyunda = false; ['kart', 'dlg', 'kagitP', 'olum'].forEach(p => $(p).hidden = true);

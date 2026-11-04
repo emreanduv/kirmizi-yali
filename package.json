@@ -1,6 +1,6 @@
 {
   "name": "kirmizi-yali",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Kırmızı Yalı - Boğaz'da bir yalıda geçen üç gecelik pixel macera oyunu (iOS + Android, Capacitor)",
   "scripts": {
@@ -11,10 +11,12 @@
     "ikonlar": "capacitor-assets generate --ios --android --iconBackgroundColor '#0b0a1f' --iconBackgroundColorDark '#0b0a1f' --splashBackgroundColor '#08070f' --splashBackgroundColorDark '#08070f'"
   },
   "dependencies": {
+    "@capacitor-community/in-app-review": "^8.0.0",
     "@capacitor/android": "^8.5.3",
     "@capacitor/cli": "^8.5.3",
     "@capacitor/core": "^8.5.3",
-    "@capacitor/ios": "^8.5.3"
+    "@capacitor/ios": "^8.5.3",
+    "@capacitor/share": "^8.0.3"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5"
