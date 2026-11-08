@@ -352,6 +352,8 @@ $('defterBtn').onclick = () => {
 };
 $('menuBtn').onclick = () => {
   soru('Menü', '', [
+    ['Kaydet', () => { kaydetMenu(); }],
+    ['Kayıt yükle', () => { yukleMenu(); }],
     [SES.acikMi() ? 'Sesi kapat' : 'Sesi aç', () => { SES.ac(!SES.acikMi()); }],
     ['Nasıl Oynanır', () => { window.REHBER?.nasil(); }],
     ['Ayarlar', () => { window.REHBER?.ayarlar(); }],
@@ -361,13 +363,55 @@ $('menuBtn').onclick = () => {
 };
 function olum(metin) {
   bekleyen = null; sayacDur(); mesgul = false; SES.efekt.olum();
-  $('olumMetin').textContent = metin; $('olum').hidden = false;
+  $('olumMetin').textContent = metin; $('olumYukle').hidden = !yuvalar().some(Boolean); $('olum').hidden = false;
 }
+$('olumYukle').onclick = () => { $('olum').hidden = true; yukleMenu(() => { $('olum').hidden = false; }); };
 $('tekrar').onclick = () => {
-  $('olum').hidden = true; G = JSON.parse(ani); sec = null; puanCiz(); cepCiz();
+  $('olum').hidden = true; zamanlariTemizle(); G = JSON.parse(ani); sec = null; puanCiz(); cepCiz();
+  tehlikeKur();
   soyle('Bir daha dene, Cemil. Nermin bekliyor.');
-  window.REHBER?.ipucu('olum');
+  window.REHBER?.ipucu('olum'); window.REHBER?.ipucu('kayit');
 };
+// Zamanlı tehlike odaları (çatı arası, sarnıç) ölümden ya da kayıt yüklemeden sonra yeniden kurulur.
+function tehlikeKur() { const o = G && ODA[G.oda]; if (o && o.tehlike) o.tehlike(); }
+
+/* ---- Elle kaydet / yükle: Hugo'daki gibi oyunun her anında, 3 yuva ---- */
+const YUVA = 3;
+function yuvalar() { const m = meta(); const y = Array.isArray(m.yuva) ? m.yuva : []; return [...Array(YUVA)].map((_, i) => y[i] || null); }
+function yuvaEtiket(y) {
+  const d = new Date(y.t), saat = d.toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  return `${GECE[y.gece] ? GECE[y.gece].ad : ''} · ${ODA[y.oda] ? ODA[y.oda].ad : ''} · ${y.puan} puan · ${saat}`;
+}
+function kayitEngeli() {
+  if (!G || !oyunda) return 'Önce bir geceye başla.';
+  const o = ODA[G.oda];
+  if (sayac || (o && o.tehlikeVar && o.tehlikeVar())) return 'Şimdi olmaz! Önce şu tehlikeyi atlat.';
+  if (mesgul || G.safak >= 0) return 'Şimdi olmaz. Sahne bitsin, sonra kaydet.';
+  return '';
+}
+function yuvaListesi(fn, bosGoster) {
+  const d = document.createElement('div'); d.className = 'defter-liste';
+  yuvalar().forEach((y, i) => {
+    if (!y && !bosGoster) return;
+    const b = document.createElement('button'); b.type = 'button';
+    b.textContent = y ? `${i + 1}. ${yuvaEtiket(y)}` : `${i + 1}. Boş yuva`;
+    b.onclick = () => fn(i, y); d.appendChild(b);
+  });
+  return d;
+}
+function kaydetMenu() {
+  const engel = kayitEngeli(); if (engel) return soru('Kaydet', engel, [['Tamam']]);
+  soru('Kaydet', 'Hangi yuvaya kaydedeyim? Dolu bir yuva seçersen eski kaydın yerine yazılır.', [['Vazgeç']], yuvaListesi((i) => {
+    const m = meta(); m.yuva = yuvalar();
+    m.yuva[i] = { t: Date.now(), gece: G.gece, oda: G.oda, puan: G.puan, kayit: JSON.stringify(G) };
+    metaYaz(m); $('dlg').hidden = true; SES.efekt.sayfa(); soyle(`Oyun ${i + 1}. yuvaya kaydedildi.`);
+  }, true));
+}
+function yukleMenu(vazgec) {
+  const dolu = yuvalar().some(Boolean);
+  soru('Kayıt yükle', dolu ? 'Hangi kaydı açayım?' : 'Henüz kaydedilmiş bir oyun yok. Oyun sırasında Menü → Kaydet ile istediğin an kaydedebilirsin.', [['Vazgeç', vazgec]],
+    dolu ? yuvaListesi((i, y) => { $('dlg').hidden = true; $('olum').hidden = true; SES.baslat(); geceBasla(y.gece, y.kayit); }) : null);
+}
 function sayacBasla(sn, bitince) { sayac = { bas: simdi(), sn, bitince }; $('sayac').hidden = false; window.REHBER?.ipucu('sayac'); }
 function sayacDur() { sayac = null; $('sayac').hidden = true; }
 function sahne(adimlar, son) { // [[ms, fn], ...] mutlak zamanlar
@@ -399,7 +443,7 @@ function geceBasla(n, devam) {
   $('geceAd').textContent = GECE[G.gece].ad; puanCiz(); cepCiz();
   const m = meta(); m.acik = Math.max(m.acik || 1, G.gece); metaYaz(m);
   kaydet();
-  if (devam) { soyle(`${GECE[G.gece].ad}. Kaldığın yerden devam ediyorsun.`); }
+  if (devam) { tehlikeKur(); soyle(`${GECE[G.gece].ad}. Kaldığın yerden devam ediyorsun.`); }
   else {
     oyunda = false;
     kart(GECE[n].ad, GECE[n].giris, [['Başla', () => { oyunda = true; SES.baslat(); ODA[G.oda].gir && ODA[G.oda].gir(); window.REHBER?.ipucu('oyun'); }]]);
@@ -430,6 +474,7 @@ function anaMenu() {
   if (m.kayit) { try { const k = JSON.parse(m.kayit); btn('Devam et', () => geceBasla(k.gece, m.kayit), GECE[k.gece].ad); } catch (e) {} }
   else if (m.sonraki) btn('Devam et', () => geceBasla(m.sonraki), GECE[m.sonraki].ad);
   btn('Yeni oyun', () => geceBasla(1));
+  if (yuvalar().some(Boolean)) btn('Kayıt yükle', () => yukleMenu());
   const acik = m.acik || 1;
   for (let n = 2; n <= Math.min(3, acik); n++) btn(GECE[n].ad, () => geceBasla(n), m.puan && m.puan[n] ? `${m.puan[n]}/50` : '');
   $('baslik').hidden = false; $('geceAd').textContent = 'Kırmızı Yalı'; $('puan').textContent = '';

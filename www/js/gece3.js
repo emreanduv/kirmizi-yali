@@ -136,9 +136,59 @@ ODA.kutuphane = {
 };
 
 /* ---------- ÇATI ARASI ---------- */
+/* Zamanlı tehlike (Hugo'daki yarasalar gibi): lambanın ışığı yarasaları uyandırır, süre bitmeden ışığı saklamak gerekir. */
+let yarasa = null; // { durum: 'asili' | 'ucus' | 'gidis', t }
+function yarasaKur() {
+  yarasa = null;
+  if (!G || G.gece !== 3 || G.F.yarasaGitti) return;
+  yarasa = { durum: 'asili', t: simdi() };
+  zamanlar.push(setTimeout(yarasaUyan, 1600));
+}
+function yarasaUyan() {
+  if (!yarasa || yarasa.durum !== 'asili' || !G || G.oda !== 'cati' || !oyunda) return;
+  yarasa.durum = 'ucus'; yarasa.t = simdi(); SES.efekt.kanat();
+  soyle('Lambanın ışığı kirişteki yarasaları uyandırdı! Kanat kanat üstüne sana doğru geliyorlar. <b>Işığı sakla!</b>');
+  sayacBasla(7, () => {
+    yarasa = null; SES.efekt.kanat();
+    olum('Yarasalar lambanın ışığına üşüştü. Kanatların arasında merdiveni ıskaladın ve kendini haremin halısında buldun. Yarasalar yukarıda hâlâ kıkırdıyor.');
+  });
+}
+function yarasaSaklan() {
+  sayacDur(); yarasa.durum = 'gidis'; yarasa.t = simdi(); G.F.yarasaGitti = 1; SES.efekt.kanat();
+  soyle('Lambayı sandığın içine sokup kapağı aralık bıraktın, kendin de arkasına çömeldin. Işığı kaybeden yarasalar yuvarlak pencereden gecenin içine döküldü.');
+}
+function yarasaKonum(i, t) {
+  const h = G.kahraman, a = t * 4 + i * 0.63, r = 26 + (i % 3) * 12;
+  return [h.x + Math.cos(a) * r, h.y - 44 + Math.sin(a * 1.3) * 16];
+}
+function yarasaTek(g, x, y, t, i) {
+  const k = Math.sin(t * 28 + i * 2) > 0 ? -3 : 2;
+  R(g, x - 1, y - 1, 3, 3, '#0a0608');
+  P(g, [x - 1, y, x - 7, y + k, x - 4, y + 2], '#140c10');
+  P(g, [x + 1, y, x + 7, y + k, x + 4, y + 2], '#140c10');
+}
+function yarasaCiz(g, t) {
+  if (!yarasa) return;
+  if (yarasa.durum === 'asili') {
+    for (let i = 0; i < 8; i++) { const x = 60 + i * 10 + (i % 2) * 3, y = 68 + Math.sin(t * 1.5 + i) * 0.5; R(g, x, y, 3, 6, '#0c080a'); R(g, x - 1, y, 5, 1, '#0c080a'); }
+    return;
+  }
+  const n = 10;
+  if (yarasa.durum === 'ucus') { for (let i = 0; i < n; i++) { const [x, y] = yarasaKonum(i, t); yarasaTek(g, x, y, t, i); } return; }
+  const u = (simdi() - yarasa.t) / 1.8;
+  if (u >= 1) { yarasa = null; return; }
+  for (let i = 0; i < n; i++) { const [x0, y0] = yarasaKonum(i, yarasa.t); const v = Math.min(1, u * (1 + i * 0.08)); A(g, 1 - v * 0.6); yarasaTek(g, x0 + (160 - x0) * v, y0 + (30 - y0) * v - Math.sin(v * Math.PI) * 18, t, i); A(g, 1); }
+}
+function yarasaGoz(g, t) { // karanlığın üstünde kırmızı gözler
+  if (!yarasa || yarasa.durum !== 'ucus') return;
+  for (let i = 0; i < 10; i++) { const [x, y] = yarasaKonum(i, t); R(g, x - 1, y - 1, 1, 1, '#ff3a2a'); R(g, x + 1, y - 1, 1, 1, '#ff3a2a'); }
+}
 ODA.cati = {
   id: 'cati', ad: 'Çatı arası', profil: 'cati', alan: [40, 160, 290, 194],
-  gir() { soyle(G.F.yem ? 'Çatı arası. Güvercinler aşağıda ekmek kırıntılarıyla meşgul.' : 'Çatı arası. Kirişlerden ay ışığı sızıyor. Bir kirişin üstünde güvercinler uyuklamış; yuvalarında pirinç bir şey parlıyor.'); },
+  gir() { yarasaKur(); soyle(G.F.yem ? 'Çatı arası. Güvercinler aşağıda ekmek kırıntılarıyla meşgul.' : 'Çatı arası. Kirişlerden ay ışığı sızıyor. Bir kirişin üstünde güvercinler uyuklamış; yuvalarında pirinç bir şey parlıyor.'); },
+  tehlike() { yarasaKur(); },
+  tehlikeVar() { return !!yarasa && yarasa.durum === 'ucus'; },
+  son(g, t) { yarasaGoz(g, t); },
   arka(g) {
     vgrad(g, 0, 0, 320, 200, ['#14100c', '#1e1812', '#2a2018']);
     P(g, [0, 0, 160, 0, 0, 120], '#0e0a08'); P(g, [320, 0, 160, 0, 320, 120], '#0e0a08');
@@ -162,6 +212,7 @@ ODA.cati = {
     for (let i = 0; i < 3; i++) { A(g, 0.07 + Math.sin(t * 0.7 + i) * 0.02); P(g, [100 + i * 60, 0, 112 + i * 60, 0, 140 + i * 60, 200, 116 + i * 60, 200], '#c8c8e8'); A(g, 1); }
     for (let i = 0; i < 14; i++) { const x = 100 + i * 9 + Math.sin(t * 0.5 + i) * 10, y = (t * (3 + i % 4) + i * 17) % 200; A(g, 0.5); R(g, x, y, 1, 1, '#e8e0c8'); A(g, 1); }
     if (!F.kurma) { R(g, 228, 53, 6, 3, '#d8b040'); A(g, 0.5 + Math.sin(t * 4) * 0.3); R(g, 230, 52, 1, 1, '#fff8c0'); A(g, 1); }
+    yarasaCiz(g, t);
     if (!F.yem) { cizGuvercin(g, 214, 56, t, 0); cizGuvercin(g, 232, 55, t, 1); cizGuvercin(g, 244, 58, t, 2); }
     else { const u = Math.min(1, (simdi() - F.yemT) / 1.5);
       [[214, 56, 120, 172], [232, 55, 132, 176], [244, 58, 144, 171]].forEach(([x0, y0, x1, y1], i) => { const x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * u - Math.sin(u * Math.PI) * 20; cizGuvercin(g, x, y, t, i, u < 1); });
@@ -171,7 +222,13 @@ ODA.cati = {
   hs() {
     const F = G.F, L = [
       { n: 'Aşağı in', r: [140, 182, 40, 18], w: [160, 190], f() { git('harem', 138, 162); } },
-      { n: 'Sandıklar', r: [18, 110, 54, 52], w: [56, 176], f() { soyle('Naftalin kokan sandıklar. Birinde çocuk elbiseleri, birinde çeyiz örtüleri.'); } },
+      { n: 'Sandıklar', r: [18, 110, 54, 52], w: [56, 176], f() {
+        if (yarasa && yarasa.durum === 'ucus') return yarasaSaklan();
+        soyle('Naftalin kokan sandıklar. Birinde çocuk elbiseleri, birinde çeyiz örtüleri.'); } },
+      { n: 'Yarasalar', r: [56, 62, 84, 22], gizli: !yarasa || yarasa.durum !== 'asili', f(e) {
+        if (e === 'lambaY') return soyle('Lambayı kirişe doğru kaldırdın. Baş aşağı sallanan kara keseler kıpırdandı. Işığı hiç sevmiyorlar... ama ışığa da bir o kadar meraklılar.');
+        if (e) return olmaz();
+        soyle('Kirişin altında baş aşağı asılı onlarca yarasa. Şimdilik uyuyorlar.'); } },
       { n: 'Gelinlik', r: [238, 86, 30, 92], w: [236, 182], f() { soyle('Bir terzi mankeninin üstünde yarım dikilmiş bir gelinlik. Eteğinin ucunda iğneler hâlâ takılı. Hiç giyilmemiş.'); } },
       { n: 'Yuvarlak pencere', r: [146, 16, 28, 28], f() { soyle('Yuvarlak bir pencere. Ay, camdaki örümcek ağının içine yakalanmış gibi.'); } },
       { n: F.yem ? 'Güvercin yuvası' : 'Güvercinler', r: [204, 40, 50, 24], w: [226, 176], f(e) {
@@ -188,9 +245,61 @@ ODA.cati = {
 
 /* ---------- SARNIÇ ---------- */
 const BALIK = [...Array(6)].map((_, i) => ({ y: 130 + i * 6, h: 8 + i * 3, p: i * 50 }));
+/* Zamanlı tehlike (Hugo'daki mumya gibi): muska alınınca sarnıcın bekçisi merdivenin dibinden çıkar, Cemil'i kovalar.
+   Kurtuluş: bekçi taş başın önüne geldiğinde lambayı o başın gözlerine tutmak. Yanlış yerde durana bekçi yetişir. */
+const MEDUSA_X = 87;
+let iye = null; // { durum: 'kovala' | 'tas', x, son, cik }
+function iyeUyan() {
+  if (!G || G.oda !== 'sarnic' || G.F.iyeTas || iye || !oyunda) return;
+  iye = { durum: 'kovala', x: 16, son: simdi(), cik: simdi() }; SES.efekt.hayalet(); SES.efekt.su();
+  soyle('Zincir suyu çalkaladı. Merdivenin dibinde kara suyun içinden yosunlu, iri bir şey doğruldu: <b>sarnıcın bekçisi!</b> Merdiven onun arkasında kaldı. Sana doğru süzülüyor...');
+  zamanlar.push(setTimeout(() => { if (iye && iye.durum === 'kovala' && G.oda === 'sarnic') soyle('Bekçi ağır ağır yaklaşıyor. Baş aşağı taş başın gözleri suyun üstünde parlıyor gibi...'); }, 3200));
+}
+function iyeGuncelle() {
+  if (!iye || iye.durum !== 'kovala') return;
+  const now = simdi();
+  if (!oyunda || mesgul || perdeAcik()) { iye.son = now; return; }
+  const dt = Math.min(0.1, now - iye.son), h = G.kahraman, d = h.x - iye.x; iye.son = now;
+  if (now - iye.cik < 1) return; // sudan doğruluyor
+  iye.x += Math.sign(d) * Math.min(Math.abs(d), 12 * dt);
+  if (Math.abs(h.x - iye.x) < 9) {
+    iye = null; SES.efekt.su();
+    olum('Sarnıcın bekçisi seni yosunlu kollarına aldı ve kara suyun dibine, sütunların arasına götürdü. Taş başın gözleri olanı baştan sona seyretti.');
+  }
+}
+function iyeCiz(g, t) {
+  const F = G.F, tas = F.iyeTas, x = tas ? F.iyeX : iye && iye.x;
+  if (x == null || (!tas && !iye)) return;
+  const u = tas ? 1 : Math.min(1, (simdi() - iye.cik) / 1);
+  const gov = tas ? '#5e5458' : '#1c2a22', bas = tas ? '#6e6468' : '#24362a', yosun = tas ? '#4e4448' : '#3a5a32';
+  const y0 = 170 - u * 46, sal = tas ? 0 : Math.sin(t * 2) * 1.5;
+  E(g, x + sal, y0 + 26, 10, Math.max(1, 24 * u), gov);
+  C(g, x + sal, y0 + 2, 7, bas);
+  for (let i = 0; i < 6; i++) L(g, x - 7 + i * 3 + sal, y0 + 2, x - 8 + i * 3 + Math.sin(t * 3 + i) * (tas ? 0 : 1.5), y0 + 18 + (i % 3) * 5, yosun);
+  if (!tas) { const yon = Math.sign(G.kahraman.x - x) || 1; L(g, x + yon * 6, y0 + 16, x + yon * 18, y0 + 12 + Math.sin(t * 5) * 3, gov, 3); L(g, x - yon * 6, y0 + 16, x - yon * 12, y0 + 22, gov, 3); }
+  su(g, t, x - 16, 166, 32, 6, '#2a4a6a', 3);
+}
+function iyeGoz(g, t) {
+  if (!iye || iye.durum !== 'kovala') return;
+  const u = Math.min(1, (simdi() - iye.cik) / 1), y = 170 - u * 46 + 1, x = iye.x + Math.sin(t * 2) * 1.5;
+  A(g, 0.6 + Math.sin(t * 6) * 0.3); R(g, x - 3, y, 2, 1, '#c8f0a0'); R(g, x + 2, y, 2, 1, '#c8f0a0'); A(g, 1);
+}
+function medusaLamba() {
+  if (iye && iye.durum === 'kovala') {
+    if (Math.abs(iye.x - MEDUSA_X) < 36) {
+      iye.durum = 'tas'; G.F.iyeTas = 1; G.F.iyeX = Math.round(iye.x); iye = null; SES.efekt.tas();
+      return soyle('Lambayı taş başın yüzüne tuttun. Işık o taş gözlere vurdu, gözlerden suya, sudan bekçinin yüzüne sıçradı. Bekçi olduğu yerde dondu... ve taş kesildi. Bu baş bin beş yüz yıldır bu anı bekliyormuş.');
+    }
+    return soyle('Taş gözler ışıkta parladı ama bekçi daha uzakta. O gözlerin önüne gelmesini bekle!');
+  }
+  soyle('Lambayı taş başa tuttun. Gözleri bir an parladı, suyun yüzüne ışıktan bir yol çizdi.');
+}
 ODA.sarnic = {
   id: 'sarnic', ad: 'Sarnıç', profil: 'sarnic', alan: [30, 172, 290, 194],
-  gir() { soyle('Sarnıç. Suyun içinden yükselen sütunlar karanlığa kadar sıra sıra gidiyor. Damlaların sesi kubbelerde yankılanıyor.'); },
+  gir() { this.tehlike(); soyle('Sarnıç. Suyun içinden yükselen sütunlar karanlığa kadar sıra sıra gidiyor. Damlaların sesi kubbelerde yankılanıyor.'); },
+  tehlike() { iye = null; if (G.F.muska && !G.F.iyeTas) zamanlar.push(setTimeout(iyeUyan, 2200)); },
+  tehlikeVar() { return !!iye && iye.durum === 'kovala'; },
+  son(g, t) { iyeGoz(g, t); },
   arka(g) {
     vgrad(g, 0, 0, 320, 200, ['#120c10', '#1a1218', '#20161c']);
     // derinlikte sütunlar
@@ -213,6 +322,7 @@ ODA.sarnic = {
   on(g, t) {
     const F = G.F;
     su(g, t, 0, 118, 320, 54, '#2a4a6a', 3);
+    iyeGuncelle(); iyeCiz(g, t);
     BALIK.forEach(b => { const x = ((t * b.h + b.p) % 360) - 20; R(g, x, b.y + Math.sin(t * 2 + b.p) * 2, 5, 2, '#d87030'); R(g, x - 2, b.y + Math.sin(t * 2 + b.p) * 2, 2, 2, '#b85020'); });
     // zincir
     for (let i = 0; i < (F.muska ? 6 : 12); i++) { const y = 96 + i * 5; R(g, 214 + (i % 2), y, 3, 4, '#7a7a84'); R(g, 215 + (i % 2), y + 1, 1, 2, '#2a2a30'); }
@@ -222,13 +332,21 @@ ODA.sarnic = {
   isik(t) { const h = G.kahraman; return { isiklar: [{ x: h.x, y: h.y - 22, r: 124 + Math.sin(t * 11) * 4 + Math.sin(t * 7) * 3 }], taban: 0.84 }; },
   hs() {
     const F = G.F, L = [
-      { n: 'Merdiven', r: [0, 146, 28, 30], w: [36, 184], f() { git('kutuphane', 254, 180); } },
+      { n: 'Merdiven', r: [0, 146, 28, 30], w: [36, 184], f() { if (iye && iye.durum === 'kovala') return; git('kutuphane', 254, 180); } },
       { n: 'Su', r: [0, 118, 320, 54], w: 'kenar', f(e) { if (e === 'sirik') return soyle('Sırığı kara suya daldırdın; dibe değmedi bile. Bu suyun dibi yok gibi.'); if (e) return olmaz(); olum('Sarnıcın kara suyu sandığından derinmiş. Balıklar seni bir süre seyretti.'); } },
       { n: 'Sütunlar', r: [0, 10, 180, 108], f() { soyle('Sıra sıra sütunlar. Kimi yivli, kimi gözyaşı desenli. Bin beş yüz yıllık bir sessizlik.'); } },
-      { n: 'Baş aşağı taş baş', r: [70, 108, 36, 64], w: [88, 184], f() { soyle('Bir sütunun kaidesinde ters konmuş, saçları yılan taş bir kadın başı. Gözleri suya bakıyor.'); } },
+      { n: F.iyeTas ? 'Taş bekçi' : 'Sarnıcın bekçisi', r: [((F.iyeTas ? F.iyeX : iye ? iye.x : -99) - 12), 116, 24, 56], gizli: !F.iyeTas && !iye, f(e) {
+        if (F.iyeTas) return soyle('Yosunları bile taş kesilmiş bir bekçi. Bakışları hâlâ merdivende.');
+        if (e === 'lambaY') return soyle('Lambayı bekçiye salladın. Hiç umurunda olmadı; ışık ona değil, başka gözlere lazım.');
+        if (e) return olmaz();
+        soyle('Ona dokunmak mı? Asla!'); } },
+      { n: 'Baş aşağı taş baş', r: [70, 108, 36, 64], w: [88, 184], f(e) {
+        if (e === 'lambaY') return medusaLamba();
+        if (e) return olmaz();
+        soyle('Bir sütunun kaidesinde ters konmuş, saçları yılan taş bir kadın başı. Gözleri suya bakıyor.'); } },
       { n: 'İkinci sütun', r: [188, 18, 34, 150], w: [206, 182], f(e) {
         if (F.muska) { if (e) return olmaz(); return soyle('Zincir boşta sallanıyor.'); }
-        if (e === 'sirik') { F.muska = 1; puan(5); SES.efekt.zincir(); al('muska'); return soyle('Sırığın kancasını suyun altındaki zincire geçirdin, çektin. Zincirin ucunda gümüş bir muskalık! Soğuk, sanki buz kesmiş. Aldın.'); }
+        if (e === 'sirik') { F.muska = 1; puan(5); SES.efekt.zincir(); al('muska'); zamanlar.push(setTimeout(iyeUyan, 2200)); return soyle('Sırığın kancasını suyun altındaki zincire geçirdin, çektin. Zincirin ucunda gümüş bir muskalık! Soğuk, sanki buz kesmiş. Aldın.'); }
         if (e) return olmaz();
         soyle('Sütunun belinden bir zincir suya iniyor. Ucunda bir şey parlıyor ama elin yetişmez; suyun içine uzanmak lazım.'); } }
     ];

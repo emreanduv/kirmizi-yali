@@ -6,7 +6,7 @@
    motor.js'in genel değişkenlerini (G, mesgul, sayac, perdeler, meta, SES) okur; basla.js'ten önce yüklenir. */
 'use strict';
 const REHBER = (() => {
-  const SURUM = '1.1.0';
+  const SURUM = '1.2.0';
   const ANAHTAR = 'kirmizi-yali-rehber', PUANK = 'kirmizi-yali-puan';
   const PLAY = 'https://play.google.com/store/apps/details?id=com.anduv.kirmiziyali';
   const APP_STORE_ID = ''; // App Store Connect → Uygulama Bilgileri → Apple ID (bilinince yazılır)
@@ -33,8 +33,9 @@ const REHBER = (() => {
     defter: ['Defter', 'Bulduğun mektuplar Defter\'de birikir. Üstteki Defter düğmesinden istediğin an yeniden okuyabilirsin; yalının sırrı parça parça onlarda.'],
     sayac: ['Zamanla yarış', 'Sahnenin altındaki kırmızı çizgi kalan zamanı gösterir. Bitmeden doğru şeyi yapmalısın. Bu kart açıkken zaman durur.'],
     olum: ['Öldün mü?', 'Yalıda yanlış adım çoğu zaman komik bir ölümle biter, dert etme: Tekrar dene seni bu odaya girdiğin ana, cebindekilerle birlikte geri götürür.'],
+    kayit: ['Kaydet, yükle', 'Menü → Kaydet ile istediğin an üç yuvadan birine kaydedebilirsin. Tehlikeli bir odaya girmeden önce kaydetmek iyi fikir; Kayıt yükle seni oraya geri götürür. Ölüm ekranından da yükleyebilirsin.'],
   };
-  const SIRA = ['oyun', 'cep', 'puan', 'defter', 'sayac', 'olum'];
+  const SIRA = ['oyun', 'cep', 'puan', 'defter', 'sayac', 'olum', 'kayit'];
 
   function durum() {
     let d = oku(ANAHTAR, null);

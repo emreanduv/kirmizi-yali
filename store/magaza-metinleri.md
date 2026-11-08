@@ -54,12 +54,20 @@ macera,pixel,bulmaca,hikaye,retro,yalı,boğaz,istanbul,korku,karakoncolos,point
 **Bu sürümde yenilikler**
 1.0.0: İlk sürüm. Üç gece, on beş oda.
 
+1.2.0 (emoji kullanma):
+Üçüncü gecede iki yeni tehlike: çatı arasında uyanan yarasalar ve sarnıcın bekçisi. Hızlı ol!
+İstediğin an kaydet: Menü'de üç kayıt yuvası, ana menüden ve ölüm ekranından Kayıt yükle.
+
 1.1.0 (emoji kullanma):
 Yeni oyuncu rehberi: yeni bir şeyle ilk karşılaştığında kısa ipucu; ana menüde, Menü'de ve Ayarlar'da Nasıl Oynanır.
 Ayarlar: puan ver, arkadaşına öner, Görüş ve öneri (bize yaz), Verilerimi sil.
 Gecenin sonunda başarını paylaş.
 Zamanla yarışta ipucu kartı açıkken süre durur.
 Test ekibimize teşekkürler!
+
+**What's new (1.2.0)**
+Two new dangers on the third night: bats waking in the attic and the cistern's guardian. Be quick!
+Save anytime: three save slots in the Menu, Load from the main menu and the death screen.
 
 **What's new (1.1.0)**
 New player guide: short tips the first time you meet something new, plus How to Play from the main menu, the in-game menu and Settings.
