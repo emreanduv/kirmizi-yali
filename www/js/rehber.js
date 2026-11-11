@@ -6,7 +6,7 @@
    motor.js'in genel değişkenlerini (G, mesgul, sayac, perdeler, meta, SES) okur; basla.js'ten önce yüklenir. */
 'use strict';
 const REHBER = (() => {
-  const SURUM = '1.2.0';
+  const SURUM = '1.3.0';
   const ANAHTAR = 'kirmizi-yali-rehber', PUANK = 'kirmizi-yali-puan';
   const PLAY = 'https://play.google.com/store/apps/details?id=com.anduv.kirmiziyali';
   const APP_STORE_ID = ''; // App Store Connect → Uygulama Bilgileri → Apple ID (bilinince yazılır)
@@ -122,6 +122,7 @@ const REHBER = (() => {
   function ayarlar(geri) {
     ac(`<h2>Ayarlar</h2><div class="secim">
       ${btn('ses', SES.acikMi() ? 'Ses: açık' : 'Ses: kapalı')}
+      ${btn('dil', 'Dil · Language: ' + (window.DIL ? DIL.ad() : 'Türkçe'))}
       ${btn('nasil', 'Nasıl Oynanır')}
       ${mobil() ? btn('puan', '★ Puan ver') : ''}
       ${btn('oner', 'Arkadaşına öner')}
@@ -135,6 +136,7 @@ const REHBER = (() => {
     kapanis = geri || null;
     bagla({
       ses: b => { SES.ac(!SES.acikMi()); b.textContent = SES.acikMi() ? 'Ses: açık' : 'Ses: kapalı'; },
+      dil: () => { if (window.DIL) DIL.degistir(); },
       nasil: () => { kapanis = null; nasil(() => ayarlar(geri)); },
       puan: () => puanVer(),
       oner: () => paylas(),
@@ -154,6 +156,7 @@ const REHBER = (() => {
   /* ---- paylaş: telefonun paylaşım menüsü, yoksa tarayıcınınki, yoksa panoya kopyala ---- */
   async function paylas(metin) {
     metin = metin || 'Kırmızı Yalı: Boğaz\'da eski bir yalı, üç gece ve bir sır. Dokun, keşfet, bulmacaları çöz!';
+    if (window.DIL) metin = DIL.t(metin);
     const url = magaza();
     try {
       if (mobil()) { await yerel('Share', 'share', { title: 'Kırmızı Yalı', text: metin, url, dialogTitle: 'Arkadaşına öner' }); return; }

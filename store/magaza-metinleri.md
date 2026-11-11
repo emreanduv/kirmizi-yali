@@ -15,6 +15,20 @@
 
 ---
 
+## Sürüm 1.3.0 notları (Yenilikler / What's New)
+
+**Türkçe (emojisiz)**
+Yeni: İngilizce!
+• Oyun ilk açılışta dilini soruyor: Türkçe ya da English
+• Üç gecenin bütün hikâyesi, mektupları ve bilmeceleri İngilizce de oynanabiliyor
+• Dil, Ayarlar > Dil · Language düğmesinden her zaman değiştirilebilir
+
+**English (no emoji)**
+New: English language!
+• The game asks for your language on first launch: Turkish or English
+• The whole story of all three nights, the letters and the riddles are now available in English
+• Switch language any time from Settings > Language
+
 ## Türkçe
 
 **Kısa açıklama (Google Play, en fazla 80 karakter)**

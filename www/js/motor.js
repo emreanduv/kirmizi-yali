@@ -274,7 +274,7 @@ function kaydet() {
 
 /* ================= ARAYÜZ ================= */
 let yaziHedef = '', yaziGoster = 0;
-function soyle(html) { yaziHedef = html; yaziGoster = 0; }
+function soyle(html) { yaziHedef = window.DIL ? DIL.html(html) : html; yaziGoster = 0; }   // dil: yazı daktilo gibi akmadan önce çevrilir
 function yaziAdim() {
   if (yaziGoster < yaziHedef.length) {
     yaziGoster = Math.min(yaziHedef.length, yaziGoster + 2);
