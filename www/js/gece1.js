@@ -341,7 +341,7 @@ ODA.mutfak = {
       { n: 'Sofaya dön', r: [290, 74, 28, 72], w: [290, 172], f() { git('sofa', 54, 158); } },
       { n: 'Ocak', r: [14, 26, 82, 70], w: [56, 160], f() { soyle('Taş bir ocak. Küllerin altında hâlâ bir kıvılcım var. Biri bu yalıda hâlâ ateş yakıyor.'); } },
       { n: 'Ocak nişi', r: [68, 64, 22, 20], w: [78, 160], f(e) { if (e) return olmaz(); if (!F.kibrit) { F.kibrit = 1; al('kibrit'); if (n === 1) puan(5); soyle('Ocak nişinde bir kibrit kutusu. Aldın.'); } else soyle('Nişte kurum ve örümcek ağından başka bir şey yok.'); } },
-      { n: 'Bakır tencereler', r: [98, 36, 86, 30], w: [140, 158], f() { soyle('Kalaylı bakır tencereler. Birinin dibinde kazıyla yazılmış: "N. 1925".'); } },
+      { n: 'Bakır tencereler', r: [98, 36, 86, 30], w: [140, 158], f() { soyle('Kalaylı bakır tencereler. Birinin dibinde kazıyla yazılmış: "N. 1923". Nur\'un çeyizinden kalmış olmalı.'); } },
       { n: 'Pencere', r: [194, 28, 52, 54], f() { soyle('Mutfak penceresinden bahçe görünüyor. Bir servinin arkasında taşlar beyaz beyaz parlıyor.'); } },
       { n: 'Masa', r: [108, 120, 96, 40], w: [150, 164], f() { soyle('Bıçak izleriyle dolu, eski bir ceviz masa.'); } },
       { n: 'Raf', r: [248, 40, 54, 56], w: [274, 160], f() { soyle('Kavanozlar: tuz, pekmez, kurumuş nane. Etiketleri eski harflerle yazılmış.'); } }
