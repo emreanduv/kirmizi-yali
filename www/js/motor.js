@@ -499,6 +499,39 @@ cv.addEventListener('pointermove', e => {
 });
 cv.addEventListener('pointerleave', () => $('etiket').hidden = true);
 
+/* Klavye (WASD + oklar): yürü, E/Boşluk/Enter ile en yakın şeye dokun. FIFA alışkanlığı: WASD her oyunda ok tuşlarıyla aynı işi yapar. */
+const KY = { KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] };
+const kyBasili = new Set();
+function yakinNokta() {
+  if (!G || !ODA[G.oda]) return null; const k = G.kahraman; let en = null, ed = 34;
+  for (const h of ODA[G.oda].hs()) { if (h.gizli) continue; const [a, b, w, hh] = h.r;
+    const px = Math.max(a, Math.min(a + w, k.x)), py = Math.max(b, Math.min(b + hh, k.y)), d = Math.hypot(px - k.x, (py - k.y) * 0.45);
+    if (d < ed) { ed = d; en = h; } }
+  return en;
+}
+function kyEtiket() { const h = yakinNokta(), l = $('etiket'); if (h) { l.hidden = false; l.textContent = sec ? `${ESYA[sec].ad} → ${h.n}` : h.n; const t = document.createElement('b'); t.textContent = ' [E]'; l.appendChild(t); } else l.hidden = true; }
+function kyDokun() {
+  if (!oyunda || mesgul || perdeAcik() || !G) return false; const h = yakinNokta(); if (!h) return false;
+  const es = sec; sec = null; cepCiz(); bekleyen = null; G.kahraman.tx = G.kahraman.x; G.kahraman.ty = G.kahraman.y; h.f(es); return true;
+}
+addEventListener('keydown', e => {
+  if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const dlg = $('dlg');
+  if (dlg && !dlg.hidden && /^Digit[1-9]$/.test(e.code)) { const b = dlg.querySelectorAll('button')[+e.code.slice(5) - 1]; if (b) { e.preventDefault(); b.click(); } return; }
+  if (KY[e.code] && oyunda && !perdeAcik()) { kyBasili.add(e.code); bekleyen = null; e.preventDefault(); return; }
+  if (e.code === 'KeyE' || ((e.code === 'Space' || e.code === 'Enter') && !(document.activeElement && document.activeElement.tagName === 'BUTTON'))) {
+    if (yaziGoster < yaziHedef.length) { yaziGoster = yaziHedef.length; $('msg').innerHTML = yaziHedef; e.preventDefault(); return; }
+    if (kyDokun()) e.preventDefault();
+  }
+});
+addEventListener('keyup', e => { kyBasili.delete(e.code); });
+addEventListener('blur', () => kyBasili.clear());
+function kyYuru(dt) {
+  if (!kyBasili.size || !G) return; let dx = 0, dy = 0; kyBasili.forEach(c => { dx += KY[c][0]; dy += KY[c][1]; });
+  if (!dx && !dy) return; const d = Math.hypot(dx, dy), k = G.kahraman;
+  const [tx, ty] = sinirla(k.x + dx / d * 6, k.y + dy / d * 6); k.tx = tx; k.ty = ty; kyEtiket();
+}
+
 /* ================= DÖNGÜ ================= */
 function kahramanGuncelle(dt) {
   const h = G.kahraman, dx = h.tx - h.x, dy = h.ty - h.y, d = Math.hypot(dx, dy), v = 62 * dt;
@@ -515,7 +548,7 @@ function kare(now) {
   const t = now / 1000, dt = Math.min(0.05, (now - son) / 1000); son = now;
   if (G && ODA[G.oda]) {
     const o = ODA[G.oda];
-    if (oyunda && !perdeAcik()) kahramanGuncelle(dt);
+    if (oyunda && !perdeAcik()) { kyYuru(dt); kahramanGuncelle(dt); }
     ctx.drawImage(arkaPlan(o), 0, 0);
     o.on && o.on(ctx, t);
     if (oyunda || $('baslik').hidden) kahramanCiz(t);
