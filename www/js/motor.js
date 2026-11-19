@@ -1,7 +1,10 @@
 /* Kırmızı Yalı — oyun motoru: çizim, karakterler, cep, defter, kayıt, akış */
 'use strict';
 const W = 320, H = 200;
-const cv = document.getElementById('sahne'), ctx = cv.getContext('2d');
+// Sahne 320×200 mantıksal tuvalde çizilir (ek); ekrandaki tuvale cila.js keskin büyütmeyle basar (tamsayı katı, sonra yumuşak küçültme).
+const cv = document.getElementById('sahne'), ekran = cv.getContext('2d');
+const ek = document.createElement('canvas'); ek.width = W; ek.height = H;
+const ctx = ek.getContext('2d');
 ctx.imageSmoothingEnabled = false;
 const $ = id => document.getElementById(id);
 const simdi = () => performance.now() / 1000;
@@ -550,10 +553,12 @@ function kare(now) {
     const o = ODA[G.oda];
     if (oyunda && !perdeAcik()) { kyYuru(dt); kahramanGuncelle(dt); }
     ctx.drawImage(arkaPlan(o), 0, 0);
+    window.CILA && CILA.alt(o, t);
     o.on && o.on(ctx, t);
     if (oyunda || $('baslik').hidden) kahramanCiz(t);
     o.ust && o.ust(ctx, t);
-    if (o.isik) { const l = o.isik(t); if (l) karanlik(l.isiklar, l.taban); }
+    window.CILA && CILA.ust(o, t);
+    if (o.isik) { const l = o.isik(t); if (l) { karanlik(l.isiklar, l.taban); window.CILA && CILA.isik(l, t); } }
     o.son && o.son(ctx, t);
     if (oyunda) SES.ortam(t, o.profil, G.safak >= 0);
     if (sayac && !perdeAcik()) {
@@ -561,6 +566,7 @@ function kare(now) {
       if (kalan <= 0) { const f = sayac.bitince; sayacDur(); f(); }
     }
   } else if (BASLIK_SAHNE) BASLIK_SAHNE(ctx, t);
+  if (window.CILA) CILA.goster(); else { ekran.imageSmoothingEnabled = false; ekran.drawImage(ek, 0, 0, cv.width, cv.height); }
   yaziAdim();
   requestAnimationFrame(kare);
 }

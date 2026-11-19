@@ -15,6 +15,24 @@
 
 ---
 
+## Sürüm 1.4.0 notları (Yenilikler / What's New)
+
+**Türkçe (emojisiz)**
+Yalı hiç bu kadar canlı olmamıştı:
+• Boğaz'ın suyunda karşı kıyı, sarnıçta sütunlar dalga dalga yansıyor
+• Sokak feneri, cumbadaki ışık ve elindeki lamba titrek, sıcak bir hale saçıyor
+• Rıhtımda, bahçede ve hazirede yerden sis yükseliyor; üçüncü gece rıhtım sisler içinde
+• İkinci gece açık havada çisenti: taşlarda sıçrayan damlalar, suda halkalar
+• Pikseller her ekranda eşit ve keskin; telefonu yan çevirince sahne solda, yazılar sağda
+
+**English (no emoji)**
+The mansion has never felt this alive:
+• The far shore ripples in the Bosphorus and the columns shimmer in the cistern water
+• The street lamp, the bay window and the lamp in your hand cast a warm, flickering glow
+• Mist rolls over the quay, the garden and the graveyard; on the third night the quay is lost in fog
+• A light drizzle on the second night: drops splashing on the stones, rings on the water
+• Crisp, even pixels on every screen; in landscape the scene sits on the left, the text on the right
+
 ## Sürüm 1.3.0 notları (Yenilikler / What's New)
 
 **Türkçe (emojisiz)**

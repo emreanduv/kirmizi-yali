@@ -77,6 +77,10 @@ button:disabled{opacity:.4;cursor:default}
 .olum h2{color:#ff5a4a;font-size:34px}
 @media (max-width:600px) and (min-height:760px){body{font-size:22px}.msg{font-size:23px;min-height:6.2em;padding:10px 13px}.slot{width:54px;height:54px}.slot canvas{width:44px;height:44px}.ipucu{font-size:18px}.app{gap:12px}}
 @media (min-width:900px){body{font-size:24px}button{font-size:24px;padding:5px 14px}.msg{font-size:27px;min-height:5.2em;padding:12px 16px}.slot{width:66px;height:66px}.slot canvas{width:54px;height:54px}.bar .gece{font-size:22px}.puan{font-size:24px}.ipucu{font-size:21px}.etiket{font-size:22px}.kutu p{font-size:25px}.kutu h2{font-size:32px}.kagit p{font-size:25px}}
+/* Yan çevrilmiş kısa ekran (cila.js .yan): sahne solda, metin ve cep sağda; sahne ekrandan taşmaz */
+.app.yan{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"bar bar" "sahne msg" "sahne alt" "sahne ipucu";column-gap:10px;row-gap:6px;align-content:center;min-height:0;height:100%}
+.app.yan .bar{grid-area:bar}.app.yan .sahne{grid-area:sahne;align-self:start}.app.yan .msg{grid-area:msg;font-size:19px;min-height:5.4em}.app.yan .alt{grid-area:alt}.app.yan .ipucu{grid-area:ipucu;font-size:15px}
+.app.yan #sahne{aspect-ratio:auto}.app.yan .slot{width:42px;height:42px}.app.yan .slot canvas{width:34px;height:34px}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -119,6 +123,7 @@ button:disabled{opacity:.4;cursor:default}
 <script src="js/gece1.js"></script>
 <script src="js/gece2.js"></script>
 <script src="js/gece3.js"></script>
+<script src="js/cila.js"></script>
 <script src="js/rehber.js"></script>
 <script src="js/basla.js"></script>
 <script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>

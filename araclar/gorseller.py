@@ -26,7 +26,7 @@ async def main():
 
         async def oyun(w, h, dsf, kur, out):
             pg = await b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=dsf)
-            await pg.goto(f'{U}/www/index.html'); await pg.evaluate('localStorage.clear()'); await pg.reload(); await pg.wait_for_timeout(500)
+            await pg.goto(f'{U}/www/index.html'); await pg.evaluate('''()=>{ localStorage.clear(); localStorage.setItem('mranduv.dil','tr'); localStorage.setItem('kirmizi-yali-rehber', JSON.stringify({gor:{oyun:1,cep:1,puan:1,defter:1,sayac:1,olum:1,kayit:1},kapali:true})); }'''); await pg.reload(); await pg.wait_for_timeout(500)
             await pg.evaluate('document.fonts.ready')
             await kur(pg); await pg.wait_for_timeout(700)
             await pg.evaluate("()=>{ $('msg').innerHTML=yaziHedef; yaziGoster=yaziHedef.length; $('etiket').hidden=true; }")
