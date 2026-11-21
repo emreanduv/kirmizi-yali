@@ -1,6 +1,6 @@
 {
   "name": "kirmizi-yali",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "private": true,
   "description": "Kırmızı Yalı - Boğaz'da bir yalıda geçen üç gecelik pixel macera oyunu (iOS + Android, Capacitor)",
   "scripts": {

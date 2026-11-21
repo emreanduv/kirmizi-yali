@@ -6,7 +6,7 @@
    motor.js'in genel değişkenlerini (G, mesgul, sayac, perdeler, meta, SES) okur; basla.js'ten önce yüklenir. */
 'use strict';
 const REHBER = (() => {
-  const SURUM = '1.3.2';
+  const SURUM = '1.3.3';
   const ANAHTAR = 'kirmizi-yali-rehber', PUANK = 'kirmizi-yali-puan';
   const PLAY = 'https://play.google.com/store/apps/details?id=com.anduv.kirmiziyali';
   const APP_STORE_ID = ''; // App Store Connect → Uygulama Bilgileri → Apple ID (bilinince yazılır)
