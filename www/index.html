@@ -121,6 +121,7 @@ button:disabled{opacity:.4;cursor:default}
 <script src="js/gece3.js"></script>
 <script src="js/rehber.js"></script>
 <script src="js/basla.js"></script>
+<script src="bildirim-ortak.js"></script><script src="bildirim-paket.js"></script>
 <script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>
 </body>
 </html>

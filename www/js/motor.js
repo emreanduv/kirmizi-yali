@@ -465,6 +465,7 @@ function geceBitti() {
         ['Paylaş', () => { window.REHBER?.paylas(`Kırmızı Yalı'nın sırrını çözdüm: üç gecede ${top}/150 puan! Sen de dene:`); goster(); }]]);
     }
   };
+  if (window.BildirimOrtak) BildirimOrtak.basari();
   if ((n === 1 || n === 3) && window.REHBER) REHBER.puanSor('gece' + n, goster); else goster();
 }
 function anaMenu() {
