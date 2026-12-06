@@ -10,3 +10,14 @@ D4 = {
 "{0} puan":"{0} points","{0}/{1} puan":"{0}/{1} points",
 }
 D4.update({". Kabuk kazıların üstünü yıllarca örtmeye çalışmış ama başaramamış.":". For years the bark has tried to grow over the carving, but it never managed.","N ♥ S":"N ♥ S"})
+# Rüstem Efendi konuşması (js/diyaloglar.js, G119)
+D4.update({
+"Nur hanım kimdi?":"Who was Miss Nur?",
+"Gulyabaniyi nasıl atlatırım?":"How do I get past the Gulyabani?",
+"Bu iğneyi ne yapayım?":"What should I do with this needle?",
+"Hoşça kal.":"Goodbye.",
+"\"Paşamın kızıydı beyim. Erguvan açınca biri onu bekleyecekti. O gün bu kapı kapandı, bir daha da açılmadı.\"":"\"She was my Pasha's daughter, sir. When the Judas tree bloomed, someone was to wait for her. That day this door closed, and it never opened again.\"",
+"\"Başka bir şey var mı beyim?\"":"\"Anything else, sir?\"",
+"Kâhya yine camdan bahçeye bakmaya döndü.":"The steward turned back to gazing at the garden through the glass.",
+"Devam":"Continue",
+})

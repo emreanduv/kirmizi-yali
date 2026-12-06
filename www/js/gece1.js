@@ -280,7 +280,7 @@ ODA.sofa = {
       if (e === 'igne') return soyle('<b>"İğne mi? Gulyabaninin yakasına iğne batıran onu kendine köle edermiş derler beyim. Ama önce sırtını dönmesi gerek."</b>');
       if (e === 'helva') return soyle('<b>"Helva... Hazirede helva kokusu duyan Gulyabani her şeyi unutur."</b>');
       if (e) return soyle('Kâhya başını salladı, bir şey demedi.');
-      soyle('<b>"Nur hanım bu bahçeyi çok severdi beyim. Gittiği günden beri bu kapı açılmadı. Bahçenin dibindeki hazireye sakın yalnız gitmeyin; orada bir Gulyabani dolanır."</b>'); } });
+      Diyalog.baslat('rustem2', { F, has: var_, soru, soyle }); } });   // konuşma verisi: js/diyaloglar.js (G119)
     if (n === 3 && !F.saatKuruldu) L.push({ n: 'Rüstem Efendi', r: [172, 96, 18, 56], w: [160, 160], f(e) {
       if (e === 'yuzuk') return soyle('<b>"Nur hanımın yüzüğü! Saklayın beyim, ona kendi elinizle verin."</b>');
       if (e) return soyle('Kâhya başını salladı.');
