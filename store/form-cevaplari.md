@@ -29,7 +29,7 @@
 - **App Privacy:** Data Not Collected
 - **Şifreleme (Export Compliance):** Hayır. Projede `ITSAppUsesNonExemptEncryption = NO` var.
 - **İçerik hakları:** Üçüncü taraf içerik yok. Tüm görseller, sesler ve müzik oyun içinde kodla üretiliyor.
-- **Fiyat:** Ücretsiz · **Erişilebilirlik:** Tüm ülkeler
+- **Fiyat:** Mağaza formunda "Ücretsiz" (indirme ücretsiz); oyun içinde Tam Sürüm 1,99 $ · **Erişilebilirlik:** Tüm ülkeler
 - **Destek URL'si:** gizlilik politikası linki
 - **İnceleme notu:** "Kırmızı Yalı is a fully offline point-and-click adventure game in Turkish. No login, no ads, no in-app purchases, no data collection. Tap the scene to walk and interact; tap an inventory item, then tap something in the scene to use it. Progress is saved on the device. Portrait orientation."
 - **Telif:** © 2026 Emre Anduv

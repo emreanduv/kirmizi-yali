@@ -4,7 +4,7 @@
 - Uygulama adı: **Kırmızı Yalı**
 - Paket / Bundle ID: `com.anduv.kirmiziyali`
 - Kategori: Oyun → Macera (ikincil: Bulmaca)
-- Fiyat: Ücretsiz, reklamsız, uygulama içi satın alma yok
+- Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm); reklamsız. Tam Sürüm kilidi henüz kodda yok, gelene kadar oyun tamamen açık (Gelişim Defteri G70 ⏳).
 - Yaş sınıflandırması: Hafif korku teması ve kansız, fantastik şiddet. Beklenen: Google Play PEGI 7 / IARC 7+, Apple 9+
 - Veri toplama: Yok (ilerleme yalnızca cihazda saklanır)
 - Diller: Türkçe
