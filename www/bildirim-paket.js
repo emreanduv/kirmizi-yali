@@ -26,3 +26,4 @@ BildirimOrtak.kur({
   kayitAnahtari: /^kirmizi-yali/,
   renk: { zemin: '#1a0f12', yazi: '#f3e6e0', vurgu: '#c8453a' }
 });
+if (window.Vitrin) /* Vitrin (P06): Diğer oyunlarımız */ Vitrin.kur({ urun: 'kirmiziyali', dil: () => (window.DIL && DIL.kod) || 'tr', menuDugmesi: '#onerBtn', ayarSatiri: '[data-a="oner"]', renk: { zemin: '#1a0f12', yazi: '#f3e6e0', vurgu: '#c8453a' } });
