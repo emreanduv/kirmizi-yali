@@ -435,7 +435,11 @@ function git(oda, x, y, sessiz) {
 }
 function safakOran() { return G.safak < 0 ? 0 : Math.min(1, (simdi() - G.safak) / 5); }
 
+/* Tam Sürüm (G70, 1,99 $): Birinci Gece açık; İkinci ve Üçüncü Gece tek seferlik Tam Sürüm'le. Kilit gece başlarken
+   (sabah kartında ya da menüde), gecenin ortasında değil. Ortak: ../tam-surum.js */
 function geceBasla(n, devam) {
+  const gn = devam ? (() => { try { return JSON.parse(devam).gece; } catch (e) { return n; } })() : n;
+  if (gn >= 2 && window.TamSurum && TamSurum.kilitVar()) { TamSurum.ac(() => geceBasla(n, devam), () => anaMenu(), true); return; }
   zamanlariTemizle(); sayacDur();
   if (devam) { G = JSON.parse(devam); } else G = yeniDurum(n);
   if (G.safak >= 0) G.safak = -1;
