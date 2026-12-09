@@ -361,6 +361,8 @@ $('menuBtn').onclick = () => {
     ['Devam et']
   ]);
 };
+/* Arka plana geçince oyun kendiliğinden menüye (molaya) girer (G128) */
+document.addEventListener('visibilitychange', () => { if (document.hidden && oyunda && !perdeAcik()) $('menuBtn').onclick(); });
 function olum(metin) {
   bekleyen = null; sayacDur(); mesgul = false; SES.efekt.olum();
   $('olumMetin').textContent = metin; $('olumYukle').hidden = !yuvalar().some(Boolean); $('olum').hidden = false;
@@ -561,6 +563,9 @@ function kare(now) {
     if (o.isik) { const l = o.isik(t); if (l) karanlik(l.isiklar, l.taban); }
     o.son && o.son(ctx, t);
     if (oyunda) SES.ortam(t, o.profil, G.safak >= 0);
+    if (sayac) { /* menü ya da perde açıkken sayaç durur (G128) */
+      const n = simdi(); if (perdeAcik() && sayac.son) sayac.bas += n - sayac.son; sayac.son = n;
+    }
     if (sayac && !perdeAcik()) {
       const kalan = 1 - (simdi() - sayac.bas) / sayac.sn; $('sayacI').style.width = Math.max(0, kalan * 100) + '%';
       if (kalan <= 0) { const f = sayac.bitince; sayacDur(); f(); }
