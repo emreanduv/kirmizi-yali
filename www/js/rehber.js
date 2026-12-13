@@ -113,6 +113,7 @@ const REHBER = (() => {
       <p>Nermin rıhtımdaki eski kırmızı yalıya girdi ve çıkmadı. Cemil olarak üç gece boyunca yalıyı dolaş, eşyaları topla, doğru eşyayı doğru yerde kullan ve sırrı çöz.</p>
       <p class="kucuk">Çerçevesi parlayanlar henüz karşılaşmadığın ipuçları.</p>${liste}
       <div class="secim">${btn('bastan', 'Rehberi baştan göster')}${btn('geri', 'Kapat')}</div>
+      <p class="kucuk">Lisanslar ve kaynaklar: çizimler, müzik, sesler ve hikâye Mr. Anduv! (sesler oyunun içinde üretilir). Yazı tipleri Pixelify Sans ve VT323 (SIL Open Font License). Capacitor (MIT Lisansı, Ionic).</p>
       <div class="imza" style="text-align:center">Bir Mr. Anduv! yapımıdır.</div>`);
     kapanis = geri || null;
     bagla({ bastan: () => { bastan(); kapanis = null; tost('Rehber açıldı: ipuçları yeniden gösterilecek.'); nasil(geri); }, geri: kapat });
