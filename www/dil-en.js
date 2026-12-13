@@ -1148,5 +1148,6 @@ window.DIL_EN = {
 "Kırmızı Yalı'nın sırrını çözdüm: üç gecede {0}/150 puan!": "I solved the secret of Kırmızı Yalı: {0}/150 points over three nights!",
 "\"Paşamın kızıydı beyim.": "\"She was my Pasha's daughter, sir.",
 "Erguvan açınca biri onu bekleyecekti.": "When the Judas tree bloomed, someone was to wait for her.",
-"O gün bu kapı kapandı, bir daha da açılmadı.\"": "That day this door closed, and it never opened again.\""
+"O gün bu kapı kapandı, bir daha da açılmadı.\"": "That day this door closed, and it never opened again.\"",
+"Lisanslar ve kaynaklar: çizimler, müzik, sesler ve hikâye Mr. Anduv! (sesler oyunun içinde üretilir). Yazı tipleri Pixelify Sans ve VT323 (SIL Open Font License). Capacitor (MIT Lisansı, Ionic).": "Licences and sources: art, music, sound and story by Mr. Anduv! (sounds are generated in the game). Fonts: Pixelify Sans and VT323 (SIL Open Font License). Capacitor (MIT Licence, Ionic)."
 };
