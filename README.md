@@ -1,5 +1,13 @@
 # Kırmızı Yalı
 
+<!-- mr-anduv:bas -->
+> **Boğaz'da bir yalıda geçen, üç gecelik dokun-ilerle piksel macera oyunu. iOS ve Android.**
+>
+> [Gizlilik](https://emreanduv.github.io/kirmizi-yali/) · [Bütün oyunlarımız](https://emreanduv.github.io/)
+>
+> Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm), reklamsız. *Bir Mr. Anduv! yapımıdır.*
+<!-- mr-anduv:son -->
+
 Boğaz'da bir yalıda geçen, üç gecelik dokun-ilerle pixel macera oyunu (iOS + Android, Capacitor). Bir Mr. Anduv! yapımıdır.
 
 - `www/` → oyunun kendisi. `js/motor.js` motor, `js/ses.js` ses, `js/gece1-3.js` geceler, `fonts/` yerel yazı tipleri (OFL)
