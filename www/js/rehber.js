@@ -6,7 +6,7 @@
    motor.js'in genel değişkenlerini (G, mesgul, sayac, perdeler, meta, SES) okur; basla.js'ten önce yüklenir. */
 'use strict';
 const REHBER = (() => {
-  const SURUM = '1.3.6';
+  const SURUM = '1.4.0';
   const ANAHTAR = 'kirmizi-yali-rehber', PUANK = 'kirmizi-yali-puan';
   const PLAY = 'https://play.google.com/store/apps/details?id=com.anduv.kirmiziyali';
   const APP_STORE_ID = ''; // App Store Connect → Uygulama Bilgileri → Apple ID (bilinince yazılır)
@@ -34,8 +34,9 @@ const REHBER = (() => {
     sayac: ['Zamanla yarış', 'Sahnenin altındaki kırmızı çizgi kalan zamanı gösterir. Bitmeden doğru şeyi yapmalısın. Bu kart açıkken zaman durur.'],
     olum: ['Öldün mü?', 'Yalıda yanlış adım çoğu zaman komik bir ölümle biter, dert etme: Tekrar dene seni bu odaya girdiğin ana, cebindekilerle birlikte geri götürür.'],
     kayit: ['Kaydet, yükle', 'Menü → Kaydet ile istediğin an üç yuvadan birine kaydedebilirsin. Tehlikeli bir odaya girmeden önce kaydetmek iyi fikir; Kayıt yükle seni oraya geri götürür. Ölüm ekranından da yükleyebilirsin.'],
+    sandik: ['Yalının Sandıkları', 'Birinci Gece bitince ana menüde açılır: yalının odalarında 1923 sandık. Çini düğmelerle sırayı tahmin et; pirinç çivi doğru çini doğru yuvada, gümüş çivi doğru çini yanlış yuvada demek. Deneme hakkın bitmeden sırayı bul; az denemede açarsan daha çok yıldız.'],
   };
-  const SIRA = ['oyun', 'cep', 'puan', 'defter', 'sayac', 'olum', 'kayit'];
+  const SIRA = ['oyun', 'cep', 'puan', 'defter', 'sayac', 'olum', 'kayit', 'sandik'];
 
   function durum() {
     let d = oku(ANAHTAR, null);
@@ -113,6 +114,7 @@ const REHBER = (() => {
       <p>Nermin rıhtımdaki eski kırmızı yalıya girdi ve çıkmadı. Cemil olarak üç gece boyunca yalıyı dolaş, eşyaları topla, doğru eşyayı doğru yerde kullan ve sırrı çöz.</p>
       <p class="kucuk">Çerçevesi parlayanlar henüz karşılaşmadığın ipuçları.</p>${liste}
       <div class="secim">${btn('bastan', 'Rehberi baştan göster')}${btn('geri', 'Kapat')}</div>
+      <p class="kucuk">Lisanslar ve kaynaklar: çizimler, müzik, sesler ve hikâye Mr. Anduv! (sesler oyunun içinde üretilir). Yazı tipleri Pixelify Sans ve VT323 (SIL Open Font License). Capacitor (MIT Lisansı, Ionic).</p>
       <div class="imza" style="text-align:center">Bir Mr. Anduv! yapımıdır.</div>`);
     kapanis = geri || null;
     bagla({ bastan: () => { bastan(); kapanis = null; tost('Rehber açıldı: ipuçları yeniden gösterilecek.'); nasil(geri); }, geri: kapat });
