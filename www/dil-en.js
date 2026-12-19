@@ -1149,5 +1149,7 @@ window.DIL_EN = {
 "\"Paşamın kızıydı beyim.": "\"She was my Pasha's daughter, sir.",
 "Erguvan açınca biri onu bekleyecekti.": "When the Judas tree bloomed, someone was to wait for her.",
 "O gün bu kapı kapandı, bir daha da açılmadı.\"": "That day this door closed, and it never opened again.\"",
-"Lisanslar ve kaynaklar: çizimler, müzik, sesler ve hikâye Mr. Anduv! (sesler oyunun içinde üretilir). Yazı tipleri Pixelify Sans ve VT323 (SIL Open Font License). Capacitor (MIT Lisansı, Ionic).": "Licences and sources: art, music, sound and story by Mr. Anduv! (sounds are generated in the game). Fonts: Pixelify Sans and VT323 (SIL Open Font License). Capacitor (MIT Licence, Ionic)."
+"Lisanslar ve kaynaklar: çizimler, müzik, sesler ve hikâye Mr. Anduv! (sesler oyunun içinde üretilir). Yazı tipleri Pixelify Sans ve VT323 (SIL Open Font License). Capacitor (MIT Lisansı, Ionic).": "Licences and sources: art, music, sound and story by Mr. Anduv! (sounds are generated in the game). Fonts: Pixelify Sans and VT323 (SIL Open Font License). Capacitor (MIT Licence, Ionic).",
+"Yalının Sandıkları": "The Yalı's Chests",
+"Birinci Gece bitince ana menüde açılır: yalının odalarında 1923 sandık. Çini düğmelerle sırayı tahmin et; pirinç çivi doğru çini doğru yuvada, gümüş çivi doğru çini yanlış yuvada demek. Deneme hakkın bitmeden sırayı bul; az denemede açarsan daha çok yıldız.": "Opens in the main menu once the First Night is done: 1923 chests across the rooms of the yalı. Guess the order with the tile buttons; a brass stud means the right tile in the right slot, a silver stud the right tile in the wrong slot. Find the order before you run out of tries; fewer tries earn more stars.",
 };

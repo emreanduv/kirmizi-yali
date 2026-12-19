@@ -4,7 +4,7 @@
 - Uygulama adı: **Kırmızı Yalı**
 - Paket / Bundle ID: `com.anduv.kirmiziyali`
 - Kategori: Oyun → Macera (ikincil: Bulmaca)
-- Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm); reklamsız. Tam Sürüm kilidi henüz kodda yok, gelene kadar oyun tamamen açık (Gelişim Defteri G70 ⏳).
+- Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm); reklamsız. İlk 38 bölüm ücretsiz (üç gece + ilk 35 sandık); devamı tek seferlik Tam Sürüm (G70, G146).
 - Yaş sınıflandırması: Hafif korku teması ve kansız, fantastik şiddet. Beklenen: Google Play PEGI 7 / IARC 7+, Apple 9+
 - Veri toplama: Yok (ilerleme yalnızca cihazda saklanır)
 - Diller: Türkçe
@@ -14,6 +14,22 @@
 - Geliştirici adı: Mr. Anduv!
 
 ---
+
+## Sürüm 1.4.0 notları (Yenilikler / What's New)
+
+**Türkçe (emojisiz)**
+Yeni: Yalının Sandıkları, 1923 bölüm!
+• Birinci Gece bitince ana menüde açılır: yalının on dört odasında 1923 sandık
+• Çini düğmelerle sırayı bul; pirinç ve gümüş çiviler ipucu verir, zorluk yavaş yavaş artar
+• Ayarlar'da Müzik ve Ses efektleri ayrı ayrı açılıp kapanır: kendi müziğini dinlerken oyunun müziğini kapatabilirsin
+• İlk 38 bölüm ücretsiz
+
+**English (no emoji)**
+New: The Yalı's Chests, 1923 levels!
+• Opens in the main menu after the First Night: 1923 chests across fourteen rooms of the yalı
+• Find the order with the tile buttons; brass and silver studs give you clues, and the difficulty rises slowly
+• Music and sound effects now switch on and off separately in Settings, so you can play with your own music
+• The first 38 levels are free
 
 ## Sürüm 1.3.0 notları (Yenilikler / What's New)
 
@@ -55,6 +71,7 @@ Kırmızı Yalı, eski usul bir dokun-ilerle macera oyunu. Yürü, bak, eşyalar
 • On beş elle çizilmiş pixel oda: gece Boğaz'ı, köprü ışıkları, geçen vapurlar
 • Bulduğun mektuplar defterinde birikir, sır parça parça açılır
 • Bilmeceler, şifreler, zamanla yarış ve yanlış adımda komik ölümler
+• Üç geceden sonra Yalının Sandıkları: 1923 bölümlük şifre bulmacası
 • Her şey oyunun içinde üretilmiş sesler ve müzik, kendi bestesiyle bir plak
 • Reklam yok, internet gerekmez, veri toplanmaz
 
