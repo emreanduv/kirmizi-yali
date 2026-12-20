@@ -54,7 +54,7 @@ function sandikBasla(i) {
   i = Math.max(0, Math.min(SANDIK_TOPLAM - 1, i));
   if (i > acilan) i = acilan;
   // 38 kuralı (G146): bölüm sırası = 3 gece + sandık; kilit bölüm başında, ortak çekirdekle
-  if (window.TamSurum && TamSurum.kilitVar(3 + i + 1, 3 + acilan + 1)) { TamSurum.ac(() => sandikBasla(i), () => anaMenu(), true); return; }
+  if (window.TamSurum && TamSurum.kilitVar(3 + i + 1, 3 + acilan)) { TamSurum.ac(() => sandikBasla(i), () => anaMenu(), TamSurum.sinir(3 + acilan)); return; }
   zamanlariTemizle(); sayacDur();
   if (SANDIK.A && SANDIK.A.i !== i) SANDIK.deneme = 0;
   const A = sandikAyar(i, SANDIK.deneme);
@@ -153,7 +153,13 @@ function sandikMola() {
     [sT('Devam et', 'Continue'), () => sandikCiz()],
     [sT('Nasıl Oynanır', 'How to Play'), () => window.REHBER?.nasil(() => sandikMola())],
     [sT('Ayarlar', 'Settings'), () => window.REHBER?.ayarlar(() => sandikMola())],
-    [sT('Ana menüye dön', 'Back to main menu'), anaMenu]
+    [sT('Ana menüye dön', 'Back to main menu'), () => {
+      if (!SANDIK.gecmis.length && !SANDIK.secim.length) return anaMenu();
+      soru(sT('Ana menüye dön', 'Back to main menu'),
+        sT('Bu sandıktaki denemelerin silinecek. Açtığın sandıklar ve yıldızların korunacak.',
+           'Your guesses for this chest will be lost. Opened chests and stars will be kept.'),
+        [[sT('Vazgeç', 'Cancel'), sandikMola], [sT('Ana menüye dön', 'Back to main menu'), anaMenu]]);
+    }]
   ]);
 }
 /* Bölüm seçici: açılan sandıklar 38'lik sayfalarda */
@@ -189,9 +195,23 @@ function sandikHarita(sayfa) {
   };
   // Sandık açıkken üst çubuktaki Menü molayı açar
   const menu = $('menuBtn').onclick;
-  $('menuBtn').onclick = () => { if (SANDIK.aktif) sandikMola(); else menu(); };
+  const oynaniyor = () => SANDIK.aktif && !$('dlg').hidden && $('dlgEk').querySelector('.sdk');
+  $('menuBtn').onclick = () => {
+    if (!SANDIK.aktif) menu();
+    else if (oynaniyor()) sandikMola();
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && oynaniyor()) sandikMola();
+  });
+  addEventListener('keydown', e => {
+    if ((e.code === 'Escape' || e.code === 'KeyP') && oynaniyor()) {
+      e.preventDefault();
+      sandikMola();
+    }
+  });
   const st = document.createElement('style');
-  st.textContent = '.sdk{display:flex;flex-direction:column;gap:8px}.sdk-gecmis{display:flex;flex-direction:column;gap:4px;max-height:34vh;overflow:auto}' +
+  st.textContent = '#dlgEk:has(.sdk)+#dlgSecim{position:sticky;bottom:0;background:#0b0a1f}' +
+    '.sdk{display:flex;flex-direction:column;gap:8px}.sdk-gecmis{display:flex;flex-direction:column;gap:4px;max-height:34vh;overflow:auto}' +
     '.sdk-satir{display:flex;align-items:center;justify-content:center;gap:10px}.sdk-kucuk span{width:36px;height:36px}.sdk-kucuk canvas{width:28px;height:28px}' +
     '.sdk-civi{display:grid;grid-template-columns:repeat(3,12px);gap:3px}.sdk-civi i{width:12px;height:12px;border-radius:50%;background:#2a2640;box-shadow:inset 0 0 0 1px #000}' +
     '.sdk-civi i.p{background:radial-gradient(circle at 35% 35%,#ffe7a0,#d9a84a 55%,#7a5a1a)}.sdk-civi i.g{background:radial-gradient(circle at 35% 35%,#fff,#b8c0cc 55%,#5a6070)}' +
