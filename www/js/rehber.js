@@ -6,7 +6,7 @@
    motor.js'in genel değişkenlerini (G, mesgul, sayac, perdeler, meta, SES) okur; basla.js'ten önce yüklenir. */
 'use strict';
 const REHBER = (() => {
-  const SURUM = '1.4.0';
+  const SURUM = '1.4.1';
   const ANAHTAR = 'kirmizi-yali-rehber', PUANK = 'kirmizi-yali-puan';
   const PLAY = 'https://play.google.com/store/apps/details?id=com.anduv.kirmiziyali';
   const APP_STORE_ID = ''; // App Store Connect → Uygulama Bilgileri → Apple ID (bilinince yazılır)
@@ -125,6 +125,7 @@ const REHBER = (() => {
     ac(`<h2>Ayarlar</h2><div class="secim">
       ${btn('ses', SES.acikMi() ? 'Ses: açık' : 'Ses: kapalı')}
       ${window.SesAyar ? btn('muzik', SesAyar.muzik() ? 'Müzik: açık' : 'Müzik: kapalı') + btn('efekt', SesAyar.efekt() ? 'Ses efektleri: açık' : 'Ses efektleri: kapalı') : ''}
+      ${window.GrafikAyar ? btn('grafik', GrafikAyar.etiket()) : ''}
       ${btn('dil', 'Dil · Language: ' + (window.DIL ? DIL.ad() : 'Türkçe'))}
       ${btn('nasil', 'Nasıl Oynanır')}
       ${mobil() ? btn('puan', '★ Puan ver') : ''}
@@ -142,6 +143,7 @@ const REHBER = (() => {
       // Müzik / Ses efektleri ayrı ayrı (G150): Spotify dinleyen müziği kapatır
       muzik: b => { SesAyar.ayarla('muzik', !SesAyar.muzik()); b.textContent = SesAyar.muzik() ? 'Müzik: açık' : 'Müzik: kapalı'; },
       efekt: b => { SesAyar.ayarla('efekt', !SesAyar.efekt()); b.textContent = SesAyar.efekt() ? 'Ses efektleri: açık' : 'Ses efektleri: kapalı'; },
+      grafik: b => { b.textContent = GrafikAyar.dongu(); },   // G152: Otomatik / Düşük / Orta / Yüksek
       dil: () => { if (window.DIL) DIL.degistir(); },
       nasil: () => { kapanis = null; nasil(() => ayarlar(geri)); },
       puan: () => puanVer(),
@@ -203,6 +205,7 @@ const REHBER = (() => {
   /* ---- verilerimi sil: oyunda satın alma yok; yalnız bu oyunun anahtarları ---- */
   function verileriSil() {
     try { Object.keys(localStorage).forEach(k => { if (k.startsWith('kirmizi-yali') || k === 'ky-ses') localStorage.removeItem(k); }); } catch (e) {}
+    try { window.GrafikAyar && GrafikAyar.ayarla('oto'); } catch (e) {}
     try { sessionStorage.clear(); } catch (e) {}
   }
 
