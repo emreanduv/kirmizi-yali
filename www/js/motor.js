@@ -441,7 +441,8 @@ function safakOran() { return G.safak < 0 ? 0 : Math.min(1, (simdi() - G.safak) 
    yani üç gecenin hepsi açık. Kilit bölüm başlarken, ortasında değil. Ortak: ../tam-surum.js */
 function geceBasla(n, devam) {
   const gn = devam ? (() => { try { return JSON.parse(devam).gece; } catch (e) { return n; } })() : n;
-  if (window.TamSurum && TamSurum.kilitVar(gn, Math.max(meta().acik || 1, gn))) { TamSurum.ac(() => geceBasla(n, devam), () => anaMenu(), true); return; }
+  const ilerleme = 3 + (meta().sandik || 0);
+  if (window.TamSurum && TamSurum.kilitVar(gn, ilerleme)) { TamSurum.ac(() => geceBasla(n, devam), () => anaMenu(), TamSurum.sinir(ilerleme)); return; }
   zamanlariTemizle(); sayacDur();
   if (devam) { G = JSON.parse(devam); } else G = yeniDurum(n);
   if (G.safak >= 0) G.safak = -1;
