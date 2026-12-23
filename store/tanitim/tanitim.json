@@ -1,0 +1,327 @@
+{
+ "kok": "../..",
+ "cikti": "store/tanitim/cikti",
+ "tema": {
+  "arka": "radial-gradient(ellipse at 50% 0%,#5a1418 0%,#2a080b 55%,#0e0304 100%)",
+  "baslik": "#fbe6d0",
+  "metin": "#e9c7a8",
+  "imza": "#c79a78",
+  "cerceve": "#c9463c",
+  "golge": "#0a0203",
+  "baslikYazi": "Barlow Condensed",
+  "metinYazi": "Barlow Condensed",
+  "baslikKalin": 800
+ },
+ "yazi": [
+  [
+   "Barlow Condensed",
+   800,
+   "store/tanitim/yazi/barlow-condensed-latin-800-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   800,
+   "store/tanitim/yazi/barlow-condensed-latin-ext-800-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   600,
+   "store/tanitim/yazi/barlow-condensed-latin-500-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   600,
+   "store/tanitim/yazi/barlow-condensed-latin-ext-500-normal.woff2"
+  ]
+ ],
+ "kareler": [
+  {
+   "ad": "k00",
+   "tr": [
+    "Boğaz'da bir gece, kırmızı bir yalı",
+    "Nermin dün gece içeri girdi, çıkmadı"
+   ],
+   "en": [
+    "Boğaz'da bir gece, kırmızı bir yalı",
+    "Nermin dün gece içeri girdi, çıkmadı"
+   ],
+   "ham": {
+    "ipad-13": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__ipad-02-rihtim.png"
+    }
+   }
+  },
+  {
+   "ad": "k01",
+   "tr": [
+    "Karakoncolos'la yüz yüze",
+    "Halk masallarının gece yaratıkları"
+   ],
+   "en": [
+    "Karakoncolos'la yüz yüze",
+    "Halk masallarının gece yaratıkları"
+   ],
+   "ham": {
+    "ipad-13": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__ipad-03-karakoncolos.png"
+    }
+   }
+  },
+  {
+   "ad": "k02",
+   "tr": [
+    "Bul, birleştir, kullan",
+    "Eşyalarla bulmacaları çöz"
+   ],
+   "en": [
+    "Bul, birleştir, kullan",
+    "Eşyalarla bulmacaları çöz"
+   ],
+   "ham": {
+    "ipad-13": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__ipad-04-bahce.png"
+    }
+   }
+  },
+  {
+   "ad": "k03",
+   "tr": [
+    "Gulyabani uyandı",
+    "Bir adım daha atarsan..."
+   ],
+   "en": [
+    "Gulyabani uyandı",
+    "Bir adım daha atarsan..."
+   ],
+   "ham": {
+    "ipad-13": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__ipad-05-gulyabani.png"
+    }
+   }
+  },
+  {
+   "ad": "k04",
+   "tr": [
+    "Yalının altındaki sarnıç",
+    "Sütunlar karanlığa uzanıyor"
+   ],
+   "en": [
+    "Yalının altındaki sarnıç",
+    "Sütunlar karanlığa uzanıyor"
+   ],
+   "ham": {
+    "ipad-13": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__ipad-06-sarnic.png"
+    }
+   }
+  },
+  {
+   "ad": "k05",
+   "tr": [
+    "Üç gece, bir sır",
+    "Şafağa kadar dayan"
+   ],
+   "en": [
+    "Üç gece, bir sır",
+    "Şafağa kadar dayan"
+   ],
+   "ham": {
+    "ipad-13": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__ipad-07-safak.png"
+    }
+   }
+  },
+  {
+   "ad": "k06",
+   "tr": [
+    "Boğaz'da bir gece, kırmızı bir yalı",
+    "Nermin dün gece içeri girdi, çıkmadı"
+   ],
+   "en": [
+    "Boğaz'da bir gece, kırmızı bir yalı",
+    "Nermin dün gece içeri girdi, çıkmadı"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone-02-rihtim.png"
+    }
+   }
+  },
+  {
+   "ad": "k07",
+   "tr": [
+    "Karakoncolos'la yüz yüze",
+    "Halk masallarının gece yaratıkları"
+   ],
+   "en": [
+    "Karakoncolos'la yüz yüze",
+    "Halk masallarının gece yaratıkları"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone-03-karakoncolos.png"
+    }
+   }
+  },
+  {
+   "ad": "k08",
+   "tr": [
+    "Bul, birleştir, kullan",
+    "Eşyalarla bulmacaları çöz"
+   ],
+   "en": [
+    "Bul, birleştir, kullan",
+    "Eşyalarla bulmacaları çöz"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone-04-bahce.png"
+    }
+   }
+  },
+  {
+   "ad": "k09",
+   "tr": [
+    "Gulyabani uyandı",
+    "Bir adım daha atarsan..."
+   ],
+   "en": [
+    "Gulyabani uyandı",
+    "Bir adım daha atarsan..."
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone-05-gulyabani.png"
+    }
+   }
+  },
+  {
+   "ad": "k10",
+   "tr": [
+    "Yalının altındaki sarnıç",
+    "Sütunlar karanlığa uzanıyor"
+   ],
+   "en": [
+    "Yalının altındaki sarnıç",
+    "Sütunlar karanlığa uzanıyor"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone-06-sarnic.png"
+    }
+   }
+  },
+  {
+   "ad": "k11",
+   "tr": [
+    "Üç gece, bir sır",
+    "Şafağa kadar dayan"
+   ],
+   "en": [
+    "Üç gece, bir sır",
+    "Şafağa kadar dayan"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone-07-safak.png"
+    }
+   }
+  },
+  {
+   "ad": "k12",
+   "tr": [
+    "Boğaz'da bir gece, kırmızı bir yalı",
+    "Nermin dün gece içeri girdi, çıkmadı"
+   ],
+   "en": [
+    "Boğaz'da bir gece, kırmızı bir yalı",
+    "Nermin dün gece içeri girdi, çıkmadı"
+   ],
+   "ham": {
+    "play": {
+     "tr": "store/tanitim/ham/store__screenshots__android-02-rihtim.png"
+    }
+   }
+  },
+  {
+   "ad": "k13",
+   "tr": [
+    "Karakoncolos'la yüz yüze",
+    "Halk masallarının gece yaratıkları"
+   ],
+   "en": [
+    "Karakoncolos'la yüz yüze",
+    "Halk masallarının gece yaratıkları"
+   ],
+   "ham": {
+    "play": {
+     "tr": "store/tanitim/ham/store__screenshots__android-03-karakoncolos.png"
+    }
+   }
+  },
+  {
+   "ad": "k14",
+   "tr": [
+    "Bul, birleştir, kullan",
+    "Eşyalarla bulmacaları çöz"
+   ],
+   "en": [
+    "Bul, birleştir, kullan",
+    "Eşyalarla bulmacaları çöz"
+   ],
+   "ham": {
+    "play": {
+     "tr": "store/tanitim/ham/store__screenshots__android-04-bahce.png"
+    }
+   }
+  },
+  {
+   "ad": "k15",
+   "tr": [
+    "Gulyabani uyandı",
+    "Bir adım daha atarsan..."
+   ],
+   "en": [
+    "Gulyabani uyandı",
+    "Bir adım daha atarsan..."
+   ],
+   "ham": {
+    "play": {
+     "tr": "store/tanitim/ham/store__screenshots__android-05-gulyabani.png"
+    }
+   }
+  },
+  {
+   "ad": "k16",
+   "tr": [
+    "Yalının altındaki sarnıç",
+    "Sütunlar karanlığa uzanıyor"
+   ],
+   "en": [
+    "Yalının altındaki sarnıç",
+    "Sütunlar karanlığa uzanıyor"
+   ],
+   "ham": {
+    "play": {
+     "tr": "store/tanitim/ham/store__screenshots__android-06-sarnic.png"
+    }
+   }
+  },
+  {
+   "ad": "k17",
+   "tr": [
+    "Üç gece, bir sır",
+    "Şafağa kadar dayan"
+   ],
+   "en": [
+    "Üç gece, bir sır",
+    "Şafağa kadar dayan"
+   ],
+   "ham": {
+    "play": {
+     "tr": "store/tanitim/ham/store__screenshots__android-07-safak.png"
+    }
+   }
+  }
+ ]
+}
