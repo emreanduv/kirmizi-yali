@@ -1,0 +1,76 @@
+{
+ "tema": {
+  "arka": "radial-gradient(ellipse at 50% 0%,#5a1418 0%,#2a080b 55%,#0e0304 100%)",
+  "baslik": "#fbe6d0",
+  "metin": "#e9c7a8",
+  "imza": "#c79a78",
+  "cerceve": "#c9463c",
+  "golge": "#0a0203"
+ },
+ "gruplar": [
+  "store/screenshots-ios/*.png",
+  "store/screenshots/*.png"
+ ],
+ "basliklar": {
+  "rihtim": {
+   "tr": [
+    "Boğaz'da bir gece, kırmızı bir yalı",
+    "Nermin dün gece içeri girdi, çıkmadı"
+   ],
+   "en": [
+    "A night on the Bosphorus, a red mansion",
+    "Nermin went in last night and never came out"
+   ]
+  },
+  "karakoncolos": {
+   "tr": [
+    "Karakoncolos'la yüz yüze",
+    "Halk masallarının gece yaratıkları"
+   ],
+   "en": [
+    "Face to face with Karakoncolos",
+    "Night creatures from Anatolian folk tales"
+   ]
+  },
+  "bahce": {
+   "tr": [
+    "Bul, birleştir, kullan",
+    "Eşyalarla bulmacaları çöz"
+   ],
+   "en": [
+    "Find, combine, use",
+    "Solve the puzzles with what you carry"
+   ]
+  },
+  "gulyabani": {
+   "tr": [
+    "Gulyabani uyandı",
+    "Bir adım daha atarsan..."
+   ],
+   "en": [
+    "The Gulyabani wakes",
+    "One more step and..."
+   ]
+  },
+  "sarnic": {
+   "tr": [
+    "Yalının altındaki sarnıç",
+    "Sütunlar karanlığa uzanıyor"
+   ],
+   "en": [
+    "The cistern beneath the mansion",
+    "Columns stretching into the dark"
+   ]
+  },
+  "safak": {
+   "tr": [
+    "Üç gece, bir sır",
+    "Şafağa kadar dayan"
+   ],
+   "en": [
+    "Three nights, one secret",
+    "Hold on until dawn"
+   ]
+  }
+ }
+}

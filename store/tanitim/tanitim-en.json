@@ -1,0 +1,327 @@
+{
+ "kok": "../..",
+ "cikti": "store/tanitim/cikti-en",
+ "tema": {
+  "arka": "radial-gradient(ellipse at 50% 0%,#5a1418 0%,#2a080b 55%,#0e0304 100%)",
+  "baslik": "#fbe6d0",
+  "metin": "#e9c7a8",
+  "imza": "#c79a78",
+  "cerceve": "#c9463c",
+  "golge": "#0a0203",
+  "baslikYazi": "Barlow Condensed",
+  "metinYazi": "Barlow Condensed",
+  "baslikKalin": 800
+ },
+ "yazi": [
+  [
+   "Barlow Condensed",
+   800,
+   "store/tanitim/yazi/barlow-condensed-latin-800-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   800,
+   "store/tanitim/yazi/barlow-condensed-latin-ext-800-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   600,
+   "store/tanitim/yazi/barlow-condensed-latin-500-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   600,
+   "store/tanitim/yazi/barlow-condensed-latin-ext-500-normal.woff2"
+  ]
+ ],
+ "kareler": [
+  {
+   "ad": "e00",
+   "tr": [
+    "A night on the Bosphorus, a red mansion",
+    "Nermin went in last night and never came out"
+   ],
+   "en": [
+    "A night on the Bosphorus, a red mansion",
+    "Nermin went in last night and never came out"
+   ],
+   "ham": {
+    "play": {
+     "en": "store/tanitim/ham-en/android-02-rihtim.png"
+    }
+   }
+  },
+  {
+   "ad": "e01",
+   "tr": [
+    "Face to face with Karakoncolos",
+    "Night creatures from Anatolian folk tales"
+   ],
+   "en": [
+    "Face to face with Karakoncolos",
+    "Night creatures from Anatolian folk tales"
+   ],
+   "ham": {
+    "play": {
+     "en": "store/tanitim/ham-en/android-03-karakoncolos.png"
+    }
+   }
+  },
+  {
+   "ad": "e02",
+   "tr": [
+    "Find, combine, use",
+    "Solve the puzzles with what you carry"
+   ],
+   "en": [
+    "Find, combine, use",
+    "Solve the puzzles with what you carry"
+   ],
+   "ham": {
+    "play": {
+     "en": "store/tanitim/ham-en/android-04-bahce.png"
+    }
+   }
+  },
+  {
+   "ad": "e03",
+   "tr": [
+    "The Gulyabani wakes",
+    "One more step and..."
+   ],
+   "en": [
+    "The Gulyabani wakes",
+    "One more step and..."
+   ],
+   "ham": {
+    "play": {
+     "en": "store/tanitim/ham-en/android-05-gulyabani.png"
+    }
+   }
+  },
+  {
+   "ad": "e04",
+   "tr": [
+    "The cistern beneath the mansion",
+    "Columns stretching into the dark"
+   ],
+   "en": [
+    "The cistern beneath the mansion",
+    "Columns stretching into the dark"
+   ],
+   "ham": {
+    "play": {
+     "en": "store/tanitim/ham-en/android-06-sarnic.png"
+    }
+   }
+  },
+  {
+   "ad": "e05",
+   "tr": [
+    "Three nights, one secret",
+    "Hold on until dawn"
+   ],
+   "en": [
+    "Three nights, one secret",
+    "Hold on until dawn"
+   ],
+   "ham": {
+    "play": {
+     "en": "store/tanitim/ham-en/android-07-safak.png"
+    }
+   }
+  },
+  {
+   "ad": "e06",
+   "tr": [
+    "A night on the Bosphorus, a red mansion",
+    "Nermin went in last night and never came out"
+   ],
+   "en": [
+    "A night on the Bosphorus, a red mansion",
+    "Nermin went in last night and never came out"
+   ],
+   "ham": {
+    "ipad-13": {
+     "en": "store/tanitim/ham-en/ipad-02-rihtim.png"
+    }
+   }
+  },
+  {
+   "ad": "e07",
+   "tr": [
+    "Face to face with Karakoncolos",
+    "Night creatures from Anatolian folk tales"
+   ],
+   "en": [
+    "Face to face with Karakoncolos",
+    "Night creatures from Anatolian folk tales"
+   ],
+   "ham": {
+    "ipad-13": {
+     "en": "store/tanitim/ham-en/ipad-03-karakoncolos.png"
+    }
+   }
+  },
+  {
+   "ad": "e08",
+   "tr": [
+    "Find, combine, use",
+    "Solve the puzzles with what you carry"
+   ],
+   "en": [
+    "Find, combine, use",
+    "Solve the puzzles with what you carry"
+   ],
+   "ham": {
+    "ipad-13": {
+     "en": "store/tanitim/ham-en/ipad-04-bahce.png"
+    }
+   }
+  },
+  {
+   "ad": "e09",
+   "tr": [
+    "The Gulyabani wakes",
+    "One more step and..."
+   ],
+   "en": [
+    "The Gulyabani wakes",
+    "One more step and..."
+   ],
+   "ham": {
+    "ipad-13": {
+     "en": "store/tanitim/ham-en/ipad-05-gulyabani.png"
+    }
+   }
+  },
+  {
+   "ad": "e10",
+   "tr": [
+    "The cistern beneath the mansion",
+    "Columns stretching into the dark"
+   ],
+   "en": [
+    "The cistern beneath the mansion",
+    "Columns stretching into the dark"
+   ],
+   "ham": {
+    "ipad-13": {
+     "en": "store/tanitim/ham-en/ipad-06-sarnic.png"
+    }
+   }
+  },
+  {
+   "ad": "e11",
+   "tr": [
+    "Three nights, one secret",
+    "Hold on until dawn"
+   ],
+   "en": [
+    "Three nights, one secret",
+    "Hold on until dawn"
+   ],
+   "ham": {
+    "ipad-13": {
+     "en": "store/tanitim/ham-en/ipad-07-safak.png"
+    }
+   }
+  },
+  {
+   "ad": "e12",
+   "tr": [
+    "A night on the Bosphorus, a red mansion",
+    "Nermin went in last night and never came out"
+   ],
+   "en": [
+    "A night on the Bosphorus, a red mansion",
+    "Nermin went in last night and never came out"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "en": "store/tanitim/ham-en/iphone-02-rihtim.png"
+    }
+   }
+  },
+  {
+   "ad": "e13",
+   "tr": [
+    "Face to face with Karakoncolos",
+    "Night creatures from Anatolian folk tales"
+   ],
+   "en": [
+    "Face to face with Karakoncolos",
+    "Night creatures from Anatolian folk tales"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "en": "store/tanitim/ham-en/iphone-03-karakoncolos.png"
+    }
+   }
+  },
+  {
+   "ad": "e14",
+   "tr": [
+    "Find, combine, use",
+    "Solve the puzzles with what you carry"
+   ],
+   "en": [
+    "Find, combine, use",
+    "Solve the puzzles with what you carry"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "en": "store/tanitim/ham-en/iphone-04-bahce.png"
+    }
+   }
+  },
+  {
+   "ad": "e15",
+   "tr": [
+    "The Gulyabani wakes",
+    "One more step and..."
+   ],
+   "en": [
+    "The Gulyabani wakes",
+    "One more step and..."
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "en": "store/tanitim/ham-en/iphone-05-gulyabani.png"
+    }
+   }
+  },
+  {
+   "ad": "e16",
+   "tr": [
+    "The cistern beneath the mansion",
+    "Columns stretching into the dark"
+   ],
+   "en": [
+    "The cistern beneath the mansion",
+    "Columns stretching into the dark"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "en": "store/tanitim/ham-en/iphone-06-sarnic.png"
+    }
+   }
+  },
+  {
+   "ad": "e17",
+   "tr": [
+    "Three nights, one secret",
+    "Hold on until dawn"
+   ],
+   "en": [
+    "Three nights, one secret",
+    "Hold on until dawn"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "en": "store/tanitim/ham-en/iphone-07-safak.png"
+    }
+   }
+  }
+ ]
+}
