@@ -13,7 +13,7 @@ Nermin rıhtımdaki kırmızı yalıya girip çıkmadı; Cemil üç gece boyunca
 | Audience | Her yaş, gündelik oyuncu; Türkçe + İngilizce |
 | Platforms and input | iOS, Android, (Steam, Quest uygun olanlarda) · Dokunmatik; WASD ile yürüme, E/Boşluk etkileşim |
 | Session | Gece 30–60 dk; üç gece |
-| Engine | Web (tuval) + Capacitor; ayrıca `unity/` ve `unreal/` iskeleti (G115) |
+| Engine | Web (tuval) + Capacitor |
 | Scope | Yayında / yayına hazırlanıyor; 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm) |
 | References | Klasik dokun-ilerle macera oyunları |
 
