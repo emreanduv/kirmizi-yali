@@ -20,7 +20,7 @@
 - **Mağaza kaydı:** `magaza-metinleri.md` · ikon `play-icon-512.png` · öne çıkan görsel `../assets/feature-graphic.png` · ekran görüntüleri `screenshots/`
 - **Kategori:** Oyun → Macera · Etiketler: Macera, Bulmaca, Hikâye
 - **İletişim e-postası:** emreanduvart@gmail.com
-- **Testçiler:** emreanduvart@gmail.com, muhammettanir1@gmail.com, melikebayramcavus@gmail.com
+- **Testçiler:** test ekibi (adresler depoda durmaz: Play Console › "Mr. Anduv! Testçiler" listesi)
 
 ## App Store Connect
 - **Yeni uygulama:** Platform iOS · Ad "Kırmızı Yalı" · Birincil dil Türkçe · Bundle ID `com.anduv.kirmiziyali` · SKU `kirmiziyali-001`
@@ -33,4 +33,4 @@
 - **Destek URL'si:** gizlilik politikası linki
 - **İnceleme notu:** "Kırmızı Yalı is a fully offline point-and-click adventure game in Turkish. No login, no ads, no in-app purchases, no data collection. Tap the scene to walk and interact; tap an inventory item, then tap something in the scene to use it. Progress is saved on the device. Portrait orientation."
 - **Telif:** © 2026 Emre Anduv
-- **TestFlight testçileri:** emreanduv@hotmail.com, zeynepbayramcavus@icloud.com, mbayramcavus@icloud.com, mebayramcavus@icloud.com
+- **TestFlight testçileri:** test ekibi (adresler depoda durmaz: App Store Connect › "Mr. Anduv! Testçileri")
