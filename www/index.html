@@ -33,9 +33,8 @@ body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:2
 .bar .sag{display:flex;gap:8px;align-items:center;flex:none}
 .puan{color:var(--brass);font-variant-numeric:tabular-nums;font-size:19px}
 button{font-family:var(--body);font-size:20px;color:var(--text);background:var(--panel);border:2px solid var(--line);padding:3px 11px;cursor:pointer;border-radius:0}
-button:hover{border-color:var(--brass)}
+button:hover:not(:disabled){border-color:var(--brass)}
 button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
-button:disabled,button:disabled *{color:var(--dim);cursor:default}
 .sahne{position:relative;border:3px solid #241205;box-shadow:0 0 0 2px var(--brass) inset;background:#000;line-height:0}
 #sahne{width:100%;height:auto;aspect-ratio:320/200;image-rendering:pixelated;image-rendering:crisp-edges;display:block;cursor:pointer;touch-action:manipulation}
 .etiket{position:absolute;left:6px;top:6px;line-height:1;background:rgba(0,0,0,.78);color:var(--brass);padding:3px 7px;font-size:18px;pointer-events:none}
@@ -51,7 +50,7 @@ button:disabled,button:disabled *{color:var(--dim);cursor:default}
 .slot.sec{border-color:var(--brass);box-shadow:0 0 0 2px var(--asi)}
 .slot.bos{opacity:.3;cursor:default}
 .ipucu{color:var(--dim);font-size:17px}
-.perde{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,4,12,.86);z-index:5;padding:12px}
+.perde{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,4,12,.86);z-index:5;padding:max(12px, env(safe-area-inset-top,0px)) max(12px, env(safe-area-inset-right,0px)) max(12px, env(safe-area-inset-bottom,0px)) max(12px, env(safe-area-inset-left,0px))}
 .kutu{background:#0b0a1f;border:3px solid var(--brass);box-shadow:0 0 0 3px #000,0 0 0 5px var(--asi);padding:16px 18px;max-width:560px;width:100%;display:flex;flex-direction:column;gap:11px;text-align:center;max-height:100%;overflow:auto}
 .kutu h1{font-family:var(--display);font-weight:700;margin:0;font-size:clamp(34px,9vw,58px);letter-spacing:.04em;color:var(--asi);text-shadow:3px 3px 0 #000,0 0 20px rgba(176,58,34,.5);text-wrap:balance;line-height:1}
 .kutu h2{font-family:var(--display);margin:0;font-size:26px;color:var(--brass);text-wrap:balance}
@@ -62,6 +61,7 @@ button:disabled,button:disabled *{color:var(--dim);cursor:default}
 .secim button{text-align:left}
 .gecebtn{display:flex;justify-content:space-between;gap:10px}
 .gecebtn span{color:var(--brass)}
+button:disabled,button:disabled :is(span,small){color:var(--dim);cursor:default}
 .kilit{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .kilit button{width:64px;height:64px;padding:0;display:grid;place-items:center}
 .kilit canvas{width:48px;height:48px;image-rendering:pixelated}
@@ -84,6 +84,20 @@ button:disabled,button:disabled *{color:var(--dim);cursor:default}
   .bar{grid-area:bar}.sahne{grid-area:sahne;align-self:start}.msg{grid-area:msg;min-height:0;overflow:auto}.alt{grid-area:alt}.app>.ipucu{grid-area:ipucu}
 }
 @media (min-width:900px) and (min-aspect-ratio:4/3) and (max-height:560px){.app{--yan:280px}.msg{font-size:21px;padding:7px 11px}.slot{width:50px;height:50px}.slot canvas{width:40px;height:40px}.app>.ipucu{font-size:16px}}
+/* Yan duran telefon: sahne solda, yazı ile cep sağda; pencerelerin seçenekleri iki sütun, ana düğmeleri hep görünür (uzun yazı kaydırılır) */
+@media (max-height:560px) and (min-aspect-ratio:4/3){
+  .app{--yan:clamp(200px,29vw,280px);--sahneEn:min(calc(100vw - var(--yan) - 32px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)), calc((100vh - 66px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 1.6));max-width:none;display:grid;justify-content:center;align-content:center;gap:7px 9px;
+    grid-template-columns:var(--sahneEn) var(--yan);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"bar bar" "sahne msg" "sahne alt"}
+  .bar{grid-area:bar}.sahne{grid-area:sahne;align-self:start}.msg{grid-area:msg;min-height:0;overflow:auto;font-size:20px;padding:6px 10px}.alt{grid-area:alt}
+  .app>.ipucu{display:none}   /* aynı bilgi Gezinmek ve Cep kartlarında, Nasıl Oynanır'da */
+  .slot{width:44px;height:44px}.slot canvas{width:36px;height:36px}
+  button{font-size:19px;padding:5px 11px}
+  .kutu{max-width:640px;padding:12px 16px;gap:8px}.kutu h1{font-size:34px}.kutu h2{font-size:24px}.kutu p{font-size:19px}
+  .secim{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.secim>:not(button){grid-column:1/-1}
+  #kartSecim,#dlgSecim{position:sticky;bottom:-12px;background:#0b0a1f;padding-block:6px;z-index:1}
+  .kutu:has([data-a=sil]){padding-bottom:0}.kutu:has([data-a=sil]) .imza{padding-bottom:12px}.secim:has([data-a=sil])>[data-a=geri]{grid-column:1/-1;position:sticky;bottom:0;z-index:1}
+  .kagit{max-width:640px;padding:12px 16px}.kagit p{font-size:19px}#kagitKapat{position:sticky;bottom:0}
+}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>

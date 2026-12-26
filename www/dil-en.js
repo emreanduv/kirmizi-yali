@@ -552,6 +552,8 @@ window.DIL_EN = {
 "Kırmızı Yalı {0} · {1} · reklam yok, veri toplanmaz": "Kırmızı Yalı {0} · {1} · no ads, no data collected",
 "Kırmızı Yalı'da {0} bitti: {1}/{2} puan! Boğaz'daki yalının sırrını sen de çöz:": "I finished {0} in Kırmızı Yalı: {1}/{2} points! Solve the secret of the Bosphorus mansion yourself:",
 "Kırmızı Yalı'nın sırrını çözdüm: üç gecede {0}/150 puan! Sen de dene:": "I solved the secret of Kırmızı Yalı: {0}/150 points over three nights! Try it yourself:",
+"{0} → {1}": "{0} → {1}",
+"Kâhya": "Steward",
 "{0} puan": "{0} points",
 "{0}/{1} puan": "{0}/{1} points",
 ". Kabuk kazıların üstünü yıllarca örtmeye çalışmış ama başaramamış.": ". For years the bark has tried to grow over the carving, but it never managed.",
