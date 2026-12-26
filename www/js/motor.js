@@ -381,7 +381,8 @@ function tehlikeKur() { const o = G && ODA[G.oda]; if (o && o.tehlike) o.tehlike
 const YUVA = 3;
 function yuvalar() { const m = meta(); const y = Array.isArray(m.yuva) ? m.yuva : []; return [...Array(YUVA)].map((_, i) => y[i] || null); }
 function yuvaEtiket(y) {
-  const d = new Date(y.t), saat = d.toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  // İngilizcede ay rakamla: çevrilmemiş harf (Ara, Dec) kalırsa dil.js bütün satırı Türkçe bırakır
+  const en = window.DIL && DIL.kod === 'en', d = new Date(y.t), saat = d.toLocaleString(en ? 'en-GB' : 'tr-TR', { day: 'numeric', month: en ? '2-digit' : 'short', hour: '2-digit', minute: '2-digit' });
   return `${GECE[y.gece] ? GECE[y.gece].ad : ''} · ${ODA[y.oda] ? ODA[y.oda].ad : ''} · ${y.puan} puan · ${saat}`;
 }
 function kayitEngeli() {
@@ -443,6 +444,7 @@ function geceBasla(n, devam) {
   const gn = devam ? (() => { try { return JSON.parse(devam).gece; } catch (e) { return n; } })() : n;
   const ilerleme = 3 + (meta().sandik || 0);
   if (window.TamSurum && TamSurum.kilitVar(gn, ilerleme)) { TamSurum.ac(() => geceBasla(n, devam), () => anaMenu(), TamSurum.sinir(ilerleme)); return; }
+  window.REHBER?.durum();   // yeni mi eski oyuncu mu: aşağıda kayıt yazılmadan önce karara bağlanır
   zamanlariTemizle(); sayacDur();
   if (devam) { G = JSON.parse(devam); } else G = yeniDurum(n);
   if (G.safak >= 0) G.safak = -1;

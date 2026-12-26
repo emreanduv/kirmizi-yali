@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Üç denetim. (1) İlk rehber: yeni oyuncu Gezinmek, Cep ve Puan kartlarını görür; kaydı olan eski oyuncu görmez; "Rehberi kapat" ve "Rehberi baştan göster" çalışır.
+(2) İngilizce: elde eşya varken sahne etiketi ("X → Y") ve parçalardan kurulan öbür yazılar Türkçe kalmaz.
+(3) Yan duran telefon (844x390, 667x375): sahne, metin ve cep ekrana sığar; mola, Ayarlar, gece sonu, ölüm ve mektup pencerelerinin ana düğmeleri kaydırmadan görünür,
+geri kalan her düğmeye kaydırınca ulaşılır.
+Kullanım: python3 araclar/testler/ilk-rehber.py [www klasörü]   Sorun varsa çıkış 1. KARE=klasör ekran görüntüsü bırakır."""
+import os, sys, threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from playwright.sync_api import sync_playwright
+WWW = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "www")
+sorun = []
+
+
+def bak(ad, tamam, ek=""):
+    print(("✓ " if tamam else "✗ ") + ad + ("" if tamam else f"  {ek}"), flush=True)
+    if not tamam: sorun.append(ad)
+
+
+def sayfa(b, dil="tr", boy=(390, 844), kayit=None):
+    ctx = b.new_context(viewport={"width": boy[0], "height": boy[1]}); ctx.set_default_timeout(60000)
+    ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith((ADRES, "data:", "blob:")) else r.abort())
+    ctx.add_init_script("if (!localStorage.getItem('mranduv.dil')) { localStorage.setItem('mranduv.dil', '%s'); %s }" % (dil, f"localStorage.setItem('kirmizi-yali-v1', '{kayit}')" if kayit else ""))
+    pg = ctx.new_page(); pg.on("pageerror", lambda e: bak("sayfa hatası", False, str(e)[:200]))
+    pg.goto(ADRES + "/index.html"); pg.wait_for_function("window.__ky && window.TamSurum")
+    return ctx, pg
+
+
+def kart(pg, ms=2500):   # açılan ipucu kartının başlığı; açılmazsa boş
+    try: pg.wait_for_selector("#rehberP [data-a=tamam]", timeout=ms); return pg.text_content("#rehberP h2")
+    except Exception: return ""
+
+
+def rehber(b):
+    ctx, pg = sayfa(b)
+    pg.click("#baslikSecim button >> text=Yeni oyun"); pg.click("#kartSecim button")
+    bak("yeni oyuncu: ilk kart Gezinmek", kart(pg, 20000) == "Gezinmek")
+    for k, is_ in (("Cep", "al('kibrit')"), ("Puan", "puan(1)")):
+        if kart(pg, 500): pg.click("#rehberP [data-a=tamam]")
+        pg.evaluate(is_); bak(f"yeni oyuncu: {k} kartı", kart(pg, 20000) == k)
+    if kart(pg, 500): pg.click("#rehberP [data-a=kapat]")
+    pg.evaluate("REHBER.ipucu('sayac')"); bak("Rehberi kapat: yeni kart çıkmaz", kart(pg) == "")
+    pg.evaluate("anaMenu()"); pg.click("#nasilBtn"); pg.click("#rehberP [data-a=bastan]"); pg.click("#rehberP [data-a=geri]")
+    pg.click("#baslikSecim button >> text=Yeni oyun"); pg.click("#kartSecim button"); bak("Rehberi baştan göster: Gezinmek yeniden çıkar", kart(pg, 20000) == "Gezinmek"); ctx.close()
+    ctx, pg = sayfa(b, kayit='{"acik":2,"puan":{"1":40},"sonraki":2}')
+    pg.click("#baslikSecim button >> text=Yeni oyun"); pg.click("#kartSecim button"); pg.evaluate("al('kibrit'); puan(1)")
+    bak("eski oyuncu: temel kartlar çıkmaz", kart(pg) == ""); ctx.close()
+
+
+def ingilizce(b):
+    ctx, pg = sayfa(b, "en")
+    kalan = pg.evaluate("""() => { // adı İngilizcede de aynı kalanlar (Nur, Rüstem Efendi) sözlükte kendisi olarak durur
+      const k = new Set(), deger = new Set(Object.values(DIL_EN)), bak = (x) => { if (DIL.t(x) === x && !(deger.has(x.split(' → ')[1]) && deger.has(x.split(' → ')[0]))) k.add(x); };
+      for (const n of [1, 2, 3]) for (const o in ODA) for (const F of [{}, { kole: 1, nurGorundu: 1 }]) { G = yeniDurum(n); G.oda = o; G.F = F; let l = []; try { l = ODA[o].hs(); } catch (e) {} for (const h of l) for (const e in ESYA) bak(ESYA[e].ad + ' → ' + h.n); }
+      return [k.size, ...[...k].slice(0, 3)]; }""")
+    bak("İngilizce: her eşya → her nokta çevrilir", kalan[0] == 0, kalan)
+    pg.evaluate("() => { oyunda = true; $('baslik').hidden = true; G = yeniDurum(1); G.cep = ['kibrit']; git('rihtim', 100, 170, true); sec = 'kibrit'; const h = ODA.rihtim.hs().find((x) => x.n === 'Balıkçı kovası'), r = cv.getBoundingClientRect(); cv.dispatchEvent(new PointerEvent('pointermove', { clientX: r.left + (h.r[0] + h.r[2] / 2) / W * r.width, clientY: r.top + (h.r[1] + h.r[3] / 2) / H * r.height })); }")
+    pg.wait_for_timeout(200); y = pg.text_content("#etiket"); bak("İngilizce: ekrandaki etiket", y == "Matches → Fisherman's bucket", y)
+    y = pg.evaluate("DIL.t('1. ' + yuvaEtiket({ t: Date.UTC(2026, 11, 26, 12), gece: 1, oda: 'sofa', puan: 5 }))"); bak("İngilizce: kayıt yuvası", y.startswith("1. Night One · ") and " · 5 points · 26/12" in y, y)
+    ctx.close()
+
+
+GOR = """(s) => { const e = [...document.querySelectorAll(s)].find((x) => x.getClientRects().length); if (!e) return s + ' yok'; const r = e.getBoundingClientRect(), k = [[r.left + 3, r.top + 3], [r.right - 3, r.bottom - 3], [(r.left + r.right) / 2, (r.top + r.bottom) / 2]];
+  return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && k.every(([x, y]) => { const o = document.elementFromPoint(x, y); return o && (e.contains(o) || o === e); }) ? '' : s + ' ' + [r.left, r.top, r.right, r.bottom].map(Math.round); }"""
+
+
+def yan(b, boy, dil):
+    ctx, pg = sayfa(b, dil, boy); ad = f"{boy[0]}x{boy[1]} {dil}: "; kare = os.environ.get("KARE")
+    pg.evaluate("localStorage.setItem('kirmizi-yali-rehber', JSON.stringify({ gor: {}, kapali: true }))")
+    def pencere(isim, js, kok, gorunen):
+        pg.evaluate("() => { " + js + " }"); pg.wait_for_timeout(350)
+        if kare: pg.screenshot(path=os.path.join(kare, (ad + isim).replace(" ", "-").replace(":", "") + ".png"))
+        h = [x for x in [pg.evaluate(GOR, kok + " " + g) if isinstance(g, str) else pg.evaluate(GOR, g[0]) for g in gorunen] if x]
+        # kaydırınca her düğme görünür mü
+        for i in range(pg.locator(kok + " button").count()):
+            h += pg.evaluate("([k, i]) => { const b = document.querySelectorAll(k + ' button')[i]; if (!b.getClientRects().length || b.disabled) return []; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(), o = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2); return b.contains(o) ? [] : ['ulaşılmıyor: ' + b.textContent]; }", [kok, i])
+        bak(ad + isim, not h, h)
+    pencere("ana menü", "const m = meta(); m.acik = 3; m.puan = { 1: 40, 2: 40, 3: 40 }; metaYaz(m); G = yeniDurum(2); kaydet(); anaMenu()", "#baslik", ["#baslikSecim button:first-child"])
+    pg.evaluate("() => { geceBasla(1); $('kartSecim').querySelector('button').click(); G.cep = Object.keys(ESYA).slice(0, 8); cepCiz(); }"); pg.wait_for_timeout(300)
+    if kare: pg.screenshot(path=os.path.join(kare, f"{ad}sahne.png".replace(" ", "-").replace(":", "")))
+    h = [x for x in [pg.evaluate(GOR, s) for s in ("#sahne", "#msg", "#menuBtn", "#defterBtn", "#cep .slot:last-child")] if x] + ([] if pg.evaluate("document.documentElement.scrollHeight <= innerHeight && $('msg').clientHeight > 70") else ["sayfa kayıyor ya da metin kutusu dar"])
+    bak(ad + "sahne, metin ve cep sığar", not h, h)
+    pencere("mola", "$('menuBtn').click()", "#dlg", ["#dlgSecim button:last-child", "#dlgSecim button:first-child", "#dlgSecim button:nth-child(6)"]); pg.evaluate("$('dlg').hidden = true")
+    pencere("Ayarlar", "REHBER.ayarlar()", "#rehberP", ["[data-a=geri]", "[data-a=ses]"]); pg.evaluate("$('rehberP').querySelector('[data-a=geri]').click()")
+    pencere("Nasıl Oynanır", "REHBER.nasil()", "#rehberP", ["[data-a=geri]", "[data-a=bastan]"]); pg.evaluate("$('rehberP').querySelector('[data-a=geri]').click()")
+    pencere("mektup", "kagit('mektup1')", "#kagitP", ["#kagitKapat"]); pg.evaluate("$('kagitKapat').click()")
+    pencere("ölüm", "olum('Deneme')", "#olum", ["#tekrar"]); pg.evaluate("$('olum').hidden = true")
+    for n in (1, 2, 3): pencere(f"gece sonu {n}", f"G = yeniDurum({n}); G.puan = 40; geceBitti()", "#kart", ["#kartSecim button:first-child", "#kartSecim button:last-child"]); pg.evaluate("$('kart').hidden = true")
+    ctx.close()
+
+
+if __name__ == "__main__":
+    class Sessiz(SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(Sessiz, directory=WWW)); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    ADRES = f"http://127.0.0.1:{srv.server_port}"
+    with sync_playwright() as p:
+        yol = os.environ.get("CHROMIUM", "/opt/pw-browsers/chromium"); b = p.chromium.launch(timeout=180000, **({"executable_path": yol} if os.path.isfile(yol) else {}))
+        for is_, *a in [(rehber,), (ingilizce,)] + [(yan, boy, dil) for boy in ((844, 390), (667, 375)) for dil in ("tr", "en")]:
+            try: is_(b, *a)
+            except Exception as e: bak(f"{is_.__name__} yarıda kaldı", False, str(e)[:150])
+        b.close()
+    print("ilk rehber, İngilizce, yan telefon:", "sorun yok" if not sorun else f"{len(sorun)} sorun"); sys.exit(1 if sorun else 0)
