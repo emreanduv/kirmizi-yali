@@ -517,7 +517,7 @@ function yakinNokta() {
     if (d < ed) { ed = d; en = h; } }
   return en;
 }
-function kyEtiket() { const h = yakinNokta(), l = $('etiket'); if (h) { l.hidden = false; l.textContent = sec ? `${ESYA[sec].ad} → ${h.n}` : h.n; const t = document.createElement('b'); t.textContent = ' [E]'; l.appendChild(t); } else l.hidden = true; }
+function kyEtiket() { const h = yakinNokta(), l = $('etiket'); if (h) { l.hidden = false; l.textContent = sec ? `${ESYA[sec].ad} → ${h.n}` : h.n; const t = document.createElement('b'); t.textContent = window.KUMANDA && KUMANDA.kol() ? ' [A]' : ' [E]'; l.appendChild(t); } else l.hidden = true; }
 function kyDokun() {
   if (!oyunda || mesgul || perdeAcik() || !G) return false; const h = yakinNokta(); if (!h) return false;
   const es = sec; sec = null; cepCiz(); bekleyen = null; G.kahraman.tx = G.kahraman.x; G.kahraman.ty = G.kahraman.y; h.f(es); return true;
