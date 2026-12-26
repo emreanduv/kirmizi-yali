@@ -1,5 +1,7 @@
 /* Kırmızı Yalı — İngilizce sözlük (Mr. Anduv! dil paketi: dil.js). Üretim: araclar/ceviri (sozluk*.py → yap.py). Yerel adlar (yalı, simit, Karakoncolos, Gulyabani, Rüstem Efendi) özgün kalır. */
 window.DIL_EN = {
+"Oyun kolu ve klavye": "Controller and keyboard",
+"Oyun kolu: sol çubukla yürü, A yakındaki şeye bakar ya da alır. Sağ çubuk bir imleç açar; A imlecin gösterdiği şeye dokunur. LB ve RB cepte gezer, X gösterdiğin eşyayı seçer, B elindekini bırakır, Y defteri, Start menüyü açar. Klavyede aynı işler: Q ve R cepte gezer, F seçer, C bırakır, T defter, Esc ya da P menü.": "Controller: walk with the left stick, A looks at or takes the thing nearby. The right stick brings up a pointer; A taps whatever it points at. LB and RB move through your pocket, X picks the highlighted item, B puts it back, Y opens the notebook, Start opens the menu. On a keyboard: Q and R move through the pocket, F picks, C puts back, T notebook, Esc or P menu.",
 "Kırmızı Yalı": "Kırmızı Yalı",
 "Kırmızı yalı": "The red yalı",
 "Bir Mr. Anduv! yapımıdır.": "A Mr. Anduv! production.",

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="grafik-ayar.js"></script><script src="titresim.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
+<head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="grafik-ayar.js"></script><script src="titresim.js"></script><script src="oyun-kolu.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
 <meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Kırmızı Yalı</title>
@@ -77,6 +77,13 @@ button:disabled{opacity:.4;cursor:default}
 .olum h2{color:#ff5a4a;font-size:34px}
 @media (max-width:600px) and (min-height:760px){body{font-size:22px}.msg{font-size:23px;min-height:6.2em;padding:10px 13px}.slot{width:54px;height:54px}.slot canvas{width:44px;height:44px}.ipucu{font-size:18px}.app{gap:12px}}
 @media (min-width:900px){body{font-size:24px}button{font-size:24px;padding:5px 14px}.msg{font-size:27px;min-height:5.2em;padding:12px 16px}.slot{width:66px;height:66px}.slot canvas{width:54px;height:54px}.bar .gece{font-size:22px}.puan{font-size:24px}.ipucu{font-size:21px}.etiket{font-size:22px}.kutu p{font-size:25px}.kutu h2{font-size:32px}.kagit p{font-size:25px}}
+/* Geniş ekran (bilgisayar, yan duran tablet): sahne solda ve büyük; yazı ile cep sağda, hepsi bir ekrana sığar */
+@media (min-width:900px) and (min-aspect-ratio:4/3){
+  .app{--yan:340px;--sahneEn:min(calc(100vw - var(--yan) - 40px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)), calc((100vh - 84px) * 1.6));max-width:none;display:grid;justify-content:center;align-content:center;
+    grid-template-columns:var(--sahneEn) var(--yan);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"bar bar" "sahne msg" "sahne alt" "sahne ipucu"}
+  .bar{grid-area:bar}.sahne{grid-area:sahne;align-self:start}.msg{grid-area:msg;min-height:0;overflow:auto}.alt{grid-area:alt}.app>.ipucu{grid-area:ipucu}
+}
+@media (min-width:900px) and (min-aspect-ratio:4/3) and (max-height:560px){.app{--yan:280px}.msg{font-size:21px;padding:7px 11px}.slot{width:50px;height:50px}.slot canvas{width:40px;height:40px}.app>.ipucu{font-size:16px}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -124,6 +131,7 @@ button:disabled{opacity:.4;cursor:default}
 <script src="js/rehber.js"></script>
 <script src="js/sandiklar.js"></script>
 <script src="js/basla.js"></script>
+<script src="js/kumanda.js"></script>
 <script src="bildirim-ortak.js"></script><script src="tam-surum.js"></script><script src="vitrin.js"></script><script src="bildirim-paket.js"></script>
 <script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>
 </body>
