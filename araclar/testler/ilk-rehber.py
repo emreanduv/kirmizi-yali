@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Üç denetim. (1) İlk rehber: yeni oyuncu Gezinmek, Cep ve Puan kartlarını görür; kaydı olan eski oyuncu görmez; "Rehberi kapat" ve "Rehberi baştan göster" çalışır.
-(2) İngilizce: elde eşya varken sahne etiketi ("X → Y") ve parçalardan kurulan öbür yazılar Türkçe kalmaz.
+(2) Dil sorusunda English seçilince ana menü hemen İngilizcedir; kilitli satır soluk durur. İngilizce: elde eşya varken sahne etiketi ("X → Y") ve parçalardan kurulan öbür yazılar Türkçe kalmaz.
 (3) Yan duran telefon (844x390, 667x375): sahne, metin ve cep ekrana sığar; mola, Ayarlar, gece sonu, ölüm ve mektup pencerelerinin ana düğmeleri kaydırmadan görünür,
 geri kalan her düğmeye kaydırınca ulaşılır.
 Kullanım: python3 araclar/testler/ilk-rehber.py [www klasörü]   Sorun varsa çıkış 1. KARE=klasör ekran görüntüsü bırakır."""
@@ -17,10 +17,10 @@ def bak(ad, tamam, ek=""):
     if not tamam: sorun.append(ad)
 
 
-def sayfa(b, dil="tr", boy=(390, 844), kayit=None):
+def sayfa(b, dil="tr", boy=(390, 844), kayit=None):   # dil=None: ilk açılış, dil sorusu ekranda
     ctx = b.new_context(viewport={"width": boy[0], "height": boy[1]}); ctx.set_default_timeout(60000)
     ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith((ADRES, "data:", "blob:")) else r.abort())
-    ctx.add_init_script("if (!localStorage.getItem('mranduv.dil')) { localStorage.setItem('mranduv.dil', '%s'); %s }" % (dil, f"localStorage.setItem('kirmizi-yali-v1', '{kayit}')" if kayit else ""))
+    if dil: ctx.add_init_script("if (!localStorage.getItem('mranduv.dil')) { localStorage.setItem('mranduv.dil', '%s'); %s }" % (dil, f"localStorage.setItem('kirmizi-yali-v1', '{kayit}')" if kayit else ""))
     pg = ctx.new_page(); pg.on("pageerror", lambda e: bak("sayfa hatası", False, str(e)[:200]))
     pg.goto(ADRES + "/index.html"); pg.wait_for_function("window.__ky && window.TamSurum")
     return ctx, pg
@@ -54,6 +54,11 @@ def ingilizce(b):
       for (const n of [1, 2, 3]) for (const o in ODA) for (const F of [{}, { kole: 1, nurGorundu: 1 }]) { G = yeniDurum(n); G.oda = o; G.F = F; let l = []; try { l = ODA[o].hs(); } catch (e) {} for (const h of l) for (const e in ESYA) bak(ESYA[e].ad + ' → ' + h.n); }
       return [k.size, ...[...k].slice(0, 3)]; }""")
     bak("İngilizce: her eşya → her nokta çevrilir", kalan[0] == 0, kalan)
+    ctx.close(); ctx, pg = sayfa(b, None); pg.click("#dilSoru [data-k=en]"); pg.wait_for_timeout(500)
+    y = pg.text_content("#baslikSecim .gecebtn:disabled"); bak("ilk açılışta English seçilince kilitli satır İngilizce", "First Night" in y and "Birinci" not in y, y)
+    kenar = "e => getComputedStyle(e).borderTopColor"; e = pg.locator("#baslikSecim .gecebtn:disabled"); once = e.evaluate(kenar); pg.mouse.move(*[e.bounding_box()[k] + 20 for k in "xy"]); pg.wait_for_timeout(200)
+    bak("kilitli satır: üstüne gelince çerçeve değişmez", e.evaluate("e => e.matches(':hover')") and e.evaluate(kenar) == once)
+    bak("kilitli satır: iki yazı da soluk", e.evaluate("e => [e, e.firstElementChild].every((x) => getComputedStyle(x).color === 'rgb(143, 138, 168)')")); e2 = pg.locator("#baslikSecim .gecebtn:enabled").first; e2.hover(); bak("açık satır: üstüne gelince altın çerçeve", e2.evaluate(kenar) == "rgb(217, 168, 74)")
     pg.evaluate("() => { oyunda = true; $('baslik').hidden = true; G = yeniDurum(1); G.cep = ['kibrit']; git('rihtim', 100, 170, true); sec = 'kibrit'; const h = ODA.rihtim.hs().find((x) => x.n === 'Balıkçı kovası'), r = cv.getBoundingClientRect(); cv.dispatchEvent(new PointerEvent('pointermove', { clientX: r.left + (h.r[0] + h.r[2] / 2) / W * r.width, clientY: r.top + (h.r[1] + h.r[3] / 2) / H * r.height })); }")
     pg.wait_for_timeout(200); y = pg.text_content("#etiket"); bak("İngilizce: ekrandaki etiket", y == "Matches → Fisherman's bucket", y)
     y = pg.evaluate("DIL.t('1. ' + yuvaEtiket({ t: Date.UTC(2026, 11, 26, 12), gece: 1, oda: 'sofa', puan: 5 }))"); bak("İngilizce: kayıt yuvası", y.startswith("1. Night One · ") and " · 5 points · 26/12" in y, y)

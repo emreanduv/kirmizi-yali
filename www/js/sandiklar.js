@@ -193,6 +193,8 @@ function sandikHarita(sayfa) {
     } else { b.innerHTML = `${sT('Yalının Sandıkları', 'The Yalı\'s Chests')}<span>🔒︎ ${sT('Birinci Gece', 'First Night')}</span>`; b.disabled = true; }
     s.appendChild(b);
   };
+  // İlk açılışta dil seçilince (dil.js sayfanın lang'ini yazar) ana menü o dille yeniden kurulur
+  new MutationObserver(() => { if (!oyunda && !$('baslik').hidden) anaMenu(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   // Sandık açıkken üst çubuktaki Menü molayı açar
   const menu = $('menuBtn').onclick;
   const oynaniyor = () => SANDIK.aktif && !$('dlg').hidden && $('dlgEk').querySelector('.sdk');
