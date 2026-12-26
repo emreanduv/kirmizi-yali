@@ -444,15 +444,15 @@ function geceBasla(n, devam) {
   const gn = devam ? (() => { try { return JSON.parse(devam).gece; } catch (e) { return n; } })() : n;
   const ilerleme = 3 + (meta().sandik || 0);
   if (window.TamSurum && TamSurum.kilitVar(gn, ilerleme)) { TamSurum.ac(() => geceBasla(n, devam), () => anaMenu(), TamSurum.sinir(ilerleme)); return; }
-  window.REHBER?.durum();   // yeni mi eski oyuncu mu: aşağıda kayıt yazılmadan önce karara bağlanır
+  const rehber = window.REHBER?.durum();   // yeni mi eski oyuncu mu: aşağıda kayıt yazılmadan önce karara bağlanır
   zamanlariTemizle(); sayacDur();
   if (devam) { G = JSON.parse(devam); } else G = yeniDurum(n);
   if (G.safak >= 0) G.safak = -1;
   sec = null; oyunda = true; $('baslik').hidden = true;
   $('geceAd').textContent = GECE[G.gece].ad; puanCiz(); cepCiz();
-  const m = meta(); m.acik = Math.max(m.acik || 1, G.gece); metaYaz(m);
+  const m = meta(); m.acik = Math.max(m.acik || 1, G.gece); if (rehber?.yeni) m.yeni = 1; metaYaz(m);
   kaydet();
-  if (devam) { tehlikeKur(); soyle(`${GECE[G.gece].ad}. Kaldığın yerden devam ediyorsun.`); }
+  if (devam) { tehlikeKur(); soyle(`${GECE[G.gece].ad}. Kaldığın yerden devam ediyorsun.`); window.REHBER?.ipucu('oyun'); }
   else {
     oyunda = false;
     kart(GECE[n].ad, GECE[n].giris, [['Başla', () => { oyunda = true; SES.baslat(); ODA[G.oda].gir && ODA[G.oda].gir(); window.REHBER?.ipucu('oyun'); }]]);
@@ -527,8 +527,9 @@ function kyDokun() {
 addEventListener('keydown', e => {
   if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
   const dlg = $('dlg');
-  if (dlg && !dlg.hidden && /^Digit[1-9]$/.test(e.code)) { const b = dlg.querySelectorAll('button')[+e.code.slice(5) - 1]; if (b) { e.preventDefault(); b.click(); } return; }
+  if (dlg && !dlg.hidden && /^Digit[1-9]$/.test(e.code)) { if (e.repeat) return; const b = dlg.querySelectorAll('button')[+e.code.slice(5) - 1]; if (b) { e.preventDefault(); b.click(); } return; }
   if (KY[e.code] && oyunda && !perdeAcik()) { kyBasili.add(e.code); bekleyen = null; e.preventDefault(); return; }
+  if (e.repeat) return;   // basılı tutulan tuş yalnız yürütür: kartı kapatan Enter / E arkadaki sahneye dokunmasın
   if (e.code === 'KeyE' || ((e.code === 'Space' || e.code === 'Enter') && !(document.activeElement && document.activeElement.tagName === 'BUTTON'))) {
     if (yaziGoster < yaziHedef.length) { yaziGoster = yaziHedef.length; $('msg').innerHTML = yaziHedef; e.preventDefault(); return; }
     if (kyDokun()) e.preventDefault();
