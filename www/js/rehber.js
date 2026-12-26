@@ -28,6 +28,7 @@ const REHBER = (() => {
   /* ---- ipuçları ---- */
   const IPUCU = {
     oyun: ['Gezinmek', 'Sahnede bir yere dokun, Cemil oraya yürür. Bir şeyin üstüne dokununca ona bakar, alır ya da konuşur. Parmağını gezdirirsen sol üstte adı görünür. Metin kutusuna dokunmak yazıyı hemen bitirir. Klavyede W A S D ya da oklarla yürürsün; E, Boşluk ya da Enter yakındaki şeye bakar; seçeneklerde 1, 2, 3 tuşları.'],
+    kol: ['Oyun kolu ve klavye', 'Oyun kolu: sol çubukla yürü, A yakındaki şeye bakar ya da alır. Sağ çubuk bir imleç açar; A imlecin gösterdiği şeye dokunur. LB ve RB cepte gezer, X gösterdiğin eşyayı seçer, B elindekini bırakır, Y defteri, Start menüyü açar. Klavyede aynı işler: Q ve R cepte gezer, F seçer, C bırakır, T defter, Esc ya da P menü.'],
     cep: ['Cep', 'Aldığın eşyalar alttaki cebe girer. Bir eşyaya dokun, sonra sahnede bir şeye dokun: onu orada kullanırsın. Seçili eşyaya bir daha dokunursan ne olduğunu okursun. Bir eşyayı seçip başka bir eşyaya dokunursan ikisini birleştirmeyi denersin.'],
     puan: ['Puan', 'Her gecenin 50 puanı var; bulmacaları çözdükçe, gizli şeyleri buldukça artar. Açılan geceleri ana menüden yeniden oynayıp puanını yükseltebilirsin.'],
     defter: ['Defter', 'Bulduğun mektuplar Defter\'de birikir. Üstteki Defter düğmesinden istediğin an yeniden okuyabilirsin; yalının sırrı parça parça onlarda.'],
@@ -36,7 +37,7 @@ const REHBER = (() => {
     kayit: ['Kaydet, yükle', 'Menü → Kaydet ile istediğin an üç yuvadan birine kaydedebilirsin. Tehlikeli bir odaya girmeden önce kaydetmek iyi fikir; Kayıt yükle seni oraya geri götürür. Ölüm ekranından da yükleyebilirsin.'],
     sandik: ['Yalının Sandıkları', 'Birinci Gece bitince ana menüde açılır: yalının odalarında 1923 sandık. Çini düğmelerle sırayı tahmin et; pirinç çivi doğru çini doğru yuvada, gümüş çivi doğru çini yanlış yuvada demek. Deneme hakkın bitmeden sırayı bul; az denemede açarsan daha çok yıldız.'],
   };
-  const SIRA = ['oyun', 'cep', 'puan', 'defter', 'sayac', 'olum', 'kayit', 'sandik'];
+  const SIRA = ['oyun', 'kol', 'cep', 'puan', 'defter', 'sayac', 'olum', 'kayit', 'sandik'];
 
   function durum() {
     let d = oku(ANAHTAR, null);
