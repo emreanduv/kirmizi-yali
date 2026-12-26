@@ -527,8 +527,9 @@ function kyDokun() {
 addEventListener('keydown', e => {
   if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
   const dlg = $('dlg');
-  if (dlg && !dlg.hidden && /^Digit[1-9]$/.test(e.code)) { const b = dlg.querySelectorAll('button')[+e.code.slice(5) - 1]; if (b) { e.preventDefault(); b.click(); } return; }
+  if (dlg && !dlg.hidden && /^Digit[1-9]$/.test(e.code)) { if (e.repeat) return; const b = dlg.querySelectorAll('button')[+e.code.slice(5) - 1]; if (b) { e.preventDefault(); b.click(); } return; }
   if (KY[e.code] && oyunda && !perdeAcik()) { kyBasili.add(e.code); bekleyen = null; e.preventDefault(); return; }
+  if (e.repeat) return;   // basılı tutulan tuş yalnız yürütür: kartı kapatan Enter / E arkadaki sahneye dokunmasın
   if (e.code === 'KeyE' || ((e.code === 'Space' || e.code === 'Enter') && !(document.activeElement && document.activeElement.tagName === 'BUTTON'))) {
     if (yaziGoster < yaziHedef.length) { yaziGoster = yaziHedef.length; $('msg').innerHTML = yaziHedef; e.preventDefault(); return; }
     if (kyDokun()) e.preventDefault();

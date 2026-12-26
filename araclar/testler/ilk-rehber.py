@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Üç denetim. (1) İlk rehber: yeni oyuncu Gezinmek, Cep ve Puan kartlarını görür; kaydı olan eski oyuncu görmez; "Rehberi kapat" ve "Rehberi baştan göster" çalışır;
-yarım kalan kart Devam et'te yeniden çıkar; Enter, Boşluk ve E kartı kapatır; kart açıkken sayaç durur; iCloud'dan gelen eski kayıt eski oyuncudur.
+yarım kalan kart Devam et'te yeniden çıkar; Enter, Boşluk ve E kartı kapatır, basılı kalınca arkadaki sahneye dokunmaz; kart açıkken sayaç durur; iCloud'dan gelen eski kayıt eski oyuncudur.
 (2) Dil sorusunda English seçilince ana menü hemen İngilizcedir; kilitli satır soluk durur. İngilizce: elde eşya varken sahne etiketi ("X → Y") ve parçalardan kurulan öbür yazılar Türkçe kalmaz.
 (3) Yan duran telefon (844x390, 667x375): sahne, metin ve cep ekrana sığar; mola, Ayarlar, gece sonu, ölüm ve mektup pencerelerinin ana düğmeleri kaydırmadan görünür,
 geri kalan her düğmeye kaydırınca ulaşılır. Oyun ekrandan uzunsa pencere yine ekrana oturur.
@@ -62,6 +62,28 @@ def rehber(b):
     ctx, pg = sayfa(b); pg.click("#baslikSecim button >> text=Yeni oyun"); pg.click("#kartSecim button")
     pg.evaluate("() => { const x = meta(); delete x.yeni; Object.assign(x, { acik: 2, puan: { 1: 40 } }); metaYaz(x); }"); pg.reload(); pg.wait_for_function("window.__ky && window.TamSurum"); devam(pg); pg.evaluate("al('kibrit'); puan(1)")
     bak("iCloud'dan gelen eski kayıt: temel kartlar çıkmaz", kart(pg) == ""); ctx.close()
+
+
+def basili(b):
+    ctx, pg = sayfa(b); pg.evaluate("() => { localStorage.setItem('kirmizi-yali-rehber', JSON.stringify({ gor: Object.fromEntries(Object.keys(REHBER.IPUCU).map((k) => [k, 1])), kapali: false })); geceBasla(1); $('kartSecim').querySelector('button').click(); }")
+    # Basılı tutulan tuş (Playwright'ta ikinci down e.repeat'tir): kartı kapatır ama arkadaki kovadan hamsiyi almaz; kart açılmadan önce basılmışsa kartı kapatmaz
+    for tus in ("Enter", "KeyE", "Space"):
+        ac = lambda k: (pg.evaluate("k => { const x = REHBER.durum(); delete x.gor[k]; localStorage.setItem('kirmizi-yali-rehber', JSON.stringify(x)); REHBER.ipucu(k); }", k), kart(pg, 20000) != "")[1]
+        pg.evaluate("() => { G = yeniDurum(1); git('rihtim', 100, 170, true); const h = ODA.rihtim.hs().find((x) => x.n === 'Balıkçı kovası'); Object.assign(G.kahraman, { x: h.w[0], y: h.w[1], tx: h.w[0], ty: h.w[1] }); soyle(''); yaziGoster = 0; }"); pg.wait_for_timeout(300)
+        a = ac("defter"); pg.keyboard.down(tus)
+        for _ in range(4): pg.keyboard.down(tus)
+        pg.keyboard.up(tus)
+        bak(f"{tus} basılı kalınca arkadaki eşya alınmaz", a and pg.evaluate("$('rehberP').hidden && !G.cep.includes('hamsi')"))
+        pg.evaluate("() => { bekleyen = null; G.F = {}; G.cep = []; Object.assign(G.kahraman, { x: ODA.rihtim.alan[0], y: ODA.rihtim.alan[3], tx: ODA.rihtim.alan[0], ty: ODA.rihtim.alan[3] }); }")
+        pg.keyboard.down(tus); a = ac("defter")
+        for _ in range(4): pg.keyboard.down(tus)
+        bak(f"{tus} önceden basılıysa kart okunmadan kapanmaz", a and not pg.evaluate("$('rehberP').hidden")); pg.keyboard.up(tus)
+        if kart(pg, 500): pg.click("#rehberP [data-a=tamam]")
+    pg.evaluate("() => { const h = ODA.rihtim.hs().find((x) => x.n === 'Balıkçı kovası'); Object.assign(G.kahraman, { x: h.w[0], y: h.w[1], tx: h.w[0], ty: h.w[1] }); G.F = {}; G.cep = []; yaziGoster = yaziHedef.length; }"); pg.keyboard.press("KeyE"); bak("tek basış kovadan hamsiyi alır", pg.evaluate("G.cep.includes('hamsi')"), pg.evaluate("[$('msg').textContent, G.cep]"))
+    pg.evaluate("Object.assign(G.kahraman, { x: 60, y: 170, tx: 60, ty: 170 })"); x = pg.evaluate("G.kahraman.x"); pg.keyboard.down("KeyD")
+    for _ in range(8): pg.wait_for_timeout(120); pg.keyboard.down("KeyD")
+    bak("basılı D ile yürünür", pg.evaluate("G.kahraman.x") > x + 10); pg.keyboard.up("KeyD")
+    ctx.close()
 
 
 def ingilizce(b):
@@ -128,7 +150,7 @@ if __name__ == "__main__":
     ADRES = f"http://127.0.0.1:{srv.server_port}"
     with sync_playwright() as p:
         yol = os.environ.get("CHROMIUM", "/opt/pw-browsers/chromium"); b = p.chromium.launch(timeout=180000, **({"executable_path": yol} if os.path.isfile(yol) else {}))
-        for is_, *a in [(rehber,), (ingilizce,), (perde,)] + [(yan, boy, dil) for boy in ((844, 390), (667, 375)) for dil in ("tr", "en")]:
+        for is_, *a in [(rehber,), (basili,), (ingilizce,), (perde,)] + [(yan, boy, dil) for boy in ((844, 390), (667, 375)) for dil in ("tr", "en")]:
             try: is_(b, *a)
             except Exception as e: bak(f"{is_.__name__} yarıda kaldı", False, str(e)[:150])
         b.close()
