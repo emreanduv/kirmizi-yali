@@ -31,6 +31,6 @@
 - **İçerik hakları:** Üçüncü taraf içerik yok. Tüm görseller, sesler ve müzik oyun içinde kodla üretiliyor.
 - **Fiyat:** Mağaza formunda "Ücretsiz" (indirme ücretsiz); oyun içinde Tam Sürüm 1,99 $ · **Erişilebilirlik:** Tüm ülkeler
 - **Destek URL'si:** gizlilik politikası linki
-- **İnceleme notu:** "Kırmızı Yalı is a fully offline point-and-click adventure game in Turkish. No login, no ads, no in-app purchases, no data collection. Tap the scene to walk and interact; tap an inventory item, then tap something in the scene to use it. Progress is saved on the device. Portrait orientation."
+- **İnceleme notu:** "Kırmızı Yalı is a point-and-click adventure game in Turkish and English (the game asks for the language on first launch). No login, no ads, no data collection. One optional one-time in-app purchase, Full Version (Tam Sürüm, com.anduv.kirmiziyali.tamsurum): the first 38 levels are free (three nights and the first 35 chests), and it unlocks the rest. It can be bought from the main menu or Settings, and Settings also has Restore Purchase. Tap the scene to walk and interact; tap an inventory item, then tap something in the scene to use it. The game plays offline; only buying or restoring needs a connection. Progress is saved on the device and, on Apple devices, in the player's own iCloud. Portrait orientation."
 - **Telif:** © 2026 Emre Anduv
 - **TestFlight testçileri:** test ekibi (adresler depoda durmaz: App Store Connect › "Mr. Anduv! Testçileri")
