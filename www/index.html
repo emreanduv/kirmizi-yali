@@ -15,7 +15,7 @@
 /* Tek sütun: üstte pixel sahne, altında metin kutusu ve cep; perdeler sütunun üstüne iner */
 :root{
   --ink:#08070f; --panel:#141225; --panel2:#0d0b1a; --line:#2e2a4f;
-  --brass:#d9a84a; --asi:#b03a22; --text:#efe6d2; --dim:#8f8aa8; --kagit:#e9dcbc; --murekkep:#2b1d10;
+  --brass:#d9a84a; --asi:#b03a22; --asi-yazi:#e2694c; --text:#efe6d2; --dim:#8f8aa8; --kagit:#e9dcbc; --murekkep:#2b1d10;
   --display:"Pixelify Sans","Courier New",monospace;
   --body:"VT323","Courier New",monospace;
   color-scheme:dark;
@@ -29,16 +29,16 @@ body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:2
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 .app{position:relative;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:9px;padding-block:8px;min-height:100%}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.bar .gece{font-family:var(--display);font-weight:700;letter-spacing:.06em;color:var(--asi);font-size:17px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bar .gece{font-family:var(--display);font-weight:700;letter-spacing:.06em;color:var(--asi-yazi);font-size:17px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .bar .sag{display:flex;gap:8px;align-items:center;flex:none}
 .puan{color:var(--brass);font-variant-numeric:tabular-nums;font-size:19px}
 button{font-family:var(--body);font-size:20px;color:var(--text);background:var(--panel);border:2px solid var(--line);padding:3px 11px;cursor:pointer;border-radius:0}
 button:hover{border-color:var(--brass)}
 button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
-button:disabled{opacity:.4;cursor:default}
+button:disabled,button:disabled *{color:var(--dim);cursor:default}
 .sahne{position:relative;border:3px solid #241205;box-shadow:0 0 0 2px var(--brass) inset;background:#000;line-height:0}
 #sahne{width:100%;height:auto;aspect-ratio:320/200;image-rendering:pixelated;image-rendering:crisp-edges;display:block;cursor:pointer;touch-action:manipulation}
-.etiket{position:absolute;left:6px;top:6px;line-height:1;background:rgba(0,0,0,.65);color:var(--brass);padding:3px 7px;font-size:18px;pointer-events:none}
+.etiket{position:absolute;left:6px;top:6px;line-height:1;background:rgba(0,0,0,.78);color:var(--brass);padding:3px 7px;font-size:18px;pointer-events:none}
 .sayac{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.5);pointer-events:none}
 .sayac i{display:block;height:100%;background:#e04030;width:100%}
 .msg{min-height:4.9em;background:var(--panel);border:2px solid var(--line);padding:7px 11px;font-size:21px;cursor:pointer}
