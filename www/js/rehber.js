@@ -186,6 +186,28 @@ const REHBER = (() => {
     bagla({ evet: () => { const ara = Date.now() - son; son = Date.now(); if (ara < 600) return; verileriSil(); kapat(); tost('Verilerin silindi.'); setTimeout(() => location.reload(), 900); }, hayir: () => { kapanis = geri; kapat(); const b = K.querySelector('[data-a=sil]'); b && b.focus(); } });   // seçim, soruyu açan düğmeye döner
   }
 
+  /* ---- "Yeni oyun", başka bir gece ya da "Kayıt yükle", "Devam et"teki geceyi siler: önce sorulur. Seçim Vazgeç'tedir, sonra soruyu açan düğmeye döner ---- */
+  function uzerineYaz(dugme, olay, basla, g, yukle) {   // g: oyun içindeki gece; yukle: elle kaydedilmiş oyun açılıyor
+    const k = surenGece(g); if (!k) return basla();
+    const kayit = meta().kayit, bulut = window.ESITLE && ESITLE.durum !== 'yok';
+    ac(`<h2>Kaldığın gece silinecek</h2><p>${esc(GECE[k.gece].ad)} · ${esc(ODA[k.oda] ? ODA[k.oda].ad : '')} · ${+k.puan || 0} puan</p>
+      <p>${yukle ? 'Başka bir kayıt açarsan' : 'Yeni bir geceye başlarsan'} “Devam et” ile buraya dönemezsin. Bu işlem geri alınamaz.</p>
+      ${bulut ? '<p class="kucuk">Aynı iCloud hesabındaki öbür cihazlarında da silinir.</p>' : ''}
+      <p class="kucuk">Kayıt yuvaların, gece puanların ve defterindeki mektuplar kalır.</p>
+      <div class="rh-yan">${btn('evet', yukle ? 'Evet, sil ve kaydı aç' : 'Evet, sil ve başla', 'rh-tehlike')}${btn('hayir', 'Vazgeç')}</div>`);
+    kapanis = null; const e = K.querySelector('[data-a=evet]'), h = K.querySelector('[data-a=hayir]'), r = e.getBoundingClientRect(), p = 24;
+    // aynı yere ikinci dokunuş "Evet"e denk gelmesin: oradaysa iki düğme yer değiştirir
+    if (olay && olay.clientX > r.left - p && olay.clientX < r.right + p && olay.clientY > r.top - p && olay.clientY < r.bottom + p) e.before(h);
+    h.focus({ preventScroll: true }); let son = Date.now();
+    bagla({
+      evet: () => {
+        const ara = Date.now() - son; son = Date.now(); if (ara < 600) return;   // art arda dokunuş onaylamaz
+        kapat(); if (meta().kayit !== kayit) uzerineYaz(dugme, null, basla, g, yukle); else basla();   // bu arada iCloud'dan başka kayıt geldiyse onun için yeniden sorulur
+      },
+      hayir: () => { kapat(); dugme.focus(); }
+    });
+  }
+
   /* ---- paylaş: telefonun paylaşım menüsü, yoksa tarayıcınınki, yoksa panoya kopyala ---- */
   async function paylas(metin) {
     metin = metin || 'Kırmızı Yalı: Boğaz\'da eski bir yalı, üç gece ve bir sır. Dokun, keşfet, bulmacaları çöz!';
@@ -242,6 +264,6 @@ const REHBER = (() => {
   bas('ayarBtn').onclick = () => ayarlar();
   bas('onerBtn').onclick = () => paylas();
 
-  return { SURUM, ipucu, nasil, ayarlar, paylas, bizeYaz, puanSor, puanVer, verileriSil, durum, bastan, ilerleme, platform, IPUCU };
+  return { SURUM, ipucu, nasil, ayarlar, paylas, bizeYaz, puanSor, puanVer, verileriSil, uzerineYaz, durum, bastan, ilerleme, platform, IPUCU };
 })();
 window.REHBER = REHBER;
