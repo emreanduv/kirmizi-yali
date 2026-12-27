@@ -398,7 +398,7 @@ function yuvaListesi(fn, bosGoster) {
     if (!y && !bosGoster) return;
     const b = document.createElement('button'); b.type = 'button';
     b.textContent = y ? `${i + 1}. ${yuvaEtiket(y)}` : `${i + 1}. Boş yuva`;
-    b.onclick = () => fn(i, y); d.appendChild(b);
+    b.onclick = e => fn(i, y, b, e); d.appendChild(b);
   });
   return d;
 }
@@ -407,13 +407,18 @@ function kaydetMenu() {
   soru('Kaydet', 'Hangi yuvaya kaydedeyim? Dolu bir yuva seçersen eski kaydın yerine yazılır.', [['Vazgeç']], yuvaListesi((i) => {
     const m = meta(); m.yuva = yuvalar();
     m.yuva[i] = { t: Date.now(), gece: G.gece, oda: G.oda, puan: G.puan, kayit: JSON.stringify(G) };
+    m.kayit = m.yuva[i].kayit;   // "Devam et" de bu andan sürer
     metaYaz(m); $('dlg').hidden = true; SES.efekt.sayfa(); soyle(`Oyun ${i + 1}. yuvaya kaydedildi.`);
   }, true));
 }
 function yukleMenu(vazgec) {
   const dolu = yuvalar().some(Boolean);
   soru('Kayıt yükle', dolu ? 'Hangi kaydı açayım?' : 'Henüz kaydedilmiş bir oyun yok. Oyun sırasında Menü → Kaydet ile istediğin an kaydedebilirsin.', [['Vazgeç', vazgec]],
-    dolu ? yuvaListesi((i, y) => { $('dlg').hidden = true; $('olum').hidden = true; SES.baslat(); geceBasla(y.gece, y.kayit); }) : null);
+    dolu ? yuvaListesi((i, y, b, e) => {
+      const ac = () => { $('dlg').hidden = true; $('olum').hidden = true; SES.baslat(); geceBasla(y.gece, y.kayit); };
+      const g = oyunda && !vazgec ? G : null;   // vazgec: ölüm ekranından gelindi, süren gece odaya girişteki kayıttır
+      if (window.REHBER && surenGece(g)) REHBER.uzerineYaz(b, e, ac, g, true); else ac();
+    }) : null);
 }
 function sayacBasla(sn, bitince) { sayac = { bas: simdi(), sn, bitince }; $('sayac').hidden = false; window.REHBER?.ipucu('sayac'); }
 function sayacDur() { sayac = null; $('sayac').hidden = true; }
@@ -477,16 +482,25 @@ function geceBitti() {
   if (window.BildirimOrtak) (BildirimOrtak.basari(), window.Titresim && Titresim.basari());
   if ((n === 1 || n === 3) && window.REHBER) REHBER.puanSor('gece' + n, goster); else goster();
 }
+// Süren gecede (oyun içinde g, yoksa "Devam et"teki kayıt) kaybolacak bir şey var mı: ilerleme olacak ve elle kaydedilmiş hiçbir yuvada bulunmayacak. Yoksa null
+function surenGece(g) {
+  const iz = x => JSON.stringify([x.gece, x.oda, x.cep, x.F, x.puan]);
+  try {
+    const k = g || JSON.parse(meta().kayit), b = k && GECE[k.gece]; if (!b) return null;
+    if (!(k.puan > 0 || k.oda !== b.bas[0] || JSON.stringify(k.cep) !== JSON.stringify(b.cep) || Object.keys(k.F || {}).length)) return null;
+    return yuvalar().some(y => { try { return iz(JSON.parse(y.kayit)) === iz(k); } catch (e) { return false; } }) ? null : k;
+  } catch (e) { return null; }
+}
 function anaMenu() {
   zamanlariTemizle(); sayacDur(); oyunda = false; ['kart', 'dlg', 'kagitP', 'olum'].forEach(p => $(p).hidden = true);
   const m = meta(), s = $('baslikSecim'); s.innerHTML = '';
-  const btn = (t, f, sag) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'gecebtn'; b.innerHTML = `${t}${sag ? `<span>${sag}</span>` : ''}`; b.onclick = () => { SES.baslat(); SES.acilis(); f(); }; s.appendChild(b); };
+  const btn = (t, f, sag, ezer) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'gecebtn'; b.innerHTML = `${t}${sag ? `<span>${sag}</span>` : ''}`; const basla = () => { SES.baslat(); SES.acilis(); f(); }; b.onclick = e => { if (ezer && window.REHBER && surenGece()) REHBER.uzerineYaz(b, e, basla); else basla(); }; s.appendChild(b); };   // ezer: süren gecenin yerine yazar, önce sorulur
   if (m.kayit) { try { const k = JSON.parse(m.kayit); btn('Devam et', () => geceBasla(k.gece, m.kayit), GECE[k.gece].ad); } catch (e) {} }
   else if (m.sonraki) btn('Devam et', () => geceBasla(m.sonraki), GECE[m.sonraki].ad);
-  btn('Yeni oyun', () => geceBasla(1));
+  btn('Yeni oyun', () => geceBasla(1), '', true);
   if (yuvalar().some(Boolean)) btn('Kayıt yükle', () => yukleMenu());
   const acik = m.acik || 1;
-  for (let n = 2; n <= Math.min(3, acik); n++) btn(GECE[n].ad, () => geceBasla(n), m.puan && m.puan[n] ? `${m.puan[n]}/50` : '');
+  for (let n = 2; n <= Math.min(3, acik); n++) btn(GECE[n].ad, () => geceBasla(n), m.puan && m.puan[n] ? `${m.puan[n]}/50` : '', true);
   $('baslik').hidden = false; $('geceAd').textContent = 'Kırmızı Yalı'; $('puan').textContent = '';
 }
 
@@ -529,6 +543,7 @@ addEventListener('keydown', e => {
   const dlg = $('dlg');
   if (dlg && !dlg.hidden && /^Digit[1-9]$/.test(e.code)) { if (e.repeat) return; const b = dlg.querySelectorAll('button')[+e.code.slice(5) - 1]; if (b) { e.preventDefault(); b.click(); } return; }
   if (KY[e.code] && oyunda && !perdeAcik()) { kyBasili.add(e.code); bekleyen = null; e.preventDefault(); return; }
+  if (e.repeat && /Enter$/.test(e.code) && perdeAcik()) e.preventDefault();   // basılı tutulan Enter pencereleri açıp kapatmaz
   if (e.repeat) return;   // basılı tutulan tuş yalnız yürütür: kartı kapatan Enter / E arkadaki sahneye dokunmasın
   if (e.code === 'KeyE' || ((e.code === 'Space' || e.code === 'Enter') && !(document.activeElement && document.activeElement.tagName === 'BUTTON'))) {
     if (yaziGoster < yaziHedef.length) { yaziGoster = yaziHedef.length; $('msg').innerHTML = yaziHedef; e.preventDefault(); return; }

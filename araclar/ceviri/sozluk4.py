@@ -20,4 +20,12 @@ D4.update({
 "\"Başka bir şey var mı beyim?\"":"\"Anything else, sir?\"",
 "Kâhya yine camdan bahçeye bakmaya döndü.":"The steward turned back to gazing at the garden through the glass.",
 "Devam":"Continue",
+"Kaldığın gece silinecek":"The night you left off will be deleted",
+"Yeni bir geceye başlarsan “Devam et” ile buraya dönemezsin. Bu işlem geri alınamaz.":"If you start another night, “Continue” will not bring you back here. This cannot be undone.",
+"Aynı iCloud hesabındaki öbür cihazlarında da silinir.":"It is also deleted on your other devices with the same iCloud account.",
+"Kayıt yuvaların, gece puanların ve defterindeki mektuplar kalır.":"Your save slots, night scores and the letters in your notebook stay.",
+"Başka bir kayıt açarsan “Devam et” ile buraya dönemezsin. Bu işlem geri alınamaz.":"If you load another save, “Continue” will not bring you back here. This cannot be undone.",
+"Evet, sil ve kaydı aç":"Yes, delete and load",
+"Evet, sil ve başla":"Yes, delete and start",
+"{0} · {1} · {2} puan":"{0} · {1} · {2} points",
 })
