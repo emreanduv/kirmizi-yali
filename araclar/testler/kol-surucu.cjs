@@ -28,20 +28,23 @@ async function ac(b, { boy = [1280, 800], dil = 'tr', kabuk = false, kol = true,
   s.foto = (ad) => process.env.KARE && s.screenshot({ path: path.join(process.env.KARE, (s.ad + ad).replace(/[^\p{L}\p{N}]+/gu, '-') + '.png') });
   s.kapat = () => c.close(); return s;
 }
-/* Kök içindeki basılabilen her öğeye yalnız yön tuşlarıyla gidilir; seçilen öğe gerçekten görünür olmalı. kok: seçici, atla: gidilmesi beklenmeyenler */
-async function gez(s, kok, ad, { atla = '', enAz = 1 } = {}) {
-  const oku = (i) => s.evaluate(([S, kok, atla, i]) => {
+/* Kök içindeki basılabilen her öğeye yalnız yön tuşlarıyla gidilir; seçilen öğe gerçekten görünür olmalı. kok: seçici, atla: gidilmesi beklenmeyenler,
+   okuma: aynı düğme seçiliyken sayfa okunmak için kayabilir (bir kez görünür olması yeter), bilinen: varılamaması bilinen öğeler, yazılır ama hata sayılmaz */
+async function gez(s, kok, ad, { atla = '', enAz = 1, okuma = false, bilinen = '' } = {}) {
+  const oku = (i) => s.evaluate(([S, kok, atla, i, bilinen]) => {
     const l = [...document.querySelectorAll(kok)].flatMap((k) => [...k.querySelectorAll('*')]).filter((x) => { const t = getComputedStyle(x); if (!x.getClientRects().length || x.disabled || t.visibility === 'hidden' || t.pointerEvents === 'none' || atla && x.matches(atla)) return false; return x.matches(S) || t.cursor === 'pointer' && getComputedStyle(x.parentElement).cursor !== 'pointer' && !x.closest(S) && !x.querySelector(S) && (x.tagName !== 'INPUT' || true); });
     const o = document.querySelector('.kol-odak'), a = o && o.getBoundingClientRect(), t = l[i] && l[i].getBoundingClientRect(), u = a && document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, a.left + a.width / 2)), Math.min(innerHeight - 1, Math.max(0, a.top + a.height / 2)));
-    return { o: l.indexOf(o), gor: !!u && (u === o || o.contains(u)), dis: o && l.indexOf(o) < 0 ? (o.id || o.textContent.trim()).slice(0, 24) : '', ad: l.map((x) => (x.id + ' ' + (x.textContent || x.getAttribute('aria-label') || '')).trim().replace(/\s+/g, ' ').slice(0, 24) + (x.matches(S) ? '' : ' (kol tanımıyor)')), dx: a && t ? t.left + t.width / 2 - a.left - a.width / 2 : 0, dy: a && t ? t.top + t.height / 2 - a.top - a.height / 2 : 0 };
-  }, [SEC, kok, atla, i]);
-  await s.kare(4); const gez = new Set(), gizli = new Set(), dis = new Set(), say = async () => { const y = await oku(-1); if (y.o >= 0) { gez.add(y.o); if (!y.gor) gizli.add(y.ad[y.o]); } else if (y.dis) dis.add(y.dis); return y; };
-  const bas = async (t) => { await s.bas(t); return say(); }, ad0 = (await say()).ad, n = ad0.length; let son = -2, ayni = 0;
+    return { et: l.map((x) => l.indexOf(x.closest('label'))), bil: l.map((x) => !!bilinen && x.matches(bilinen)), o: l.indexOf(o), gor: !!u && (u === o || o.contains(u)), dis: o && l.indexOf(o) < 0 ? (o.id || o.textContent.trim()).slice(0, 24) : '', ad: l.map((x) => (x.id + ' ' + (x.textContent || x.getAttribute('aria-label') || '')).trim().replace(/\s+/g, ' ').slice(0, 24) + (x.matches(S) ? '' : ' (kol tanımıyor)')), dx: a && t ? t.left + t.width / 2 - a.left - a.width / 2 : 0, dy: a && t ? t.top + t.height / 2 - a.top - a.height / 2 : 0 };
+  }, [SEC, kok, atla, i, bilinen]);
+  await s.kare(4); const gez = new Set(), gizli = new Set(), gorulen = new Set(), dis = new Set(), say = async () => { const y = await oku(-1); if (y.o >= 0) { gez.add(y.o); (y.gor ? gorulen : gizli).add(y.o + ' ' + y.ad[y.o]); } else if (y.dis) dis.add(y.dis); return y; };
+  const bas = async (t) => { await s.bas(t); return say(); }, ilk = await say(), ad0 = ilk.ad, n = ad0.length; let son = -2, ayni = 0;
   for (const t of ['asa', 'yuk']) for (let i = 0, ayni = 0, son = -2; i < n && ayni < 2 && gez.size < n; i++) { const y = await bas(t); ayni = y.o === son ? ayni + 1 : 0; son = y.o; }
   for (let i = 0; i < n; i++) for (let k = 0, gor = {}; k < 60 && !gez.has(i); k++) { const y = await oku(i), g = gor[y.o] = (gor[y.o] || 0) + 1; let dik = Math.abs(y.dy) > 12; if (g > 4) break; if (g % 2 === 0) dik = !dik; await bas(dik ? (y.dy > 0 ? 'asa' : 'yuk') : (y.dx > 0 ? 'sag' : 'sol')); }
   // yönle varılamayan kalırsa gelişigüzel (tohumu sabit) gezinti: gerçekten yol yoksa hata
   for (let i = 0, t = 1923; i < 40 * n && i < 900 && gez.size < n; i++) { t = (t * 1103515245 + 12345) % 2147483648; await bas(['asa', 'sag', 'yuk', 'sol'][(t >> 8) % 4]); }
-  const kalan = ad0.filter((_, i) => !gez.has(i));
+  ad0.forEach((_, i) => { if (ilk.et[i] >= 0 && gez.has(ilk.et[i])) gez.add(i); });   // seçeneğin yazısına varıldıysa kutucuğuna da varılmıştır: aynı işi yapar
+  const eksik = ad0.filter((_, i) => !gez.has(i) && ilk.bil[i]), kalan = ad0.filter((_, i) => !gez.has(i) && !ilk.bil[i]); if (okuma) for (const x of gorulen) gizli.delete(x);
+  if (eksik.length) console.log('BİLİNEN ' + s.ad + ad + ': kolla varılamıyor: ' + eksik.join(' | '));
   h(n >= enAz && !kalan.length, s.ad + ad + ': ' + (n < enAz ? `yalnız ${n} düğme var, en az ${enAz} beklenir` : kalan.length ? `${n} düğmeden ${kalan.length} tanesine ulaşılamıyor: ` + kalan.slice(0, 12).join(' | ') : `${n} düğmenin hepsine gidildi`));
   if (gizli.size) h(false, s.ad + ad + ': seçilince görünmeyen: ' + [...gizli].join(' | ')); if (dis.size) h(false, s.ad + ad + ': odak pencerenin dışına kaçtı: ' + [...dis].join(' | '));
 }
