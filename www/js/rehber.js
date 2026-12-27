@@ -107,6 +107,13 @@ const REHBER = (() => {
     });
     K.querySelector('[data-a=tamam]').focus({ preventScroll: true });   // Enter ve Boşluk düğmenin kendisinden
   }, 400);
+  // Tab açık pencerenin düğmelerinde döner; arkadaki düğmelere geçmez
+  addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || P.hidden) return;
+    const d = [...K.querySelectorAll('button:not([disabled]),a[href]')]; if (!d.length) return;
+    e.preventDefault(); const i = d.indexOf(document.activeElement);
+    d[i < 0 ? (e.shiftKey ? d.length - 1 : 0) : (i + (e.shiftKey ? -1 : 1) + d.length) % d.length].focus();
+  });
   // Kart açıkken E de "Anladım"dır; basılı tutulan tuş kartı okunmadan kapatmaz
   addEventListener('keydown', e => {
     const b = !P.hidden && K.querySelector('[data-a=tamam]'); if (!b || e._oyunKolu) return;
@@ -163,7 +170,7 @@ const REHBER = (() => {
   }
   function silOnay(geri) {
     ac(`<h2>Verilerimi sil</h2><p>Bu cihazdaki bütün Kırmızı Yalı verileri silinir: kaldığın yer, açılan geceler, puanlar, defterdeki mektuplar, ses ayarı ve rehber. Bu işlem geri alınamaz.</p>
-      <p class="kucuk">Bu veriler zaten yalnızca bu cihazda duruyor; hiçbir yere gönderilmedi.</p>
+      <p class="kucuk">Bu veriler bu cihazda, iPhone ve iPad'de ayrıca senin iCloud hesabında durur; ikisinden de silinir.</p>
       <p class="kucuk">Tam Sürüm satın alımın ve dil seçimin kalır.</p>
       <div class="rh-yan">${btn('evet', 'Evet, sil', 'rh-tehlike')}${btn('hayir', 'Vazgeç')}</div>`);
     kapanis = null; K.querySelector('[data-a=hayir]').focus({ preventScroll: true });

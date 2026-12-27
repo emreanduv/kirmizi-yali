@@ -135,6 +135,15 @@ def main():
         def kol_a(o): o.js("() => { __pad.buttons[0] = { pressed: true, touched: true, value: 1 }; }"); o.pg.wait_for_timeout(120); o.js("() => { __pad.buttons[0] = { pressed: false, touched: false, value: 0 }; }")
         dene("oyun kolu", lambda: secim("oyun kolu", kol_a, "() => { window.__pad = { id: 'deneme', index: 0, connected: true, mapping: 'standard', axes: [0, 0, 0, 0], timestamp: 1, buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })) }; const e = new Event('gamepadconnected'); e.gamepad = __pad; dispatchEvent(e); }"))
         dene("klavye", lambda: secim("klavye", lambda o: o.pg.keyboard.press("Enter"), "() => {}"))
+        def sekme():
+            for dil in ("tr", "en"):
+                with ac(dil=dil) as o:
+                    o.sil_dugmesi(); o.pg.wait_for_timeout(300); o.js("() => document.querySelector(%s).click()" % json.dumps(SIL)); o.pg.wait_for_timeout(750); h(gorunur(o, EVET), dil + " Tab: soru açıldı"); nerede = []
+                    for tus in ["Tab"] * 5 + ["Shift+Tab"] * 5: o.pg.keyboard.press(tus); nerede.append(o.pg.evaluate("([e, y]) => { const a = document.activeElement; return a === document.querySelector(e) ? 'evet' : a === document.querySelector(y) ? 'hayir' : a.id || a.tagName; }", [EVET, HAYIR]))
+                    h(set(nerede) == {"evet", "hayir"} and o.ilerleme(), dil + " Tab sorunun dışına çıkmadı: " + " ".join(nerede))
+                    metin = " ".join(o.js("() => document.body.innerText").split())
+                    if BULUT: h("iCloud" in metin and not re.search("yaln[^ ]* bu cihazda(dır| duruyor| saklan)|hiçbir yere gönder|never sent|only on this device|exists only", metin, re.I), dil + " soru iCloud kopyasını doğru söylüyor")
+        dene("Tab ve metin", sekme)
         ek(h, dene, ac)
         b.close()
     print(f"silme-denetimi hata={hata}"); sys.exit(1 if hata else 0)
