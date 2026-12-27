@@ -41,11 +41,12 @@ const REHBER = (() => {
 
   function durum() {
     let d = oku(ANAHTAR, null);
-    if (!d) {
-      d = { gor: {}, kapali: false };
+    const m = meta(), oynamis = !!(m.kayit || m.sonraki || (m.acik || 1) > 1 || m.puan || m.bitti);
+    // Yeni sayılan oyuncunun kaydında da m.yeni durur (geceBasla). Yoksa kayıt sonradan başka cihazdan (iCloud) gelmiştir: eski oyuncudur
+    if (!d || (d.yeni && oynamis && !m.yeni)) {
+      d = d || { gor: {}, kapali: false };
       // Eski oyuncu: rehberden önce oynamaya başlamışsa temel ipuçlarını zorla gösterme
-      const m = meta();
-      if (m.kayit || m.sonraki || (m.acik || 1) > 1 || m.puan || m.bitti) { d.gor.oyun = 1; d.gor.cep = 1; d.gor.puan = 1; }
+      if (oynamis) { d.gor.oyun = 1; d.gor.cep = 1; d.gor.puan = 1; delete d.yeni; } else d.yeni = 1;
       if ((m.defter || []).length) d.gor.defter = 1;
       yaz(ANAHTAR, d);
     }
@@ -71,13 +72,12 @@ const REHBER = (() => {
   document.getElementById('app').appendChild(P);
   perdeler.push('rehberP'); // oyun girdisi bu perde açıkken durur
   const K = P.firstChild;
-  let kapanis = null, acilis = 0;
+  let kapanis = null;
   function ac(html, ust) {
-    K.innerHTML = html; P.classList.toggle('ust', !!ust); P.hidden = false; acilis = simdi();
+    K.innerHTML = html; P.classList.toggle('ust', !!ust); P.hidden = false;
   }
   function kapat() {
     P.hidden = true; K.innerHTML = '';
-    if (sayac) sayac.bas += simdi() - acilis; // kart açıkken geçen süre sayılmaz
     const f = kapanis; kapanis = null; f && f();
   }
   const btn = (a, t, sinif) => `<button type="button" data-a="${a}"${sinif ? ` class="${sinif}"` : ''}>${t}</button>`;
@@ -105,7 +105,14 @@ const REHBER = (() => {
       tamam: () => { const x = durum(); x.gor[k] = 1; kaydet(x); kapat(); },
       kapat: () => { const x = durum(); x.gor[k] = 1; x.kapali = true; kaydet(x); kuyruk.length = 0; kapat(); },
     });
+    K.querySelector('[data-a=tamam]').focus({ preventScroll: true });   // Enter ve Boşluk düğmenin kendisinden
   }, 400);
+  // Kart açıkken E de "Anladım"dır; basılı tutulan tuş kartı okunmadan kapatmaz
+  addEventListener('keydown', e => {
+    const b = !P.hidden && K.querySelector('[data-a=tamam]'); if (!b || e._oyunKolu) return;
+    if (e.repeat && /^(KeyE|Enter|NumpadEnter|Space)$/.test(e.code)) e.preventDefault();
+    else if (e.code === 'KeyE') { e.preventDefault(); e.stopImmediatePropagation(); b.click(); }
+  }, true);
 
   /* ---- Nasıl Oynanır ---- */
   function nasil(geri) {
