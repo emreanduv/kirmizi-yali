@@ -12,7 +12,7 @@
   - Korku: Evet, hafif. Halk masallarından yaratıklar (Karakoncolos, Gulyabani) ve hayaletler.
   - Cinsellik, çıplaklık, küfür, uyuşturucu/alkol/tütün, kumar: Hayır
   - Kullanıcı etkileşimi, sohbet, içerik paylaşımı, konum paylaşımı: Hayır
-  - Dijital satın alma: Hayır
+  - Dijital satın alma: Evet (tek seferlik Tam Sürüm, 1,99 $; rastgele içerik yok)
   - Beklenen sonuç: PEGI 7 / ESRB Everyone 10+ civarı
 - **Hedef kitle:** 13 yaş ve üzeri (13–15, 16–17, 18+). Çocuklara yönelik değil.
 - **Veri güvenliği:** Kullanıcı verisi toplanmıyor ve paylaşılmıyor → "Hayır", form biter.
