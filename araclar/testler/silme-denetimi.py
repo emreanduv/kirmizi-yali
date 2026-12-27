@@ -145,7 +145,7 @@ def main():
                     if BULUT: h("iCloud" in metin and not re.search("yaln[^ ]* bu cihazda(dır| duruyor| saklan)|hiçbir yere gönder|never sent|only on this device|exists only", metin, re.I), dil + " soru iCloud kopyasını doğru söylüyor")
         dene("Tab ve metin", sekme)
         def donus():
-            odakta = "() => { const a = document.activeElement, r = a.getBoundingClientRect(); return a === document.querySelector(%s) && r.top >= 0 && r.bottom <= innerHeight; }" % json.dumps(SIL)
+            odakta = "() => { const a = document.activeElement, r = a.getBoundingClientRect(); return a === document.querySelector(%s) && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === a; }" % json.dumps(SIL)
             for ad, once, bas in (("klavye", "() => {}", lambda o: o.pg.keyboard.press("Enter")), ("dokunma", "() => {}", lambda o: o.pg.locator(HAYIR).click()), ("oyun kolu", KOL, kol_a)):
                 with ac() as o:
                     o.js(once); o.pg.wait_for_timeout(300); o.sil_dugmesi(); o.js("() => document.querySelector(%s).click()" % json.dumps(SIL)); o.pg.wait_for_timeout(750); bas(o); o.pg.wait_for_timeout(500)

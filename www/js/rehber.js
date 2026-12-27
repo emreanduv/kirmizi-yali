@@ -153,6 +153,14 @@ const REHBER = (() => {
       <p class="kucuk" style="text-align:center">Kırmızı Yalı ${esc(SURUM)} · ${esc(platform())} · reklam yok, veri toplanmaz</p>
       <div class="imza" style="text-align:center">Bir Mr. Anduv! yapımıdır.</div>`);
     kapanis = geri || null;
+    // Ortak satırlar (Tam Sürüm, Diğer oyunlarımız, Bildirimler) az sonra eklenir: seçili düğme ekranda kalır, kopyalanan satıra geçen seçim çerçevesi silinir
+    const liste = K.querySelector('.secim'), goz = new ResizeObserver(() => {
+      if (!liste.isConnected) { goz.disconnect(); return; }
+      const o = document.activeElement; if (!liste.contains(o)) return;
+      liste.querySelectorAll('.kol-odak').forEach(x => x !== o && x.classList.remove('kol-odak'));
+      const r = o.getBoundingClientRect(); if (document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) !== o) o.scrollIntoView({ block: 'center' });   // ekran dışında ya da yapışkan Kapat'ın altında
+    });
+    goz.observe(liste);
     bagla({
       ses: b => { SES.ac(!SES.acikMi()); b.textContent = SES.acikMi() ? 'Ses: açık' : 'Ses: kapalı'; },
       // Müzik / Ses efektleri ayrı ayrı (G150): Spotify dinleyen müziği kapatır
@@ -168,12 +176,6 @@ const REHBER = (() => {
       geri: kapat,
     });
   }
-  // Vazgeç'ten sonra seçim soruyu açan düğmeye döner; ortak satırlar (Tam Sürüm, Bildirimler) sonradan eklenip düğmeyi kaydırınca da ekranda kalır
-  function sileDon() {
-    const b = K.querySelector('[data-a=sil]'); if (!b) return; b.focus();
-    const g = new ResizeObserver(() => { if (document.activeElement === b) b.scrollIntoView({ block: 'nearest' }); });
-    g.observe(b.parentElement); setTimeout(() => g.disconnect(), 600);
-  }
   function silOnay(geri) {
     ac(`<h2>Verilerimi sil</h2><p>Bu cihazdaki bütün Kırmızı Yalı verileri silinir: kaldığın yer, açılan geceler, puanlar, defterdeki mektuplar, ses ayarı ve rehber. Bu işlem geri alınamaz.</p>
       <p class="kucuk">Bu veriler bu cihazda, iPhone ve iPad'de ayrıca senin iCloud hesabında durur; ikisinden de silinir.</p>
@@ -181,7 +183,7 @@ const REHBER = (() => {
       <div class="rh-yan">${btn('evet', 'Evet, sil', 'rh-tehlike')}${btn('hayir', 'Vazgeç')}</div>`);
     kapanis = null; K.querySelector('[data-a=hayir]').focus({ preventScroll: true });
     let son = Date.now();   // art arda dokunuş silemez: "Evet, sil" ancak son dokunuştan 0,6 sn sonra işler
-    bagla({ evet: () => { const ara = Date.now() - son; son = Date.now(); if (ara < 600) return; verileriSil(); kapat(); tost('Verilerin silindi.'); setTimeout(() => location.reload(), 900); }, hayir: () => { kapanis = geri; kapat(); sileDon(); } });
+    bagla({ evet: () => { const ara = Date.now() - son; son = Date.now(); if (ara < 600) return; verileriSil(); kapat(); tost('Verilerin silindi.'); setTimeout(() => location.reload(), 900); }, hayir: () => { kapanis = geri; kapat(); const b = K.querySelector('[data-a=sil]'); b && b.focus(); } });   // seçim, soruyu açan düğmeye döner
   }
 
   /* ---- paylaş: telefonun paylaşım menüsü, yoksa tarayıcınınki, yoksa panoya kopyala ---- */
