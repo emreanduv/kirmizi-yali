@@ -6,7 +6,7 @@
 - Kategori: Oyun → Macera (ikincil: Bulmaca)
 - Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm); reklamsız. İlk 38 bölüm ücretsiz (üç gece + ilk 35 sandık); devamı tek seferlik Tam Sürüm (G70, G146).
 - Yaş sınıflandırması: Hafif korku teması ve kansız, fantastik şiddet. Beklenen: Google Play PEGI 7 / IARC 7+, Apple 9+
-- Veri toplama: Yok (ilerleme yalnızca cihazda saklanır)
+- Veri toplama: Yok (ilerleme cihazda, iPhone ve iPad'de ayrıca oyuncunun kendi iCloud hesabında saklanır; bize gelmez)
 - Diller: Türkçe
 - Ekran: Dikey
 - Destek / iletişim e-postası: emreanduvart@gmail.com
