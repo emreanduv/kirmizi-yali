@@ -1,5 +1,3 @@
-• Yazılar artık her yerde rahat okunuyor: gece adı, sahne etiketleri, kilitli satırlar ve pencereler
-• Yeni oyuncuya ilk adımları gösteren rehber kartları açılıyor; yarım kalan kart Devam et deyince geri geliyor
-• Oyun kolu desteği: yürü, bak, eşya seç, menülerde gez
-• İngilizce oyunda sahne etiketleri ve kayıt satırları da İngilizce
-• Verilerimi sil artık Tam Sürüm satın alımına dokunmuyor
+• Ana menüye dönünce ya da oyundan çıkınca bulunduğun odada yaptıkların da kaydediliyor; Devam et kaldığın andan sürüyor
+• Yeni oyun, başka bir gece ya da Kayıt yükle, süren geceni silecekse önce soruyor
+• Cihazda yer yoksa oyun bunu açıkça söylüyor ve ne yapacağını anlatıyor

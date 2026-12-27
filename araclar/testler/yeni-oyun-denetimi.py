@@ -129,6 +129,24 @@ def main():
         with C(k=kayit()) as o:   # ölüm ekranı
             o.pg.locator("#baslikSecim button").first.click(); o.pg.wait_for_timeout(300); o.js("() => olum('Deneme')"); o.pg.locator("#olumYukle").click(); o.pg.locator(SATIR).first.click(); h(o.soru(), "ölüm ekranı: soruldu"); o.pg.locator(HAYIR).click(); o.pg.locator("#dlgSecim button").first.click(); h(o.js("() => !$('olum').hidden") and o.suren()["puan"] == 25, "ölüm ekranı: vazgeçince geri döndü")
 
+        # Ana menüye dön, oyundan çıkma ve dolu cihaz
+        CIK, DOLU = "#dlgSecim button >> text=/^(Ana menüye dön|Back to main menu|Return to main menu)$/", "() => { const s = Storage.prototype.setItem; window.__bosalt = () => { Storage.prototype.setItem = s; }; Storage.prototype.setItem = function (k, v) { if (this === localStorage && !/·/.test(k)) throw new DOMException('dolu', 'QuotaExceededError'); return s.call(this, k, v); }; }"
+        gorunen = "() => document.querySelector('#rehberP').innerText"; turkce = lambda m: any(x in m for x in "ğışĞŞİ")
+        for dil in ("tr", "en"):
+            with C(dil=dil, k=kayit()) as o:
+                ad = dil + " "; devam = lambda: (o.pg.locator("#baslikSecim button").first.click(), o.pg.wait_for_timeout(300)); menuden = lambda: (o.js("() => $('menuBtn').onclick()"), o.js("() => [...$('dlgSecim').querySelectorAll('button')].slice(-2)[0].click()"), o.pg.wait_for_timeout(100)); anamenu = lambda: o.js("() => !$('baslik').hidden")
+                devam(); o.js("() => { puan(7); al('lamba', false); }"); menuden(); h(anamenu() and not o.soru() and o.suren()["puan"] == 32 and "lamba" in o.suren()["cep"], ad + "ana menüye dön: odada kazanılan (25 → 32) kaydedildi, sorulmadı"); o.ac(); devam(); h(o.js("() => G.puan") == 32, ad + "yeniden açılınca Devam et 32'den sürer")
+                once = o.js("() => localStorage.getItem('%s')" % A); o.js("() => { G.kahraman.x += 20; }"); menuden(); h(o.js("() => localStorage.getItem('%s')" % A) == once, ad + "yalnız yürüyünce kayıt değişmez"); devam()
+                o.js("() => { puan(3); Object.defineProperty(document, 'hidden', { configurable: true, value: true }); document.dispatchEvent(new Event('visibilitychange')); delete document.hidden; }"); h(o.suren()["puan"] == 35, ad + "arka plana geçince de kaydedildi"); o.js("() => { $('dlg').hidden = true; }")
+                o.js("() => { puan(2); olum('Deneme'); Object.defineProperty(document, 'hidden', { configurable: true, value: true }); document.dispatchEvent(new Event('visibilitychange')); delete document.hidden; }"); h(o.suren()["puan"] == 35, ad + "ölüm ekranındaki durum kaydedilmez"); o.pg.locator("#tekrar").click()
+                o.js("() => { puan(9); mesgul = true; }"); p0 = o.js("() => G.puan"); menuden(); m = o.js(gorunen); h(o.soru() and not anamenu() and o.odak() == ("Vazgeç" if dil == "tr" else "Cancel") and (dil == "tr" or not turkce(m)), ad + "kaydedilemeyen anda soruldu: " + m.replace("\n", " ")[:260])
+                o.pg.locator(HAYIR).click(); h(o.js("() => !$('dlg').hidden && $('dlgSecim').contains(document.activeElement) && G.puan") == p0, ad + "Vazgeç: Menü'ye döndü, oyun duruyor: " + o.odak()); o.js("() => { $('dlg').hidden = true; mesgul = false; }")
+                o.js(DOLU); eski = o.js("() => localStorage.getItem('%s')" % A); o.js("() => kaydetMenu()"); o.pg.locator("#dlgEk .defter-liste button").nth(1).click(); m = o.js("() => $('dlg').innerText"); yazi = o.js("() => yaziHedef")
+                h("kaydedildi" not in yazi and "saved to" not in yazi and ("yer kalmadı" in m or "No space" in m) and o.js("() => localStorage.getItem('%s')" % A) == eski and (dil == "tr" or not turkce(m)), ad + "cihaz dolu: kaydedilmediği söylendi, eski kayıt durur: " + m.replace("\n", " ")[:330])
+                o.js("() => { $('dlg').hidden = true; }"); menuden(); m = o.js(gorunen); h(o.soru() and (dil == "tr" or not turkce(m)), ad + "cihaz dolu: ana menüye dönmeden soruldu: " + m.replace("\n", " ")[:260]); o.pg.locator(HAYIR).click(); o.js("() => { $('dlg').hidden = true; kaydet(); yerYok = false; kaydet(); }")
+                o.pg.wait_for_timeout(200); m = o.js("() => { const t = document.getElementById('rhTost'); return t && !t.hidden ? t.innerText : ''; }"); h(bool(m) and (dil == "tr" or not turkce(m)), ad + "cihaz dolu: kendiliğinden kayıt da söyler: " + m)
+                o.js("() => { __bosalt(); kaydetMenu(); }"); o.pg.locator("#dlgEk .defter-liste button").nth(1).click(); h(("kaydedildi" in o.js("() => yaziHedef") or "saved" in o.js("() => yaziHedef")) and o.suren()["puan"] == p0, ad + "yer açılınca kaydedildi"); menuden(); h(anamenu() and not o.soru(), ad + "sonra sorulmadan ana menü")
+
         # iki cihaz, sahte iCloud
         def basla(o): o.yeni().click(); o.pg.wait_for_timeout(700); o.pg.locator(EVET).click(); o.pg.wait_for_timeout(2500)
         k0 = kayit(); bulut = {A: json.dumps(dict(t=1, v=k0))}

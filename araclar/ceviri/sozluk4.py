@@ -28,4 +28,13 @@ D4.update({
 "Evet, sil ve kaydı aç":"Yes, delete and load",
 "Evet, sil ve başla":"Yes, delete and start",
 "{0} · {1} · {2} puan":"{0} · {1} · {2} points",
+"Cihazda yer kalmadı, oyun kaydedilemiyor. Biraz yer aç, sonra Menü'den Kaydet'e bas.":"No space left on the device, so the game cannot be saved. Free some space, then tap Save in the Menu.",
+"Kaydedilemedi":"Not saved",
+"Cihazda yer kalmadı. Eski kayıtların duruyor, ama şu anki oyunun kaydedilmedi. Oyunu kapatma: cihazında biraz yer aç (kullanmadığın bir uygulamayı ya da videoyu sil), dönüp yeniden dene.":"No space left on the device. Your older saves are safe, but this game was not saved. Keep the game open: free some space on your device (delete an app or a video you do not use), then come back and try again.",
+"Bu odada yaptıkların kaydedilmedi":"What you did in this room is not saved",
+"Cihazda yer kalmadı. Biraz yer açıp Menü'den Kaydet'e basarsan kaybolmaz.":"No space left on the device. Free some space and tap Save in the Menu to keep it.",
+"Şu an kaydedilemiyor. Önce bu anı atlat, sonra dönersen kaybolmaz.":"The game cannot be saved right now. Get past this moment first and nothing will be lost.",
+"Şimdi ana menüye dönersen “Devam et” seni son kaydedilen ana götürür.":"If you go to the main menu now, “Continue” takes you back to the last saved moment.",
+"Yine de dön":"Leave anyway",
+"Yeniden dene":"Try again",
 })

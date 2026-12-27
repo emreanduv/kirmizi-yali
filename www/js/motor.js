@@ -262,10 +262,27 @@ const ODA = {}, GECE = {}, BIRLES = {}, DEFTER = {};
 let G = null, sec = null, bekleyen = null, mesgul = false, oyunda = false, ani = null, sayac = null, zamanlar = [];
 const KAYIT = 'kirmizi-yali-v1';
 function meta() { try { return JSON.parse(localStorage.getItem(KAYIT)) || {}; } catch (e) { return {}; } }
-function metaYaz(m) { if (window.__silindi) return; try { localStorage.setItem(KAYIT, JSON.stringify(m)); } catch (e) {} }
+let yerYok = false, oldu = false;   // yerYok: son kayıt cihaza yazılamadı (yer dolu); oldu: ölüm ekranı açık, G artık kaydedilecek durum değil
+// Yazılamazsa false döner ve oyuncuya bir kez söylenir (sessiz: çağıran kendisi söyler)
+function metaYaz(m, sessiz) {
+  if (window.__silindi) return true;
+  try { localStorage.setItem(KAYIT, JSON.stringify(m)); yerYok = false; return true; } catch (e) {
+    if (!yerYok && !sessiz) window.REHBER?.tost('Cihazda yer kalmadı, oyun kaydedilemiyor. Biraz yer aç, sonra Menü\'den Kaydet\'e bas.', 7000);
+    yerYok = true; return false;
+  }
+}
 function yeniDurum(n) {
   const gc = GECE[n];
   return { gece: n, oda: gc.bas[0], cep: gc.cep.slice(), F: {}, puan: 0, kahraman: { x: gc.bas[1], y: gc.bas[2], tx: gc.bas[1], ty: gc.bas[2], yon: 1 }, safak: -1 };
+}
+const gunlukIz = x => x && JSON.stringify([x.gece, x.oda, x.cep, x.F, x.puan]);   // iki durum aynı ilerleme mi (yürünen yer sayılmaz)
+// Odaya girdikten sonraki ilerleme "Devam et"e yazılır. '' yazıldı ya da yazacak bir şey yok | 'an' şu an kaydedilemez (tehlike, süren sahne) | 'yer' cihazda yer yok
+function surenKaydet(sessiz) {
+  if (!oyunda || oldu || !G) return '';
+  const m = meta(); let k = null; try { k = JSON.parse(m.kayit); } catch (e) {}
+  if (gunlukIz(k) === gunlukIz(G)) return '';
+  if (kayitEngeli()) return 'an';
+  m.kayit = JSON.stringify(G); return metaYaz(m, sessiz) ? '' : 'yer';
 }
 function kaydet() {
   ani = JSON.stringify(G);
@@ -357,19 +374,24 @@ $('menuBtn').onclick = () => {
     [SES.acikMi() ? 'Sesi kapat' : 'Sesi aç', () => { SES.ac(!SES.acikMi()); }],
     ['Nasıl Oynanır', () => { window.REHBER?.nasil(); }],
     ['Ayarlar', () => { window.REHBER?.ayarlar(); }],
-    ['Ana menüye dön', () => { anaMenu(); }],
+    ['Ana menüye dön', menudenCik],
     ['Devam et']
   ]);
 };
+// Ana menüye dönerken bu odada yapılanlar kaydedilir; kaydedilemiyorsa neyin gideceği söylenip sorulur
+function menudenCik() {
+  const neden = surenKaydet(true); if (!neden || !window.REHBER) return anaMenu();
+  REHBER.cikisSor(neden, anaMenu, () => { $('menuBtn').onclick(); [...$('dlgSecim').querySelectorAll('button')].slice(-2)[0].focus(); });
+}
 /* Arka plana geçince oyun kendiliğinden menüye (molaya) girer (G128) */
-document.addEventListener('visibilitychange', () => { if (document.hidden && oyunda && !perdeAcik()) $('menuBtn').onclick(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) surenKaydet(); if (document.hidden && oyunda && !perdeAcik()) $('menuBtn').onclick(); });
 function olum(metin) {
-  bekleyen = null; sayacDur(); mesgul = false; SES.efekt.olum();
+  bekleyen = null; sayacDur(); mesgul = false; oldu = true; SES.efekt.olum();
   $('olumMetin').textContent = metin; $('olumYukle').hidden = !yuvalar().some(Boolean); $('olum').hidden = false;
 }
 $('olumYukle').onclick = () => { $('olum').hidden = true; yukleMenu(() => { $('olum').hidden = false; }); };
 $('tekrar').onclick = () => {
-  $('olum').hidden = true; zamanlariTemizle(); G = JSON.parse(ani); sec = null; puanCiz(); cepCiz();
+  $('olum').hidden = true; zamanlariTemizle(); oldu = false; G = JSON.parse(ani); sec = null; puanCiz(); cepCiz();
   tehlikeKur();
   soyle('Bir daha dene, Cemil. Nermin bekliyor.');
   window.REHBER?.ipucu('olum'); window.REHBER?.ipucu('kayit');
@@ -408,7 +430,8 @@ function kaydetMenu() {
     const m = meta(); m.yuva = yuvalar();
     m.yuva[i] = { t: Date.now(), gece: G.gece, oda: G.oda, puan: G.puan, kayit: JSON.stringify(G) };
     m.kayit = m.yuva[i].kayit;   // "Devam et" de bu andan sürer
-    metaYaz(m); $('dlg').hidden = true; SES.efekt.sayfa(); soyle(`Oyun ${i + 1}. yuvaya kaydedildi.`);
+    if (!metaYaz(m, true)) return soru('Kaydedilemedi', 'Cihazda yer kalmadı. Eski kayıtların duruyor, ama şu anki oyunun kaydedilmedi. Oyunu kapatma: cihazında biraz yer aç (kullanmadığın bir uygulamayı ya da videoyu sil), dönüp yeniden dene.', [['Yeniden dene', kaydetMenu], ['Tamam']]);
+    $('dlg').hidden = true; SES.efekt.sayfa(); soyle(`Oyun ${i + 1}. yuvaya kaydedildi.`);
   }, true));
 }
 function yukleMenu(vazgec) {
@@ -451,6 +474,7 @@ function geceBasla(n, devam) {
   if (window.TamSurum && TamSurum.kilitVar(gn, ilerleme)) { TamSurum.ac(() => geceBasla(n, devam), () => anaMenu(), TamSurum.sinir(ilerleme)); return; }
   const rehber = window.REHBER?.durum();   // yeni mi eski oyuncu mu: aşağıda kayıt yazılmadan önce karara bağlanır
   zamanlariTemizle(); sayacDur();
+  oldu = false;
   if (devam) { G = JSON.parse(devam); } else G = yeniDurum(n);
   if (G.safak >= 0) G.safak = -1;
   sec = null; oyunda = true; $('baslik').hidden = true;
@@ -484,11 +508,10 @@ function geceBitti() {
 }
 // Süren gecede (oyun içinde g, yoksa "Devam et"teki kayıt) kaybolacak bir şey var mı: ilerleme olacak ve elle kaydedilmiş hiçbir yuvada bulunmayacak. Yoksa null
 function surenGece(g) {
-  const iz = x => JSON.stringify([x.gece, x.oda, x.cep, x.F, x.puan]);
   try {
     const k = g || JSON.parse(meta().kayit), b = k && GECE[k.gece]; if (!b) return null;
     if (!(k.puan > 0 || k.oda !== b.bas[0] || JSON.stringify(k.cep) !== JSON.stringify(b.cep) || Object.keys(k.F || {}).length)) return null;
-    return yuvalar().some(y => { try { return iz(JSON.parse(y.kayit)) === iz(k); } catch (e) { return false; } }) ? null : k;
+    return yuvalar().some(y => { try { return gunlukIz(JSON.parse(y.kayit)) === gunlukIz(k); } catch (e) { return false; } }) ? null : k;
   } catch (e) { return null; }
 }
 function anaMenu() {
