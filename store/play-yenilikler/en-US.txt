@@ -2,3 +2,4 @@
 • Guide cards show new players the first steps; an unfinished card comes back when you tap Continue
 • Controller support: walk, look, pick items and move through menus
 • Scene labels and save rows are now in English when you play in English
+• Deleting your data no longer removes your Full Version purchase

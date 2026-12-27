@@ -168,6 +168,12 @@ const REHBER = (() => {
       geri: kapat,
     });
   }
+  // Vazgeç'ten sonra seçim soruyu açan düğmeye döner; ortak satırlar (Tam Sürüm, Bildirimler) sonradan eklenip düğmeyi kaydırınca da ekranda kalır
+  function sileDon() {
+    const b = K.querySelector('[data-a=sil]'); if (!b) return; b.focus();
+    const g = new ResizeObserver(() => { if (document.activeElement === b) b.scrollIntoView({ block: 'nearest' }); });
+    g.observe(b.parentElement); setTimeout(() => g.disconnect(), 600);
+  }
   function silOnay(geri) {
     ac(`<h2>Verilerimi sil</h2><p>Bu cihazdaki bütün Kırmızı Yalı verileri silinir: kaldığın yer, açılan geceler, puanlar, defterdeki mektuplar, ses ayarı ve rehber. Bu işlem geri alınamaz.</p>
       <p class="kucuk">Bu veriler bu cihazda, iPhone ve iPad'de ayrıca senin iCloud hesabında durur; ikisinden de silinir.</p>
@@ -175,7 +181,7 @@ const REHBER = (() => {
       <div class="rh-yan">${btn('evet', 'Evet, sil', 'rh-tehlike')}${btn('hayir', 'Vazgeç')}</div>`);
     kapanis = null; K.querySelector('[data-a=hayir]').focus({ preventScroll: true });
     let son = Date.now();   // art arda dokunuş silemez: "Evet, sil" ancak son dokunuştan 0,6 sn sonra işler
-    bagla({ evet: () => { const ara = Date.now() - son; son = Date.now(); if (ara < 600) return; verileriSil(); kapat(); tost('Verilerin silindi.'); setTimeout(() => location.reload(), 900); }, hayir: () => { kapanis = geri; kapat(); } });
+    bagla({ evet: () => { const ara = Date.now() - son; son = Date.now(); if (ara < 600) return; verileriSil(); kapat(); tost('Verilerin silindi.'); setTimeout(() => location.reload(), 900); }, hayir: () => { kapanis = geri; kapat(); sileDon(); } });
   }
 
   /* ---- paylaş: telefonun paylaşım menüsü, yoksa tarayıcınınki, yoksa panoya kopyala ---- */
