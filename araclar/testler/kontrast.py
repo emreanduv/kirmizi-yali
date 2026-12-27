@@ -242,7 +242,7 @@ def ana(o, b):
     js("$('menuBtn').click()"); dlg("mola", 8, "Menü"); bas("#dlgSecim", "Kaydet"); dlg("kaydet", 6, "Kaydet"); js("$('dlgEk').querySelector('button').click(); $('menuBtn').click()")
     bas("#dlgSecim", "Kayıt yükle"); dlg("kayıt yükle", 4, "Kayıt yükle"); bas("#dlgSecim", "Vazgeç")
     js("sayacBasla(60, () => {}); kaydetMenu()"); dlg("kaydedilemez", 3, "Kaydet"); js("sayacDur(); $('dlg').hidden = true")
-    js("$('menuBtn').click()"); bas("#dlgSecim", "Nasıl Oynanır"); m("moladan Nasıl Oynanır ve lisanslar", 24, "#rehberP h2", "#rehberP .kutu", "Nasıl Oynanır"); js("$('rehberP').querySelector('[data-a=bastan]').click()"); m("bilgi yazısı", 1, "#rhTost", "#rhTost")
+    js("$('menuBtn').click()"); bas("#dlgSecim", "Nasıl Oynanır"); m("moladan Nasıl Oynanır ve lisanslar", 24, "#rehberP h2", "#rehberP .kutu", "Nasıl Oynanır"); js("$('rehberP').querySelector('[data-a=bastan]').click(); $('rehberP').hidden = true"); m("bilgi yazısı", 1, "#rhTost", "#rhTost")
     js("$('rehberP').querySelector('[data-a=geri]').click(); localStorage.setItem('kirmizi-yali-rehber', JSON.stringify({ gor: {}, kapali: true })); olum('Deneme')"); m("ölüm, kayıt varken", 4, "#olumYukle", "#olum .kutu"); js("$('olum').hidden = true")
     for n in (1, 2, 3):
         js(f"G = yeniDurum({n}); G.puan = 40; oyunda = true; geceBitti()"); m(f"gece sonu {n}", 5, "#kartBaslik", "#kart .kutu", "Son" if n == 3 else "Sabah oldu"); bas("#kartSecim", "Ana menü")
@@ -251,7 +251,7 @@ def ana(o, b):
     ad = ("Yalının Sandıkları", "The Yalı's Chests")
     js("const x = meta(); x.sandik = 34; x.sandikYil = '123'.repeat(11) + '2'; metaYaz(x); anaMenu()"); bas("#baslikSecim", ad); dlg("sandık listesi", 40, ad)
     js("$('dlgEk').querySelectorAll('button')[34].click()"); dlg("sandık", 4, ("35. sandık", "Chest 35")); dogru = "SANDIK.A.kod.slice()"
-    js(f"const k = {dogru}, y = [k[1], k[0], k[2]]; y.forEach(sandikBas); sandikBas(y[0])"); dlg("sandık, bir deneme ve seçili çini", 5, ("35. sandık", "Chest 35")); m("sandık arkasındaki üst çubuk", 3, "#menuBtn", ".bar")
+    js(f"const k = {dogru}, y = [k[1], k[0], k[2]]; y.forEach(sandikBas); sandikBas(y[0])"); dlg("sandık, bir deneme ve seçili çini", 5, ("35. sandık", "Chest 35")); js("$('dlg').hidden = true"); m("sandık oynanırken üst çubuk", 3, "#menuBtn", ".bar"); js("$('dlg').hidden = false")
     bas("#dlgSecim", ("❚❚ Mola", "❚❚ Pause")); dlg("sandık molası", 5, ("Mola", "Paused")); bas("#dlgSecim", ("Ana menüye dön", "Back to main menu")); dlg("çıkış sorusu", 4, ("Ana menüye dön", "Back to main menu"))
     js("sandikCiz(); while ($('dlgEk').querySelector('.sdk') && !$('dlg').hidden) { const k = SANDIK.A.kod; [k[1], k[0], k[2]].forEach(sandikBas); }"); dlg("sandık açılmadı", 4, ("Kilit açılmadı", "The lock held"))
     bas("#dlgSecim", ("Yeniden dene", "Try again")); js(f"{dogru}.forEach(sandikBas)"); m("sandık açıldı", 5, "#kartBaslik", "#kart .kutu", ("35. sandık açıldı", "Chest 35 is open"))
