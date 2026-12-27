@@ -77,6 +77,7 @@ window.DIL_EN = {
 "Şimdi olmaz! Önce şu tehlikeyi atlat.": "Not now! Get past this danger first.",
 "Önce bir geceye başla.": "Start a night first.",
 "Bu cihazdaki bütün Kırmızı Yalı verileri silinir: kaldığın yer, açılan geceler, puanlar, defterdeki mektuplar, ses ayarı ve rehber. Bu işlem geri alınamaz.": "All Kırmızı Yalı data on this device will be deleted: your progress, unlocked nights, scores, the letters in your notebook, sound setting and guide. This cannot be undone.",
+"Tam Sürüm satın alımın ve dil seçimin kalır.": "Your Full Version purchase and language choice stay.",
 "Bu veriler zaten yalnızca bu cihazda duruyor; hiçbir yere gönderilmedi.": "This data only ever lived on this device; it was never sent anywhere.",
 "Bağlantı kopyalandı, istediğin yere yapıştır.": "Link copied; paste it anywhere you like.",
 "Yalı hoşuna gitti mi?": "Enjoying the yalı?",

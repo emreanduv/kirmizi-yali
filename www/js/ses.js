@@ -25,7 +25,7 @@ const SES = (() => {
   window.SesKurtarici && SesKurtarici.yenidenKur(() => { AC = null; amb = null; });
 
   function baslat() { basladi = true; const a = init(); if (a && a.state !== 'running') a.resume().catch(() => {}); }
-  function ac(v) { acik = v; try { localStorage.setItem('ky-ses', v ? '1' : '0'); } catch (e) {} if (init()) M.gain.setTargetAtTime(v ? 0.85 : 0, AC.currentTime, 0.05); }
+  function ac(v) { acik = v; try { if (!window.__silindi) localStorage.setItem('ky-ses', v ? '1' : '0'); } catch (e) {} if (init()) M.gain.setTargetAtTime(v ? 0.85 : 0, AC.currentTime, 0.05); }
   const ok = () => { const a = init(); return a && a.state === 'running'; };
   // Ayarlar › Müzik / Ses efektleri ayrı ayrı kapanır (ortak ses-ayar.js, G150): şarkı ve kanun açılışı müzik, gerisi efekt
   let muzikCal = false;
