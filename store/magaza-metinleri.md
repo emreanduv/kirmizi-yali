@@ -15,6 +15,22 @@
 
 ---
 
+## Sürüm 1.4.3 notları (Yenilikler / What's New)
+
+Google Play bu metni `store/play-yenilikler/` içinden kendisi alır; değişirse iki yer birlikte değişir.
+
+**Türkçe (emojisiz)**
+• Yazılar artık her yerde rahat okunuyor: gece adı, sahne etiketleri, kilitli satırlar ve pencereler
+• Yeni oyuncuya ilk adımları gösteren rehber kartları açılıyor; yarım kalan kart Devam et deyince geri geliyor
+• Oyun kolu desteği: yürü, bak, eşya seç, menülerde gez
+• İngilizce oyunda sahne etiketleri ve kayıt satırları da İngilizce
+
+**English (no emoji)**
+• Text is now easy to read everywhere: night titles, scene labels, locked rows and windows
+• Guide cards show new players the first steps; an unfinished card comes back when you tap Continue
+• Controller support: walk, look, pick items and move through menus
+• Scene labels and save rows are now in English when you play in English
+
 ## Sürüm 1.4.0 notları (Yenilikler / What's New)
 
 **Türkçe (emojisiz)**
