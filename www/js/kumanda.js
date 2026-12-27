@@ -7,7 +7,9 @@ const KUMANDA = (() => {
   const acik = id => { const e = $(id); return !!e && !e.hidden; };
   const oyunda_ = () => oyunda && !perdeAcik();
   const st = document.createElement('style');
-  st.textContent = `.slot.goster{outline:3px solid #ffd54a;outline-offset:1px}
+  st.textContent = `html .kol-odak{outline-color:#ffd54a!important;box-shadow:0 0 0 9px rgba(0,0,0,.92)!important}   /* açık kâğıtta da koyu sahnede de görünen seçim çerçevesi */
+  html .sdk-harita .kol-odak{outline-offset:-3px!important;box-shadow:none!important}   /* kayan ızgara dışarı taşanı keser */
+  .slot.goster{outline:3px solid #ffd54a;outline-offset:1px}
   #imlec{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:3px solid #ffd54a;border-radius:50%;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #000;pointer-events:none}
   #imlec::after{content:'';position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;background:#ffd54a}
   #rehberP .secim:has([data-a=bastan]){position:sticky;bottom:-16px;background:#0b0a1f;padding:8px 0}`;
@@ -28,7 +30,7 @@ const KUMANDA = (() => {
   addEventListener('keydown', e => {
     if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
     const c = e.code;
-    if (c === 'Escape' || c === 'KeyP') { if (oyunda_() && !mesgul) { e.preventDefault(); $('menuBtn').onclick(); } else if (!e._oyunKolu && !SANDIK.aktif && geri()) e.preventDefault(); return; }
+    if (c === 'Escape' || c === 'KeyP') { if (oyunda_() && !mesgul) { e.preventDefault(); $('menuBtn').onclick(); } else if (e._oyunKolu) { if (c === 'KeyP') molaTusu(e); } else if (!SANDIK.aktif && geri()) e.preventDefault(); return; }
     if (!oyunda_() || !G) return;
     if (c === 'KeyE' && e._oyunKolu && !im.hidden && yaziGoster >= yaziHedef.length) { e.stopImmediatePropagation(); olay('pointerdown'); return; }
     if (e.repeat || mesgul) return;
@@ -40,6 +42,7 @@ const KUMANDA = (() => {
 
   /* ---- menüde B / Esc: yalnız kapatan ya da vazgeçen düğmeye basar, hikâye seçeneğine asla ---- */
   function geri() {
+    const bil = $('bilOrtakH'); if (bil) { bil.click(); return true; }
     if (acik('rehberP')) { for (const a of ['hayir', 'geri', 'tamam', 'sonra']) { const b = $('rehberP').querySelector(`[data-a=${a}]`); if (b) { b.click(); return true; } } return true; }
     if (acik('kagitP')) { $('kagitKapat').click(); return true; }
     if (acik('dlg')) {
@@ -48,6 +51,11 @@ const KUMANDA = (() => {
       if (b) b.click(); return true;
     }
     return false;
+  }
+  // Start açık molada "Devam et"e basar (sandıkta molayı sandiklar.js açar); başka pencerede bir şey yapmaz
+  function molaTusu(e) {
+    if (!acik('dlg') || disPencere() || ['rehberP', 'kagitP', 'kart', 'olum'].some(acik)) return;
+    const b = [...$('dlgSecim').querySelectorAll('button')].find(x => /^(Devam et|Continue)$/i.test(x.textContent.trim())); if (b) { e.stopImmediatePropagation(); b.click(); }
   }
   const disPencere = () => { const o = document.elementFromPoint(innerWidth / 2, innerHeight / 2); return !!o && !o.closest('#app') && o !== document.body && o !== document.documentElement; };
 
@@ -63,7 +71,7 @@ const KUMANDA = (() => {
   if (window.OyunKolu) OyunKolu.kur({
     esle: { a: 'KeyE', b: 'KeyC', x: 'KeyF', y: 'KeyT', lb: 'KeyQ', rb: 'KeyR', lt: 'KeyQ', rt: 'KeyR', geri: 'KeyT', baslat: 'KeyP' },
     dil: () => window.DIL ? DIL.kod : 'tr', bildir: () => REHBER.ipucu('kol'),
-    menu, ilk, geriMenu: () => disPencere() ? false : (geri(), true)
+    menu, ilk, geriMenu: () => disPencere() && !$('bilOrtakH') ? false : (geri(), true)
   });
   let son = performance.now();
   (function dongu(t) {
