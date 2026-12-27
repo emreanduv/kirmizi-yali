@@ -167,6 +167,21 @@ def main():
                     gec.kes = False; gec.ac(3000); h(gec.pg.locator("#esitle-soru").count() == 1, ad + "iki kayıt soruldu"); on = json.loads(json.loads(bulut[A])["v"])["kayit"]
                     h((gec.suren()["puan"] == 45) if once else json.loads(on)["puan"] == 45, ad + "ileri gece duruyor")
                     gec.pg.wait_for_timeout(500); gec.pg.locator(f"#esitle-soru [data-secim={'cihaz' if once else 'bulut'}]").click(); gec.pg.wait_for_timeout(3500); x.ac(3000); y.ac(3000); h(x.suren()["puan"] == 45 and y.suren()["puan"] == 45, ad + "ileri gece seçilince iki cihazda da o")
+            # Tam Sürüm yalnız iCloud kopyasında; oyuncu "Bu cihaz" der (sinir: bu cihazda kilit sınırı da yazılmış)
+            K = "kirmizi-yali-tam"; tam = lambda o: bool(json.loads(o.js("() => localStorage.getItem('%s')" % K) or "{}").get("tam")); bulutta = lambda: bool(json.loads(json.loads(bulut[K])["v"] or "{}").get("tam"))
+            for sinir in (False, True):
+                for sec in ("cihaz", "sonra", "bulut"):
+                    ad = f"Tam Sürüm yalnız iCloud'da{', sınır yazılı' if sinir else ''}, {sec}: "; bulut = {}
+                    with C(k=k0, bulut=bulut) as x:
+                        x.kes = True; x.pg.mouse.click(5, 5); x.js("k => { const m = meta(); m.kayit = k; metaYaz(m); }", gece(2, 45, "kutuphane"))
+                        if sinir: x.js("() => TamSurum.sinir(1)")
+                        x.pg.wait_for_timeout(2500); t = x.js("() => Date.now()") - 60000
+                        bulut.update({A: json.dumps(dict(t=t, v=kayit(gece(3, 30, "hamam")), c={"y": 1})), K: json.dumps(dict(t=t, v='{"goc":1,"tam":true,"neden":"satin"}', c={"y": 1}))}); x.kes = False
+                        x.ac(400); x.pg.mouse.click(5, 5); x.pg.wait_for_selector("#esitle-soru", timeout=9000); x.pg.wait_for_timeout(700); x.pg.keyboard.press("Escape") if sec == "sonra" else x.pg.locator(f"#esitle-soru [data-secim={sec}]").click(); x.pg.wait_for_timeout(500 if sec != "bulut" else 3000)
+                        h(tam(x), ad + "yeniden açmadan açık"); x.pg.wait_for_timeout(2500); h(bulutta(), ad + "iCloud'daki hak duruyor")
+                        x.js("() => { REHBER.verileriSil(); setTimeout(() => location.reload(), 900); }"); x.pg.wait_for_timeout(5500); h(tam(x) and bulutta(), ad + "Verilerimi sil'den sonra da açık"); h(x.suren() == {}, ad + "oyun kaydı silindi")
+            bulut = {}
+            with C(k=k0, bulut=bulut) as x: x.pg.mouse.click(5, 5); x.pg.wait_for_timeout(4000); h(not tam(x), "satın alınmamışsa Tam Sürüm açılmaz"); x.js("() => REHBER.verileriSil()"); x.ac(4000); h(not tam(x), "satın alınmamışsa silmeyle de açılmaz")
         b.close()
     print(f"yeni-oyun-denetimi hata={hata}"); sys.exit(1 if hata else 0)
 

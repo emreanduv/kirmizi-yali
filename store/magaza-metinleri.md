@@ -17,18 +17,20 @@
 
 ## Sürüm 1.4.4 notları (Yenilikler / What's New)
 
-Google Play ilk üç satırı `store/play-yenilikler/` içinden kendisi alır; değişirse iki yer birlikte değişir. Son satır yalnız App Store içindir (iCloud).
+Google Play ilk dört satırı `store/play-yenilikler/` içinden kendisi alır; değişirse iki yer birlikte değişir. Son satır yalnız App Store içindir (iCloud).
 
 **Türkçe (emojisiz)**
 • Ana menüye dönünce ya da oyundan çıkınca bulunduğun odada yaptıkların da kaydediliyor; Devam et kaldığın andan sürüyor
 • Yeni oyun, başka bir gece ya da Kayıt yükle, süren geceni silecekse önce soruyor
 • Cihazda yer yoksa oyun bunu açıkça söylüyor ve ne yapacağını anlatıyor
+• Oynarken oyun kolu bağlantısı koparsa oyun kendiliğinden durur, menü açılır
 • iPhone ve iPad'de iki cihazda ayrı ayrı oynadıysan oyun hangisiyle devam edeceğini soruyor; öbürü yedek olarak saklanıyor
 
 **English (no emoji)**
 • When you go to the main menu or leave the game, what you did in the current room is saved too, and Continue picks up from there
 • New game, another night or Load game now asks first if it would delete the night you are playing
 • If your device is out of space, the game says so and tells you what to do
+• If your game controller disconnects while you play, the game pauses and the menu opens
 • If you played separately on two devices (iPhone and iPad), the game asks which save to continue with and keeps the other as a backup
 
 ## Sürüm 1.4.3 notları (Yenilikler / What's New)

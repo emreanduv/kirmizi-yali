@@ -1,3 +1,4 @@
 • When you go to the main menu or leave the game, what you did in the current room is saved too, and Continue picks up from there
 • New game, another night or Load game now asks first if it would delete the night you are playing
 • If your device is out of space, the game says so and tells you what to do
+• If your game controller disconnects while you play, the game pauses and the menu opens
