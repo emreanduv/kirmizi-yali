@@ -24,6 +24,8 @@ D4.update({
 "Yeni bir geceye başlarsan “Devam et” ile buraya dönemezsin. Bu işlem geri alınamaz.":"If you start another night, “Continue” will not bring you back here. This cannot be undone.",
 "Aynı iCloud hesabındaki öbür cihazlarında da silinir.":"It is also deleted on your other devices with the same iCloud account.",
 "Kayıt yuvaların, gece puanların ve defterindeki mektuplar kalır.":"Your save slots, night scores and the letters in your notebook stay.",
+"Başka bir kayıt açarsan “Devam et” ile buraya dönemezsin. Bu işlem geri alınamaz.":"If you load another save, “Continue” will not bring you back here. This cannot be undone.",
+"Evet, sil ve kaydı aç":"Yes, delete and load",
 "Evet, sil ve başla":"Yes, delete and start",
 "{0} · {1} · {2} puan":"{0} · {1} · {2} points",
 })

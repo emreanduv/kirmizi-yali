@@ -19,7 +19,7 @@ def h(ok, ad):
     global hata; hata += not ok; print(("tamam  " if ok else "HATA   ") + ad, flush=True)
 
 
-def gece(n=2, puan=25, oda="hamam", cep=("oya",), F=None):
+def gece(n=2, puan=25, oda="hamam", cep=("kibrit",), F=None):
     return json.dumps(dict(gece=n, oda=oda, cep=list(cep), F=F or dict(x=1), puan=puan, kahraman=dict(x=100, y=150, tx=100, ty=150, yon=1), safak=-1))
 def kayit(k=None, **ek): return json.dumps({**dict(acik=3, puan={"1": 40}, defter=["x"], yuva=[dict(t=1, gece=1, oda="rihtim", puan=5, kayit=gece(1, 5, "rihtim"))], kayit=k or gece()), **ek})
 
@@ -103,6 +103,31 @@ def main():
         with C(k=kayit()) as o:   # soru açıkken başka kayıt geldi (iCloud)
             o.yeni().click(); o.js("k => Storage.prototype.setItem.call(localStorage, '%s', k)" % A, kayit(gece(3, 45, "kutuphane"))); o.pg.wait_for_timeout(700); o.pg.locator(EVET).click(); o.pg.wait_for_timeout(100)
             h(o.soru() and "45" in o.js("() => $('rehberP').innerText") and o.suren()["puan"] == 45, "soru açıkken gelen daha ileri gece silinmedi, yeniden soruldu")
+
+        # Kayıt yükle: ana menüden, oyun içinden, ölüm ekranından
+        YUKLE, SATIR = "#baslikSecim button >> text=/^(Kayıt yükle|Load game)$/", "#dlgEk .defter-liste button"
+        for dil, boy in (("tr", (390, 844)), ("en", (844, 390))):
+            with C(dil=dil, boy=boy, k=kayit()) as o:
+                ad = f"Kayıt yükle {dil} {boy[0]}x{boy[1]}: "; o.pg.locator(YUKLE).first.click(); satir = o.pg.locator(SATIR).first; r = satir.bounding_box(); satir.click(); metin = o.js("() => $('rehberP').innerText")
+                h(o.soru() and "25" in metin and o.suren()["puan"] == 25, ad + "soruldu"); h(dil == "tr" or not any(x in metin for x in "ğışĞŞİ"), ad + "Türkçe kalan yok: " + metin.replace("\n", " ")[:300]); o.pg.locator(HAYIR).click()
+                h(o.js("q => document.activeElement === document.querySelector(q)", SATIR) and o.suren()["puan"] == 25, ad + "Vazgeç: seçim kayıt satırında, gece durur"); kotu = []
+                for oran in (.05, .25, .5, .75, .95):
+                    for ara in (0, 90, 800):
+                        x, y = r["x"] + r["width"] * oran, r["y"] + r["height"] / 2; o.pg.mouse.click(x, y); o.pg.wait_for_timeout(ara); o.pg.mouse.click(x, y); o.pg.wait_for_timeout(60)
+                        if o.suren()["puan"] != 25: kotu.append((oran, ara))
+                        if o.soru(): o.pg.locator(HAYIR).click()
+                h(not kotu, ad + f"ikinci dokunuş onaylamadı {kotu}"); satir.click(); o.pg.wait_for_timeout(700); o.pg.locator(EVET).click(); h(o.js("() => oyunda && $('dlg').hidden") and o.suren()["puan"] == 5, ad + "Evet: kayıt açıldı")
+        ayni = [dict(t=1, gece=1, oda="rihtim", puan=5, kayit=gece(1, 5, "rihtim")), dict(t=2, gece=2, oda="hamam", puan=25, kayit=gece())]
+        with C(k=kayit(yuva=ayni)) as o: o.pg.locator(YUKLE).first.click(); o.pg.locator(SATIR).first.click(); h(not o.soru() and o.suren()["puan"] == 5, "Kayıt yükle: süren gece bir yuvada duruyor, sorulmadı")
+        with C(k=kayit(yuva=ayni)) as o: o.yeni().click(); h(not o.soru() and o.kart(), "Yeni oyun: süren gece bir yuvada duruyor, sorulmadı")
+        with C(k=kayit(taze)) as o: o.pg.locator(YUKLE).first.click(); o.pg.locator(SATIR).first.click(); h(not o.soru() and o.suren()["puan"] == 5, "Kayıt yükle: ilerleme yok, sorulmadı")
+        with C(k=kayit(gece(1, 5, "rihtim", ["kibrit"]))) as o:   # oyun içinde: canlı durum sayılır, elle kaydedince sorulmaz
+            o.pg.locator("#baslikSecim button").first.click(); o.pg.wait_for_timeout(300); ac = lambda: (o.js("() => yukleMenu()"), o.pg.locator(SATIR).first.click(), o.pg.wait_for_timeout(100))
+            o.js("() => puan(7)"); ac(); h(o.soru() and "12" in o.js("() => $('rehberP').innerText"), "oyun içinde: kaydedilmemiş puan soruldu"); o.pg.locator(HAYIR).click(); o.js("() => { $('dlg').hidden = true; kaydetMenu(); }"); o.pg.locator(SATIR).nth(1).click()
+            h(o.suren()["puan"] == 12, "Kaydet'ten sonra Devam et de o andan sürer"); o.js("() => anaMenu()"); o.yeni().click(); h(not o.soru() and o.kart(), "elle kaydedip ana menüye dönünce Yeni oyun sormadı")
+            o.ac(); o.js("() => yukleMenu()"); o.pg.locator(SATIR).nth(1).click(); h(o.js("() => G.puan") == 12, "elle kaydedilen gece yuvada duruyor"); ac(); h(not o.soru() and o.js("() => G.puan") == 5, "oyun içinde: yuvadaki gece değişmemiş, sorulmadı")
+        with C(k=kayit()) as o:   # ölüm ekranı
+            o.pg.locator("#baslikSecim button").first.click(); o.pg.wait_for_timeout(300); o.js("() => olum('Deneme')"); o.pg.locator("#olumYukle").click(); o.pg.locator(SATIR).first.click(); h(o.soru(), "ölüm ekranı: soruldu"); o.pg.locator(HAYIR).click(); o.pg.locator("#dlgSecim button").first.click(); h(o.js("() => !$('olum').hidden") and o.suren()["puan"] == 25, "ölüm ekranı: vazgeçince geri döndü")
 
         # iki cihaz, sahte iCloud
         def basla(o): o.yeni().click(); o.pg.wait_for_timeout(700); o.pg.locator(EVET).click(); o.pg.wait_for_timeout(2500)

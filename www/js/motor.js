@@ -398,7 +398,7 @@ function yuvaListesi(fn, bosGoster) {
     if (!y && !bosGoster) return;
     const b = document.createElement('button'); b.type = 'button';
     b.textContent = y ? `${i + 1}. ${yuvaEtiket(y)}` : `${i + 1}. Boş yuva`;
-    b.onclick = () => fn(i, y); d.appendChild(b);
+    b.onclick = e => fn(i, y, b, e); d.appendChild(b);
   });
   return d;
 }
@@ -407,13 +407,18 @@ function kaydetMenu() {
   soru('Kaydet', 'Hangi yuvaya kaydedeyim? Dolu bir yuva seçersen eski kaydın yerine yazılır.', [['Vazgeç']], yuvaListesi((i) => {
     const m = meta(); m.yuva = yuvalar();
     m.yuva[i] = { t: Date.now(), gece: G.gece, oda: G.oda, puan: G.puan, kayit: JSON.stringify(G) };
+    m.kayit = m.yuva[i].kayit;   // "Devam et" de bu andan sürer
     metaYaz(m); $('dlg').hidden = true; SES.efekt.sayfa(); soyle(`Oyun ${i + 1}. yuvaya kaydedildi.`);
   }, true));
 }
 function yukleMenu(vazgec) {
   const dolu = yuvalar().some(Boolean);
   soru('Kayıt yükle', dolu ? 'Hangi kaydı açayım?' : 'Henüz kaydedilmiş bir oyun yok. Oyun sırasında Menü → Kaydet ile istediğin an kaydedebilirsin.', [['Vazgeç', vazgec]],
-    dolu ? yuvaListesi((i, y) => { $('dlg').hidden = true; $('olum').hidden = true; SES.baslat(); geceBasla(y.gece, y.kayit); }) : null);
+    dolu ? yuvaListesi((i, y, b, e) => {
+      const ac = () => { $('dlg').hidden = true; $('olum').hidden = true; SES.baslat(); geceBasla(y.gece, y.kayit); };
+      const g = oyunda && !vazgec ? G : null;   // vazgec: ölüm ekranından gelindi, süren gece odaya girişteki kayıttır
+      if (window.REHBER && surenGece(g)) REHBER.uzerineYaz(b, e, ac, g, true); else ac();
+    }) : null);
 }
 function sayacBasla(sn, bitince) { sayac = { bas: simdi(), sn, bitince }; $('sayac').hidden = false; window.REHBER?.ipucu('sayac'); }
 function sayacDur() { sayac = null; $('sayac').hidden = true; }
@@ -477,11 +482,13 @@ function geceBitti() {
   if (window.BildirimOrtak) (BildirimOrtak.basari(), window.Titresim && Titresim.basari());
   if ((n === 1 || n === 3) && window.REHBER) REHBER.puanSor('gece' + n, goster); else goster();
 }
-// "Devam et"teki gecede kaybolacak bir şey var mı: puan, eşya, başka oda ya da değişmiş sahne. Yoksa null
-function surenGece() {
+// Süren gecede (oyun içinde g, yoksa "Devam et"teki kayıt) kaybolacak bir şey var mı: ilerleme olacak ve elle kaydedilmiş hiçbir yuvada bulunmayacak. Yoksa null
+function surenGece(g) {
+  const iz = x => JSON.stringify([x.gece, x.oda, x.cep, x.F, x.puan]);
   try {
-    const k = JSON.parse(meta().kayit), b = k && GECE[k.gece]; if (!b) return null;
-    return k.puan > 0 || k.oda !== b.bas[0] || JSON.stringify(k.cep) !== JSON.stringify(b.cep) || Object.keys(k.F || {}).length ? k : null;
+    const k = g || JSON.parse(meta().kayit), b = k && GECE[k.gece]; if (!b) return null;
+    if (!(k.puan > 0 || k.oda !== b.bas[0] || JSON.stringify(k.cep) !== JSON.stringify(b.cep) || Object.keys(k.F || {}).length)) return null;
+    return yuvalar().some(y => { try { return iz(JSON.parse(y.kayit)) === iz(k); } catch (e) { return false; } }) ? null : k;
   } catch (e) { return null; }
 }
 function anaMenu() {
