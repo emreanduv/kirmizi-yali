@@ -477,16 +477,23 @@ function geceBitti() {
   if (window.BildirimOrtak) (BildirimOrtak.basari(), window.Titresim && Titresim.basari());
   if ((n === 1 || n === 3) && window.REHBER) REHBER.puanSor('gece' + n, goster); else goster();
 }
+// "Devam et"teki gecede kaybolacak bir şey var mı: puan, eşya, başka oda ya da değişmiş sahne. Yoksa null
+function surenGece() {
+  try {
+    const k = JSON.parse(meta().kayit), b = k && GECE[k.gece]; if (!b) return null;
+    return k.puan > 0 || k.oda !== b.bas[0] || JSON.stringify(k.cep) !== JSON.stringify(b.cep) || Object.keys(k.F || {}).length ? k : null;
+  } catch (e) { return null; }
+}
 function anaMenu() {
   zamanlariTemizle(); sayacDur(); oyunda = false; ['kart', 'dlg', 'kagitP', 'olum'].forEach(p => $(p).hidden = true);
   const m = meta(), s = $('baslikSecim'); s.innerHTML = '';
-  const btn = (t, f, sag) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'gecebtn'; b.innerHTML = `${t}${sag ? `<span>${sag}</span>` : ''}`; b.onclick = () => { SES.baslat(); SES.acilis(); f(); }; s.appendChild(b); };
+  const btn = (t, f, sag, ezer) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'gecebtn'; b.innerHTML = `${t}${sag ? `<span>${sag}</span>` : ''}`; const basla = () => { SES.baslat(); SES.acilis(); f(); }; b.onclick = e => { if (ezer && window.REHBER && surenGece()) REHBER.uzerineYaz(b, e, basla); else basla(); }; s.appendChild(b); };   // ezer: süren gecenin yerine yazar, önce sorulur
   if (m.kayit) { try { const k = JSON.parse(m.kayit); btn('Devam et', () => geceBasla(k.gece, m.kayit), GECE[k.gece].ad); } catch (e) {} }
   else if (m.sonraki) btn('Devam et', () => geceBasla(m.sonraki), GECE[m.sonraki].ad);
-  btn('Yeni oyun', () => geceBasla(1));
+  btn('Yeni oyun', () => geceBasla(1), '', true);
   if (yuvalar().some(Boolean)) btn('Kayıt yükle', () => yukleMenu());
   const acik = m.acik || 1;
-  for (let n = 2; n <= Math.min(3, acik); n++) btn(GECE[n].ad, () => geceBasla(n), m.puan && m.puan[n] ? `${m.puan[n]}/50` : '');
+  for (let n = 2; n <= Math.min(3, acik); n++) btn(GECE[n].ad, () => geceBasla(n), m.puan && m.puan[n] ? `${m.puan[n]}/50` : '', true);
   $('baslik').hidden = false; $('geceAd').textContent = 'Kırmızı Yalı'; $('puan').textContent = '';
 }
 
@@ -529,6 +536,7 @@ addEventListener('keydown', e => {
   const dlg = $('dlg');
   if (dlg && !dlg.hidden && /^Digit[1-9]$/.test(e.code)) { if (e.repeat) return; const b = dlg.querySelectorAll('button')[+e.code.slice(5) - 1]; if (b) { e.preventDefault(); b.click(); } return; }
   if (KY[e.code] && oyunda && !perdeAcik()) { kyBasili.add(e.code); bekleyen = null; e.preventDefault(); return; }
+  if (e.repeat && /Enter$/.test(e.code) && perdeAcik()) e.preventDefault();   // basılı tutulan Enter pencereleri açıp kapatmaz
   if (e.repeat) return;   // basılı tutulan tuş yalnız yürütür: kartı kapatan Enter / E arkadaki sahneye dokunmasın
   if (e.code === 'KeyE' || ((e.code === 'Space' || e.code === 'Enter') && !(document.activeElement && document.activeElement.tagName === 'BUTTON'))) {
     if (yaziGoster < yaziHedef.length) { yaziGoster = yaziHedef.length; $('msg').innerHTML = yaziHedef; e.preventDefault(); return; }

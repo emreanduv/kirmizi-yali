@@ -73,7 +73,7 @@ const KUMANDA = (() => {
     if (acik('kagitP')) return $('kagitKapat'); if (acik('olum')) return $('tekrar');
     if (acik('dlg')) return $('dlg').querySelector('.sdk button:not([disabled]),.defter-liste button') || $('dlgSecim').querySelector('button');
     if (acik('kart')) return $('kartSecim').querySelector('button');
-    return $('baslikSecim').querySelector('button');
+    return $('baslikSecim').contains(o) ? o : $('baslikSecim').querySelector('button');   // pencere kapanınca seçim onu açan düğmede kalır
   }
   if (window.OyunKolu) OyunKolu.kur({
     esle: { a: 'KeyE', b: 'KeyC', x: 'KeyF', y: 'KeyT', lb: 'KeyQ', rb: 'KeyR', lt: 'KeyQ', rt: 'KeyR', geri: 'KeyT', baslat: 'KeyP' },
