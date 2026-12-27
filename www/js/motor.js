@@ -262,7 +262,7 @@ const ODA = {}, GECE = {}, BIRLES = {}, DEFTER = {};
 let G = null, sec = null, bekleyen = null, mesgul = false, oyunda = false, ani = null, sayac = null, zamanlar = [];
 const KAYIT = 'kirmizi-yali-v1';
 function meta() { try { return JSON.parse(localStorage.getItem(KAYIT)) || {}; } catch (e) { return {}; } }
-function metaYaz(m) { try { localStorage.setItem(KAYIT, JSON.stringify(m)); } catch (e) {} }
+function metaYaz(m) { if (window.__silindi) return; try { localStorage.setItem(KAYIT, JSON.stringify(m)); } catch (e) {} }
 function yeniDurum(n) {
   const gc = GECE[n];
   return { gece: n, oda: gc.bas[0], cep: gc.cep.slice(), F: {}, puan: 0, kahraman: { x: gc.bas[1], y: gc.bas[2], tx: gc.bas[1], ty: gc.bas[2], yon: 1 }, safak: -1 };

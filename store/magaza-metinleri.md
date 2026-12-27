@@ -6,14 +6,32 @@
 - Kategori: Oyun → Macera (ikincil: Bulmaca)
 - Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm); reklamsız. İlk 38 bölüm ücretsiz (üç gece + ilk 35 sandık); devamı tek seferlik Tam Sürüm (G70, G146).
 - Yaş sınıflandırması: Hafif korku teması ve kansız, fantastik şiddet. Beklenen: Google Play PEGI 7 / IARC 7+, Apple 9+
-- Veri toplama: Yok (ilerleme yalnızca cihazda saklanır)
-- Diller: Türkçe
+- Veri toplama: Yok (ilerleme cihazda, iPhone ve iPad'de ayrıca oyuncunun kendi iCloud hesabında saklanır; bize gelmez)
+- Diller: Türkçe ve İngilizce (ilk açılışta sorulur)
 - Ekran: Dikey
 - Destek / iletişim e-postası: emreanduvart@gmail.com
 - Gizlilik politikası: https://emreanduv.github.io/kirmizi-yali/
 - Geliştirici adı: Mr. Anduv!
 
 ---
+
+## Sürüm 1.4.3 notları (Yenilikler / What's New)
+
+Google Play bu metni `store/play-yenilikler/` içinden kendisi alır; değişirse iki yer birlikte değişir.
+
+**Türkçe (emojisiz)**
+• Yazılar artık her yerde rahat okunuyor: gece adı, sahne etiketleri, kilitli satırlar ve pencereler
+• Yeni oyuncuya ilk adımları gösteren rehber kartları açılıyor; yarım kalan kart Devam et deyince geri geliyor
+• Oyun kolu desteği: yürü, bak, eşya seç, menülerde gez
+• İngilizce oyunda sahne etiketleri ve kayıt satırları da İngilizce
+• Verilerimi sil artık Tam Sürüm satın alımına dokunmuyor
+
+**English (no emoji)**
+• Text is now easy to read everywhere: night titles, scene labels, locked rows and windows
+• Guide cards show new players the first steps; an unfinished card comes back when you tap Continue
+• Controller support: walk, look, pick items and move through menus
+• Scene labels and save rows are now in English when you play in English
+• Deleting your data no longer removes your Full Version purchase
 
 ## Sürüm 1.4.0 notları (Yenilikler / What's New)
 
@@ -73,7 +91,9 @@ Kırmızı Yalı, eski usul bir dokun-ilerle macera oyunu. Yürü, bak, eşyalar
 • Bilmeceler, şifreler, zamanla yarış ve yanlış adımda komik ölümler
 • Üç geceden sonra Yalının Sandıkları: 1923 bölümlük şifre bulmacası
 • Her şey oyunun içinde üretilmiş sesler ve müzik, kendi bestesiyle bir plak
-• Reklam yok, internet gerekmez, veri toplanmaz
+• Türkçe ve İngilizce oynanır
+• İlk 38 bölüm ücretsiz (üç gece ve ilk 35 sandık); devamını oyun içinde tek seferlik Tam Sürüm açar
+• Reklam yok, oynamak için internet gerekmez, veri toplanmaz
 
 Kulaklıkla, gece oynamanı öneririz.
 
@@ -131,6 +151,7 @@ Kırmızı Yalı ("The Red Mansion") is a classic point-and-click adventure. Wal
 • Letters you find collect in your journal as the story unfolds
 • Riddles, codes, races against time and funny deaths
 • All sound and music generated in the game, including an original song on a 78 record
-• No ads, no internet needed, no data collected
+• After the three nights, The Yalı's Chests: a code puzzle with 1923 levels
+• No ads, no internet needed to play, no data collected
 
-Turkish language only.
+Playable in Turkish and English. The first 38 levels are free (three nights and the first 35 chests); a one-time in-app purchase, the Full Version, unlocks the rest.

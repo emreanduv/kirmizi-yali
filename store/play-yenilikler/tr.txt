@@ -1,0 +1,5 @@
+• Yazılar artık her yerde rahat okunuyor: gece adı, sahne etiketleri, kilitli satırlar ve pencereler
+• Yeni oyuncuya ilk adımları gösteren rehber kartları açılıyor; yarım kalan kart Devam et deyince geri geliyor
+• Oyun kolu desteği: yürü, bak, eşya seç, menülerde gez
+• İngilizce oyunda sahne etiketleri ve kayıt satırları da İngilizce
+• Verilerimi sil artık Tam Sürüm satın alımına dokunmuyor

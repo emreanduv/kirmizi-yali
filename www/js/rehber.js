@@ -6,13 +6,13 @@
    motor.js'in genel değişkenlerini (G, mesgul, sayac, perdeler, meta, SES) okur; basla.js'ten önce yüklenir. */
 'use strict';
 const REHBER = (() => {
-  const SURUM = '1.4.2';
+  const SURUM = '1.4.3';
   const ANAHTAR = 'kirmizi-yali-rehber', PUANK = 'kirmizi-yali-puan';
   const PLAY = 'https://play.google.com/store/apps/details?id=com.anduv.kirmiziyali';
   const APP_STORE_ID = ''; // App Store Connect → Uygulama Bilgileri → Apple ID (bilinince yazılır)
   const APPSTORE = APP_STORE_ID ? `https://apps.apple.com/app/id${APP_STORE_ID}` : 'https://apps.apple.com/tr/search?term=K%C4%B1rm%C4%B1z%C4%B1%20Yal%C4%B1';
   const oku = (k, v) => { try { const x = JSON.parse(localStorage.getItem(k)); return x == null ? v : x; } catch (e) { return v; } };
-  const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const yaz = (k, v) => { if (window.__silindi) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const platform = () => { try { const p = window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform(); if (p) return p; } catch (e) {} return 'web'; };
   const mobil = () => ['ios', 'android'].includes(platform());
@@ -107,6 +107,13 @@ const REHBER = (() => {
     });
     K.querySelector('[data-a=tamam]').focus({ preventScroll: true });   // Enter ve Boşluk düğmenin kendisinden
   }, 400);
+  // Tab açık pencerenin düğmelerinde döner; arkadaki düğmelere geçmez
+  addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || P.hidden) return;
+    const d = [...K.querySelectorAll('button:not([disabled]),a[href]')]; if (!d.length) return;
+    e.preventDefault(); const i = d.indexOf(document.activeElement);
+    d[i < 0 ? (e.shiftKey ? d.length - 1 : 0) : (i + (e.shiftKey ? -1 : 1) + d.length) % d.length].focus();
+  });
   // Kart açıkken E de "Anladım"dır; basılı tutulan tuş kartı okunmadan kapatmaz
   addEventListener('keydown', e => {
     const b = !P.hidden && K.querySelector('[data-a=tamam]'); if (!b || e._oyunKolu) return;
@@ -146,6 +153,14 @@ const REHBER = (() => {
       <p class="kucuk" style="text-align:center">Kırmızı Yalı ${esc(SURUM)} · ${esc(platform())} · reklam yok, veri toplanmaz</p>
       <div class="imza" style="text-align:center">Bir Mr. Anduv! yapımıdır.</div>`);
     kapanis = geri || null;
+    // Ortak satırlar (Tam Sürüm, Diğer oyunlarımız, Bildirimler) az sonra eklenir: seçili düğme ekranda kalır, kopyalanan satıra geçen seçim çerçevesi silinir
+    const liste = K.querySelector('.secim'), goz = new ResizeObserver(() => {
+      if (!liste.isConnected) { goz.disconnect(); return; }
+      const o = document.activeElement; if (!liste.contains(o)) return;
+      liste.querySelectorAll('.kol-odak').forEach(x => x !== o && x.classList.remove('kol-odak'));
+      const r = o.getBoundingClientRect(); if (document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) !== o) o.scrollIntoView({ block: 'center' });   // ekran dışında ya da yapışkan Kapat'ın altında
+    });
+    goz.observe(liste);
     bagla({
       ses: b => { SES.ac(!SES.acikMi()); b.textContent = SES.acikMi() ? 'Ses: açık' : 'Ses: kapalı'; },
       // Müzik / Ses efektleri ayrı ayrı (G150): Spotify dinleyen müziği kapatır
@@ -163,10 +178,12 @@ const REHBER = (() => {
   }
   function silOnay(geri) {
     ac(`<h2>Verilerimi sil</h2><p>Bu cihazdaki bütün Kırmızı Yalı verileri silinir: kaldığın yer, açılan geceler, puanlar, defterdeki mektuplar, ses ayarı ve rehber. Bu işlem geri alınamaz.</p>
-      <p class="kucuk">Bu veriler zaten yalnızca bu cihazda duruyor; hiçbir yere gönderilmedi.</p>
+      <p class="kucuk">Bu veriler bu cihazda, iPhone ve iPad'de ayrıca senin iCloud hesabında durur; ikisinden de silinir.</p>
+      <p class="kucuk">Tam Sürüm satın alımın ve dil seçimin kalır.</p>
       <div class="rh-yan">${btn('evet', 'Evet, sil', 'rh-tehlike')}${btn('hayir', 'Vazgeç')}</div>`);
-    kapanis = null;
-    bagla({ evet: () => { verileriSil(); kapat(); tost('Verilerin silindi.'); setTimeout(() => location.reload(), 900); }, hayir: () => { kapanis = geri; kapat(); } });
+    kapanis = null; K.querySelector('[data-a=hayir]').focus({ preventScroll: true });
+    let son = Date.now();   // art arda dokunuş silemez: "Evet, sil" ancak son dokunuştan 0,6 sn sonra işler
+    bagla({ evet: () => { const ara = Date.now() - son; son = Date.now(); if (ara < 600) return; verileriSil(); kapat(); tost('Verilerin silindi.'); setTimeout(() => location.reload(), 900); }, hayir: () => { kapanis = geri; kapat(); const b = K.querySelector('[data-a=sil]'); b && b.focus(); } });   // seçim, soruyu açan düğmeye döner
   }
 
   /* ---- paylaş: telefonun paylaşım menüsü, yoksa tarayıcınınki, yoksa panoya kopyala ---- */
@@ -210,10 +227,12 @@ const REHBER = (() => {
     try { window.open(magaza(), '_blank'); } catch (e) { location.href = magaza(); }
   }
 
-  /* ---- verilerimi sil: oyunda satın alma yok; yalnız bu oyunun anahtarları ---- */
+  /* ---- verilerimi sil: yalnız bu oyunun anahtarları; satın alma hakkı (kirmizi-yali-tam) kalır. __silindi: sayfa yenilenene kadar oyun eski kaydı geri yazamaz ---- */
   function verileriSil() {
-    try { Object.keys(localStorage).forEach(k => { if (k.startsWith('kirmizi-yali') || k === 'ky-ses') localStorage.removeItem(k); }); } catch (e) {}
-    try { window.GrafikAyar && GrafikAyar.ayarla('oto'); } catch (e) {}
+    window.__silindi = true;
+    // "anahtar·t / ·h" iCloud silme işaretidir, kalır: silinirse kaybolan bir bulut yazımından sonra eski kayıt geri gelir
+    try { Object.keys(localStorage).forEach(k => { if ((k.startsWith('kirmizi-yali') && k !== 'kirmizi-yali-tam' && !/·[th]$/.test(k)) || k === 'ky-ses') localStorage.removeItem(k); }); } catch (e) {}
+    try { ['mranduv_ses_ayar', 'mranduv_grafik', 'mranduv_grafik_oto', 'mranduv_yazi', 'mrAnduvTitresim', 'mrAnduvHis', 'mrAnduvFM'].forEach(k => localStorage.removeItem(k)); } catch (e) {}   // ses, grafik, titreşim: varsayılana döner
     try { sessionStorage.clear(); } catch (e) {}
   }
 

@@ -60,8 +60,15 @@ const KUMANDA = (() => {
   const disPencere = () => { const o = document.elementFromPoint(innerWidth / 2, innerHeight / 2); return !!o && !o.closest('#app') && o !== document.body && o !== document.documentElement; };
 
   let tut = false;   // perdeyi kapatan A, bırakılana kadar sahneye geçmez
-  const menu = () => { const m = !oyunda || perdeAcik() || disPencere(), g = pad(); if (m) { tut = true; imKapat(); } else if (tut && !(g && g.buttons.some(b => b.pressed))) { tut = false; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } return m || tut; };
+  // Dil sorusu kolu kendisi okur (dil.js). Takılan telefonda çekirdek aynı A basışını soru kapandıktan sonra görür ve ana menüde "Yeni oyun"a basardı: düğme bırakılana kadar menüye geçmez
+  let dilden = false;
+  const menu = () => {
+    if ($('dilSoru')) dilden = true;
+    else if (dilden) { const g = pad(); if (g && g.buttons.some(b => b.pressed)) return false; dilden = false; }
+    const m = !oyunda || perdeAcik() || disPencere(), g = pad(); if (m) { tut = true; imKapat(); } else if (tut && !(g && g.buttons.some(b => b.pressed))) { tut = false; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } return m || tut;
+  };
   function ilk() {
+    const o = document.activeElement; if (acik('rehberP') && o && o.tagName === 'BUTTON' && $('rehberP').contains(o)) return o;   // pencerenin kendi seçtiği düğme
     if (acik('rehberP')) return $('rehberP').querySelector('[data-a=tamam],[data-a=hayir],[data-a=bastan]~[data-a=geri],[data-a=sonra]') || $('rehberP').querySelector('button');
     if (acik('kagitP')) return $('kagitKapat'); if (acik('olum')) return $('tekrar');
     if (acik('dlg')) return $('dlg').querySelector('.sdk button:not([disabled]),.defter-liste button') || $('dlgSecim').querySelector('button');
