@@ -1,5 +1,4 @@
-• Text is now easy to read everywhere: night titles, scene labels, locked rows and windows
-• Guide cards show new players the first steps; an unfinished card comes back when you tap Continue
-• Controller support: walk, look, pick items and move through menus
-• Scene labels and save rows are now in English when you play in English
-• Deleting your data no longer removes your Full Version purchase
+• When you go to the main menu or leave the game, what you did in the current room is saved too, and Continue picks up from there
+• New game, another night or Load game now asks first if it would delete the night you are playing
+• If your device is out of space, the game says so and tells you what to do
+• If your game controller disconnects while you play, the game pauses and the menu opens

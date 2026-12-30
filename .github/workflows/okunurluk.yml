@@ -2,7 +2,7 @@ name: Okunurluk (G154)
 # Her yazı zeminine göre ölçülür: menüler, rehber, sahne etiketleri, bulmacalar, mola ve sonuçlar; Türkçe ve İngilizce, üç ekran boyu. Derleme ya da yükleme yapmaz.
 on:
   pull_request:
-    paths: ['www/**', 'araclar/testler/kontrast.py', 'araclar/testler/silme-denetimi.py', 'araclar/testler/ilk-rehber.py', '.github/workflows/okunurluk.yml']
+    paths: ['www/**', 'araclar/testler/kontrast.py', 'araclar/testler/silme-denetimi.py', 'araclar/testler/ilk-rehber.py', 'araclar/testler/yeni-oyun-denetimi.py', '.github/workflows/okunurluk.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,4 +20,6 @@ jobs:
       - run: python3 araclar/testler/kontrast.py
       - run: python3 araclar/testler/ilk-rehber.py   # ilk rehber kartları, İngilizce etiketler, yan telefon düzeni
       - run: python3 araclar/testler/silme-denetimi.py   # Verilerimi sil: art arda dokunuş silmez, Tam Sürüm kalır, eski kayıt geri gelmez
+        if: ${{ !cancelled() }}
+      - run: python3 araclar/testler/yeni-oyun-denetimi.py   # Yeni oyun, süren geceyi sormadan silmez
         if: ${{ !cancelled() }}

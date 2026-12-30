@@ -63,6 +63,7 @@ const KUMANDA = (() => {
   // Dil sorusu kolu kendisi okur (dil.js). Takılan telefonda çekirdek aynı A basışını soru kapandıktan sonra görür ve ana menüde "Yeni oyun"a basardı: düğme bırakılana kadar menüye geçmez
   let dilden = false;
   const menu = () => {
+    if (!pad() && (oyunda || SANDIK.aktif)) return false;   // kol koptu: sandık ve açık hikâye sorusu da oyundur, çekirdek dönen kolu uyandıran basışı seçim saymaz
     if ($('dilSoru')) dilden = true;
     else if (dilden) { const g = pad(); if (g && g.buttons.some(b => b.pressed)) return false; dilden = false; }
     const m = !oyunda || perdeAcik() || disPencere(), g = pad(); if (m) { tut = true; imKapat(); } else if (tut && !(g && g.buttons.some(b => b.pressed))) { tut = false; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } return m || tut;
@@ -71,13 +72,16 @@ const KUMANDA = (() => {
     const o = document.activeElement; if (acik('rehberP') && o && o.tagName === 'BUTTON' && $('rehberP').contains(o)) return o;   // pencerenin kendi seçtiği düğme
     if (acik('rehberP')) return $('rehberP').querySelector('[data-a=tamam],[data-a=hayir],[data-a=bastan]~[data-a=geri],[data-a=sonra]') || $('rehberP').querySelector('button');
     if (acik('kagitP')) return $('kagitKapat'); if (acik('olum')) return $('tekrar');
+    if (acik('dlg') && $('dlgEk').querySelector('.defter-liste') && $('dlgEk').contains(o)) return o;
     if (acik('dlg')) return $('dlg').querySelector('.sdk button:not([disabled]),.defter-liste button') || $('dlgSecim').querySelector('button');
     if (acik('kart')) return $('kartSecim').querySelector('button');
-    return $('baslikSecim').querySelector('button');
+    return $('baslikSecim').contains(o) ? o : $('baslikSecim').querySelector('button');   // pencere kapanınca seçim onu açan düğmede kalır
   }
   if (window.OyunKolu) OyunKolu.kur({
     esle: { a: 'KeyE', b: 'KeyC', x: 'KeyF', y: 'KeyT', lb: 'KeyQ', rb: 'KeyR', lt: 'KeyQ', rt: 'KeyR', geri: 'KeyT', baslat: 'KeyP' },
     dil: () => window.DIL ? DIL.kod : 'tr', bildir: () => REHBER.ipucu('kol'),
+    // kol koparsa mola: menü düğmesi hem sahnede hem sandık bulmacasında açar; sahne oynarken de (arka plana geçişteki yol)
+    koptu: () => { if (SANDIK.aktif || oyunda_()) $('menuBtn').onclick(); },
     menu, ilk, geriMenu: () => disPencere() && !$('bilOrtakH') ? false : (geri(), true)
   });
   let son = performance.now();
