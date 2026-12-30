@@ -151,7 +151,7 @@ def main():
         def basla(o): o.yeni().click(); o.pg.wait_for_timeout(700); o.pg.locator(EVET).click(); o.pg.wait_for_timeout(2500)
         k0 = kayit(); bulut = {A: json.dumps(dict(t=1, v=k0))}
         with C(k=k0, bulut=bulut) as x, C(k=k0, bulut=bulut) as y:
-            v2 = x.js("() => ESITLE.surum === 2"); x.yeni().click(); h("iCloud" in x.js("() => $('rehberP').innerText"), "eşitleme: soru öbür cihazları söylüyor"); x.pg.locator(HAYIR).click()
+            v2 = x.js("() => parseInt(ESITLE.surum, 10) >= 2"); x.yeni().click(); h("iCloud" in x.js("() => $('rehberP').innerText"), "eşitleme: soru öbür cihazları söylüyor"); x.pg.locator(HAYIR).click()
             basla(x); h(json.loads(json.loads(json.loads(bulut[A])["v"])["kayit"])["gece"] == 1, "eşitleme: yeni oyun iCloud'a gitti")
             for _ in range(2): x.ac(2500)
             h(x.suren()["gece"] == 1, "eşitleme: silinen gece iCloud'dan geri gelmedi"); y.ac(3000); h(y.suren()["gece"] == 1 and not y.pg.locator("#esitle-soru").count(), "eşitleme: öbür cihaz yeni oyunu aldı"); y.ac(2500); x.ac(2500); h(x.suren()["gece"] == 1, "eşitleme: öbür cihaz eski geceyi geri göndermedi")
