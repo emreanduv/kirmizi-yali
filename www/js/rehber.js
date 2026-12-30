@@ -256,21 +256,8 @@ const REHBER = (() => {
   }
 
   /* ---- verilerimi sil: yalnız bu oyunun anahtarları; satın alma hakkı (kirmizi-yali-tam) kalır. __silindi: sayfa yenilenene kadar oyun eski kaydı geri yazamaz ---- */
-  /* Tam Sürüm yalnız iCloud kopyasındaysa (başka cihazda alındı): "hangi kayıt" sorusuna ne cevap verilirse verilsin, uygulama yeniden
-     açılmadan da burada açılır, verileri silmek onu düşürmez. Eşitlemenin sakladığı yedeklere de bakılır. */
-  const TAMK = 'kirmizi-yali-tam';
-  function tamKoru() {
-    const coz = v => { try { return JSON.parse(v) || {}; } catch (e) { return {}; } };
-    const al = v => { const h = coz(v); if (!h.tam || !window.TamSurum || coz(localStorage.getItem(TAMK)).tam) return; TamSurum.tamAc(h.neden); if (TamSurum.acikMi()) TamSurum.kapat(true); };
-    ['·eski', '·eski2', '·eski3', '·eski0'].forEach(x => al(localStorage.getItem(TAMK + x)));
-    const P = window.ESITLE && ESITLE.durum !== 'yok' && Capacitor.Plugins && Capacitor.Plugins.Esitle;
-    if (P && !coz(localStorage.getItem(TAMK)).tam) P.oku({ anahtarlar: [TAMK] }).then(c => al(coz(((c && c.degerler) || {})[TAMK]).v)).catch(() => {});
-  }
-  window.addEventListener('mranduv-esitle-soru', tamKoru);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) tamKoru(); });
-  setTimeout(tamKoru, 3000);
   function verileriSil() {
-    tamKoru(); window.__silindi = true;
+    window.__silindi = true;
     // "anahtar·t / ·h" iCloud silme işaretidir, kalır: silinirse kaybolan bir bulut yazımından sonra eski kayıt geri gelir
     try { Object.keys(localStorage).forEach(k => { if ((k.startsWith('kirmizi-yali') && k !== 'kirmizi-yali-tam' && !/·[th]$/.test(k)) || k === 'ky-ses') localStorage.removeItem(k); }); } catch (e) {}
     try { ['mranduv_ses_ayar', 'mranduv_grafik', 'mranduv_grafik_oto', 'mranduv_yazi', 'mrAnduvTitresim', 'mrAnduvHis', 'mrAnduvFM'].forEach(k => localStorage.removeItem(k)); } catch (e) {}   // ses, grafik, titreşim: varsayılana döner
